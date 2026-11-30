@@ -16,7 +16,9 @@ Science des Données (IUT de Lille), à la recherche d'un stage d'un mois en dat
 portfolio/
 ├── index.html               accueil, projets, compétences, à propos et contact
 ├── projets/
-│   └── dashboard-adidas.html         README du projet Excel
+│   ├── dashboard-adidas.html         README du projet Excel
+│   ├── sql-cineflux.html             SAÉ 1.01, requêtes SQL (généré par outils/pages_sae.py)
+│   └── enquete-reseaux-sociaux.html  SAÉ 1.06, enquête (généré par outils/pages_sae.py)
 ├── centres-interet/                  une page par centre d'intérêt (JJB, voyages, …)
 ├── css/
 │   ├── 01-tokens.css        variables uniquement

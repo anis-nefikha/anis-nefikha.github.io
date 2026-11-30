@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CinéFlux : interroger la base d&#x27;une plateforme de streaming — Anis Nefikha</title>
+  <meta name="description" content="SAÉ 1.01 du BUT Science des Données : 45 questions métier sur une base de streaming, traduites en requêtes SQL sous SQLite et Access, avec contrôle de chaque résultat. Projet d&#x27;Anis Nefikha.">
+  <meta name="theme-color" content="#0A0F18">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="CinéFlux : interroger la base d&#x27;une plateforme de streaming — Anis Nefikha">
+  <meta property="og:description" content="SAÉ 1.01 du BUT Science des Données : 45 questions métier sur une base de streaming, traduites en requêtes SQL sous SQLite et Access, avec contrôle de chaque résultat. Projet d&#x27;Anis Nefikha.">
+  <meta property="og:type" content="article">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google : uniquement les graisses utilisées, font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600&display=swap">
+
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css">
+  <link rel="stylesheet" href="../css/04-components.css">
+
+  <!-- Apparitions au défilement : masque les blocs [data-reveal] avant le premier affichage.
+       Mouvement réduit demandé, ou main.js indisponible : rien n'est masqué. -->
+  <script>
+    (function (root) {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+      root.classList.add('reveal-on');
+      setTimeout(function () {
+        if (!root.classList.contains('reveal-ready')) root.classList.remove('reveal-on');
+      }, 2500);
+    })(document.documentElement);
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Icônes (sprite SVG décoratif, réutilisé avec <use>) -->
+  <svg class="icon-sprite" aria-hidden="true" hidden>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3.5h4l2 4.5 2-4.5h4L15.5 10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 14.2c.6-.1 1.3-.2 2-.2 2.2 0 4 1.8 4 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2 1 2.2 2.5v3.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-4 4-9.3 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5M3 20.5h12M7 7.5h4"/><path d="M13.5 10H15a1.5 1.5 0 0 1 1.5 1.5v4.25a1.25 1.25 0 0 0 2.5 0V8.5L16.5 6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 8.5h17M8.5 8.5v12"/><path d="M11.5 17v-2.5M14.5 17v-5M17.5 17v-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 4.5A1.5 1.5 0 0 1 6 3h12.5v15H6a1.5 1.5 0 0 0-1.5 1.5zM4.5 19.5A1.5 1.5 0 0 0 6 21h12.5v-3"/><path d="M8.5 7h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.75"/><path d="M20.5 16l-5-5-8 8.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.75v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AN</span><span class="brand-name">Anis Nefikha</span></a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="site-nav__list">
+          <li><a href="../index.html#accueil">Accueil</a></li>
+          <li><a href="../index.html#projets" aria-current="true">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences<span class="nav-extra">&nbsp;et parcours</span></a></li>
+          <li><a href="../index.html#a-propos"><span class="nav-extra">À propos et&nbsp;</span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
+          <ol>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets">Projets</a></li>
+            <li aria-current="page">SAÉ CinéFlux</li>
+          </ol>
+        </nav>
+
+        <div class="page-head__title-row" data-reveal>
+          <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-database"/></svg></span>
+          <div>
+            <p class="page-head__kicker"><strong>Projet 02</strong> · SAÉ 1.01 · SQL · SQLite · Access</p>
+            <h1 class="page-head__title">CinéFlux : interroger la base d&#x27;une plateforme de streaming</h1>
+          </div>
+        </div>
+
+        <div class="button-group" data-reveal>
+          <a class="button button--secondary" href="../index.html#projets">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            Tous les projets
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container project-layout">
+      <aside class="project-aside" aria-label="Sommaire et fiche de la SAÉ" data-reveal>
+        <nav class="aside-box toc" aria-labelledby="sommaire-titre">
+          <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
+          <ol class="toc__list"><li><a href="#mission">La mission</a></li><li><a href="#realisation">Comment je l'ai réalisé</a><ol class="toc__sub"><li><a href="#etape-1">Comprendre la base</a></li><li><a href="#etape-2">Écrire et contrôler</a></li><li><a href="#etape-3">Le piège du LEFT JOIN</a></li><li><a href="#etape-4">Expliquer les écarts</a></li><li><a href="#etape-5">De SQLite à Access</a></li></ol></li><li><a href="#resultats">Résultats et livrables</a></li><li><a href="#apprentissages">Ce que j'ai appris</a></li></ol>
+        </nav>
+        <div class="aside-box aside-box--source">
+          <h2 class="aside-box__title">Fiche SAÉ</h2>
+          <p><strong>Cadre</strong> : SAÉ 1.01, BUT SD, 1re année</p><p><strong>Période</strong> : novembre 2026</p><p><strong>Outils</strong> : SQLite, Microsoft Access</p><p><strong>Livrable</strong> : 3 comptes rendus (lots de questions)</p>
+        </div>
+      </aside>
+
+      <article class="readme" aria-label="README du projet">
+        <header class="readme__bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="readme__file">README.md</span>
+          <span class="readme__repo">SAÉ 1.01 · IUT de Lille</span>
+        </header>
+        <div class="readme__body md">
+
+          <ul data-reveal class="md-badges" aria-label="Technologies"><li class="md-badge"><span class="md-badge__k">langage</span><span class="md-badge__v">SQL</span></li><li class="md-badge"><span class="md-badge__k">sgbd</span><span class="md-badge__v">SQLite</span></li><li class="md-badge"><span class="md-badge__k">sgbd</span><span class="md-badge__v">Access</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">SAÉ 1.01</span></li></ul>
+          <p data-reveal>Étude de cas sur <strong>CinéFlux</strong>, une plateforme de streaming fictive : 45 questions posées par l'entreprise sur son catalogue, ses abonnés et leurs visionnages, auxquelles j'ai répondu en SQL, <strong>sous SQLite puis sous Access</strong>, en contrôlant chaque résultat.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>questions métier</dt><dd>45</dd></div><div class="md-stats__item"><dt>films au catalogue</dt><dd>1&nbsp;000</dd></div><div class="md-stats__item"><dt>abonnés</dt><dd>919</dd></div></dl>
+
+          <h2 data-reveal class="md-h2" id="mission">La mission</h2>
+          <p data-reveal>CinéFlux veut piloter son activité à partir de sa base de données : quels films ne sont jamais regardés, quelles licences ne servent à rien, quels abonnés décrochent, quels réalisateurs portent le catalogue. Chaque réponse peut déclencher une décision (retirer un film, relancer un abonné).</p>
+          <p data-reveal>Une requête qui « tourne » mais compte mal mène donc à une mauvaise décision. Ma règle pendant toute la SAÉ : <strong>une requête n'est terminée que lorsque son nombre de lignes est expliqué.</strong></p>
+
+          <h2 data-reveal class="md-h2" id="realisation">Comment je l'ai réalisé</h2>
+          <ol class="md-steps">
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Comprendre la base</h3>
+                <p>Avant d'écrire la moindre requête, j'ai repéré les tables et les clés qui les relient. Le schéma suit le parcours d'un film jusqu'à l'abonné qui le regarde.</p>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Table</th><th scope="col">Ce qu'elle contient</th></tr></thead>
+              <tbody><tr><td><code>FILM</code></td><td>titre, durée, année, note IMDb, prix à l'acte, réalisateur</td></tr><tr><td><code>REALISATEUR</code>, <code>ACTEUR</code>, <code>FILM_ACTEUR</code></td><td>qui a réalisé et joué dans quel film (table de liaison pour les acteurs)</td></tr><tr><td><code>LICENCE</code></td><td>les droits de diffusion : un film peut en avoir zéro, une ou plusieurs</td></tr><tr><td><code>ABONNE</code></td><td>les 919 abonnés et leur date d'inscription</td></tr><tr><td><code>VISIONNAGE</code></td><td>chaque lecture : abonné, licence, date, minutes vues</td></tr></tbody>
+            </table>
+          </div>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Écrire et contrôler chaque requête</h3>
+                <p>Pour chaque question : reformuler le besoin, écrire la requête sous SQLite, relever le nombre de lignes, le confronter à un ordre de grandeur connu, puis capturer le résultat pour le compte rendu.</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Q31 · réalisateurs avec au moins 6 films</span>
+                    <span class="md-code__lines">28 lignes</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span><span class="k">SELECT</span><span class="w"> </span><span class="n">prenom_real</span><span class="w"> </span><span class="o">|</span><span class="o">|</span><span class="w"> </span><span class="s1">&#x27; &#x27;</span><span class="w"> </span><span class="o">|</span><span class="o">|</span><span class="w"> </span><span class="n">nom_real</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">nom_prenom</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="n">titre</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">nb_film</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span><span class="k">FROM</span><span class="w"> </span><span class="n">FILM</span><span class="w"> </span><span class="k">INNER</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">REALISATEUR</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">FILM</span><span class="p">.</span><span class="n">id_real</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">REALISATEUR</span><span class="p">.</span><span class="n">id_real</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">nom_prenom</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">5</span><span class="k">HAVING</span><span class="w"> </span><span class="n">nb_film</span><span class="w"> </span><span class="o">&gt;</span><span class="o">=</span><span class="w"> </span><span class="mi">6</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">6</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">nb_film</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span></span></code></pre>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Le piège du LEFT JOIN</h3>
+                <p>Question 34 : pour les abonnés inscrits en 2026, compter leurs visionnages de septembre, <strong>en gardant ceux qui n'ont rien regardé (0)</strong>. Première version, avec le filtre de date dans le <code>WHERE</code> :</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Q34 · première version</span>
+                    <span class="md-code__lines">111 lignes</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="n">minutes_vues</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">visionnage</span><span class="p">,</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span><span class="k">FROM</span><span class="w"> </span><span class="n">ABONNE</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">VISIONNAGE</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VISIONNAGE</span><span class="p">.</span><span class="n">id_abonne</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span><span class="k">WHERE</span><span class="w"> </span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#x27;%Y-%m&#x27;</span><span class="p">,</span><span class="w"> </span><span class="n">date_vis</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#x27;2026-09&#x27;</span><span class="w">      </span><span class="c1">-- filtre sur la table de droite</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">5</span><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#x27;%Y&#x27;</span><span class="p">,</span><span class="w"> </span><span class="n">date_inscription</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#x27;2026&#x27;</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">6</span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span><span class="p">;</span></span></code></pre>
+                </figure>
+                <div class="md-alert md-alert--important">
+                  <p class="md-alert__title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Le contrôle qui a révélé l'erreur</p>
+                  <p>111 lignes et <strong>aucun abonné à 0</strong>, alors que 150 abonnés se sont inscrits en 2026. Le <code>WHERE</code> s'applique après la jointure : pour un abonné sans visionnage, <code>date_vis</code> vaut NULL, la condition est fausse et la ligne disparaît. Le <code>WHERE</code> annule le <code>LEFT JOIN</code> : 150 − 111 = <strong>39 abonnés perdus</strong>.</p>
+                </div>
+                <p>Correction : la condition sur septembre passe dans le <code>ON</code>. Elle choisit quels visionnages accrocher à chaque abonné, sans supprimer l'abonné. La condition sur l'inscription concerne l'abonné : elle reste dans le <code>WHERE</code>.</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Q34 · version corrigée</span>
+                    <span class="md-code__lines">150 lignes, dont 39 à 0</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="n">minutes_vues</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">visionnage</span><span class="p">,</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span><span class="k">FROM</span><span class="w"> </span><span class="n">ABONNE</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">VISIONNAGE</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VISIONNAGE</span><span class="p">.</span><span class="n">id_abonne</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#x27;%Y-%m&#x27;</span><span class="p">,</span><span class="w"> </span><span class="n">date_vis</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#x27;2026-09&#x27;</span><span class="w">       </span><span class="c1">-- le filtre passe dans le ON</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">5</span><span class="k">WHERE</span><span class="w"> </span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#x27;%Y&#x27;</span><span class="p">,</span><span class="w"> </span><span class="n">date_inscription</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#x27;2026&#x27;</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">6</span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span><span class="p">;</span></span></code></pre>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Expliquer les écarts, pas seulement exécuter</h3>
+                <ul>
+                  <li><strong>Q33</strong> : 26 films n'ont aucune licence, mais 34 n'ont jamais été regardés. L'écart de 8 correspond aux films sous licence que personne n'a lancés : la deuxième liste contient forcément la première.</li>
+                  <li><strong>Q38</strong> : le ou les films les mieux notés, sans <code>LIMIT</code> ni <code>TOP</code>. Un <code>LIMIT 1</code> aurait caché les ex æquo ; une sous-requête sur le <code>MAX</code> les garde tous.</li>
+                  <li><strong>Q17</strong> : <code>COUNT(prix_acte)</code> ignore les NULL et donne directement les 87 films proposés à l'acte, et <code>COUNT(DISTINCT prix_acte)</code> les 2 tarifs pratiqués (3,99 et 4,99).</li>
+                </ul>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Q38 · films les mieux notés, ex æquo compris</span>
+                    
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span><span class="k">SELECT</span><span class="w"> </span><span class="n">titre</span><span class="p">,</span><span class="w"> </span><span class="n">note_imdb</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span><span class="k">FROM</span><span class="w"> </span><span class="n">FILM</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span><span class="k">WHERE</span><span class="w"> </span><span class="n">note_imdb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">note_imdb</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">FILM</span><span class="p">)</span><span class="p">;</span></span></code></pre>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>Passer de SQLite à Access</h3>
+                <p>Chaque requête est rendue en deux versions. Access n'accepte pas tout ce que SQLite accepte : j'ai adapté la syntaxe sans changer le résultat.</p>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Besoin</th><th scope="col">SQLite</th><th scope="col">Access</th></tr></thead>
+              <tbody><tr><td>Concaténer</td><td><code>||</code></td><td><code>&amp;</code></td></tr><tr><td>Division entière, reste</td><td><code>/</code>, <code>%</code></td><td><code>\</code>, <code>mod</code></td></tr><tr><td>Extraire mois et année</td><td><code>strftime('%Y-%m', …)</code></td><td><code>Month()</code>, <code>Year()</code></td></tr><tr><td>Plusieurs jointures</td><td>à la suite</td><td>entre parenthèses</td></tr><tr><td>Filtre sur une table dans le <code>ON</code></td><td>accepté</td><td>refusé : sous-requête filtrée puis jointure</td></tr></tbody>
+            </table>
+          </div>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Q34 · version Access</span>
+                    <span class="md-code__lines">150 lignes</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="n">minutes_vues</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">[</span><span class="n">visionnage</span><span class="p">]</span><span class="p">,</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span><span class="k">FROM</span><span class="w"> </span><span class="n">ABONNE</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span><span class="w">  </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">VISIONNAGE</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span><span class="w">   </span><span class="k">WHERE</span><span class="w"> </span><span class="k">Month</span><span class="p">(</span><span class="n">date_vis</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">Year</span><span class="p">(</span><span class="n">date_vis</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2026</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">V</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">5</span><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">V</span><span class="p">.</span><span class="n">id_abonne</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">6</span><span class="k">WHERE</span><span class="w"> </span><span class="k">Year</span><span class="p">(</span><span class="n">date_inscription</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2026</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">7</span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ABONNE</span><span class="p">.</span><span class="n">id_abonne</span><span class="p">;</span></span></code></pre>
+                </figure>
+              </li>
+          </ol>
+
+          <h2 data-reveal class="md-h2" id="resultats">Résultats et livrables</h2>
+          <p data-reveal>Trois comptes rendus, un par lot de questions, avec pour chacune la requête SQLite, la requête Access, le nombre de lignes, une capture du résultat et une explication. Quelques réponses :</p>
+          <div data-reveal><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Question de l'entreprise</th><th scope="col">Réponse</th></tr></thead>
+              <tbody><tr><td>Films proposés en location à l'acte</td><td>87 sur 1&nbsp;000, à 2 tarifs</td></tr><tr><td>Films courts, standards et longs</td><td>58 / 858 / 84</td></tr><tr><td>Réalisateurs avec au moins 6 films</td><td>28</td></tr><tr><td>Abonnés qui n'ont jamais rien regardé</td><td>30 sur 919</td></tr><tr><td>Films jamais proposés / jamais regardés</td><td>26 / 34</td></tr><tr><td>Inscrits 2026 sans visionnage en septembre</td><td>39 sur 150</td></tr></tbody>
+            </table>
+          </div></div>
+
+          <h2 data-reveal class="md-h2" id="apprentissages">Ce que j'ai appris</h2>
+          <ul data-reveal class="md-checklist"><li><strong>Contrôler le nombre de lignes</strong> : c'est lui qui a révélé l'erreur de la question 34.</li><li><strong>WHERE ou ON</strong> : avec un <code>LEFT JOIN</code>, un filtre sur la table de droite se met dans le <code>ON</code>, sinon la jointure externe redevient interne.</li><li><strong>Penser aux NULL et aux ex æquo</strong> : <code>COUNT(colonne)</code> les ignore, <code>LIMIT</code> les coupe.</li><li><strong>Changer d'outil sans changer le résultat</strong> : deux SGBD, deux syntaxes, une seule réponse.</li></ul>
+
+        </div>
+        <footer class="readme__foot">
+          <a class="button button--secondary" href="enquete-reseaux-sociaux.html">
+            Projet suivant : Enquête réseaux sociaux
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Anis Nefikha</div>
+  </footer>
+
+</body>
+</html>
