@@ -2,114 +2,227 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mesurer l&#x27;usage des réseaux sociaux chez les étudiants de l&#x27;IUT · Anis Nefikha</title>
-  <meta name="description" content="Comprendre les usages des étudiants et leurs effets perçus sur les études et le bien-être. Questionnaire de 24 questions à filtres, généré par script, puis tris à plat et croisés. Questionnaire, base de réponses structurée et rapport de synthèse.">
-  <meta name="theme-color" content="#1f3a5f">
-  <meta property="og:title" content="Mesurer l&#x27;usage des réseaux sociaux chez les étudiants de l&#x27;IUT · Anis Nefikha">
-  <meta property="og:description" content="Comprendre les usages des étudiants et leurs effets perçus sur les études et le bien-être. Questionnaire de 24 questions à filtres, généré par script, puis tris à plat et croisés. Questionnaire, base de réponses structurée et rapport de synthèse.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://anis-nefikha.github.io/projets/enquete-reseaux-sociaux.html">
-  <meta property="og:image" content="https://anis-nefikha.github.io/assets/images/apercu-partage.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://anis-nefikha.github.io/projets/enquete-reseaux-sociaux.html">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Crect x='10' y='18' width='44' height='28' rx='5' fill='%23fff'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='15' fill='%230b0d12'%3EAN%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enquête : les étudiants de Roubaix et les réseaux sociaux — Anis Nefikha</title>
+  <meta name="description" content="SAÉ 1.06 du BUT Science des Données : enquête par questionnaire sur l&#x27;usage des réseaux sociaux par les étudiants de l&#x27;IUT de Roubaix, de la conception à la synthèse. Projet d&#x27;Anis Nefikha.">
+  <meta name="theme-color" content="#0A0F18">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Enquête : les étudiants de Roubaix et les réseaux sociaux — Anis Nefikha">
+  <meta property="og:description" content="SAÉ 1.06 du BUT Science des Données : enquête par questionnaire sur l&#x27;usage des réseaux sociaux par les étudiants de l&#x27;IUT de Roubaix, de la conception à la synthèse. Projet d&#x27;Anis Nefikha.">
+  <meta property="og:type" content="article">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google : uniquement les graisses utilisées, font-display: swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
-  <link rel="stylesheet" href="../css/site.css?v=20261201">
-  <script>document.documentElement.classList.add('js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver'in window){document.documentElement.classList.add('js-reveal');setTimeout(function(){document.querySelectorAll('[data-reveal]').forEach(function(n){n.classList.add('is-in')})},3000)}</script>
-  <script src="../js/site.js?v=20261201" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600&display=swap">
+
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css">
+  <link rel="stylesheet" href="../css/04-components.css">
+
+  <!-- Apparitions au défilement : masque les blocs [data-reveal] avant le premier affichage.
+       Mouvement réduit demandé, ou main.js indisponible : rien n'est masqué. -->
+  <script>
+    (function (root) {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+      root.classList.add('reveal-on');
+      setTimeout(function () {
+        if (!root.classList.contains('reveal-ready')) root.classList.remove('reveal-on');
+      }, 2500);
+    })(document.documentElement);
+  </script>
+  <script src="../js/main.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="../" aria-label="Anis Nefikha, accueil"><span class="brand-mark">AN</span><span class="brand-name">Anis Nefikha</span></a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="../#cas" aria-current="page">Études de cas</a>
-      <a href="../#competences">Compétences</a>
-      <a href="../#parcours">Parcours</a>
-      <a class="nav-cta" href="../#contact">Contact</a>
-    </nav>
-  </div>
-</header>
 
-<main id="contenu">
-  <section class="case-hero on-navy">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">/</span><a href="../#cas">Études de cas</a><span aria-hidden="true">/</span><span>SAÉ 1.06 · Enquête statistique</span></nav>
-      <ul class="tags"><li class="tag">Questionnaire</li><li class="tag">Google Forms</li><li class="tag">Apps Script</li><li class="tag">Statistique descriptive</li></ul>
-      <h1>Mesurer l&#x27;usage des réseaux sociaux chez les étudiants de l&#x27;IUT</h1>
-      <p class="lead">Enquête menée en binôme auprès des étudiants du site de Roubaix : comment utilisent-ils les réseaux sociaux, et quels effets perçoivent-ils sur leurs études, leur vie sociale et leur bien-être ?</p>
-      <div class="btns"><a class="btn" href="../#cas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Toutes les études de cas</a></div>
-      <dl class="meta-grid"><div><dt>Cadre</dt><dd>SAÉ 1.06, BUT SD, IUT de Lille · nov. 2026, en binôme</dd></div><div><dt>Population</dt><dd>Étudiants du site de Roubaix : 3 BUT et 9 licences professionnelles</dd></div><div><dt>Outils</dt><dd>Google Forms, Google Apps Script, tableur</dd></div><div><dt>Livrable</dt><dd>Questionnaire, base de réponses, rapport de synthèse</dd></div></dl>
+  <!-- Icônes (sprite SVG décoratif, réutilisé avec <use>) -->
+  <svg class="icon-sprite" aria-hidden="true" hidden>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3.5h4l2 4.5 2-4.5h4L15.5 10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 14.2c.6-.1 1.3-.2 2-.2 2.2 0 4 1.8 4 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2 1 2.2 2.5v3.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-4 4-9.3 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5M3 20.5h12M7 7.5h4"/><path d="M13.5 10H15a1.5 1.5 0 0 1 1.5 1.5v4.25a1.25 1.25 0 0 0 2.5 0V8.5L16.5 6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 8.5h17M8.5 8.5v12"/><path d="M11.5 17v-2.5M14.5 17v-5M17.5 17v-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 4.5A1.5 1.5 0 0 1 6 3h12.5v15H6a1.5 1.5 0 0 0-1.5 1.5zM4.5 19.5A1.5 1.5 0 0 0 6 21h12.5v-3"/><path d="M8.5 7h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.75"/><path d="M20.5 16l-5-5-8 8.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.75v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AN</span><span class="brand-name">Anis Nefikha</span></a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="site-nav__list">
+          <li><a href="../index.html#accueil">Accueil</a></li>
+          <li><a href="../index.html#projets" aria-current="true">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences<span class="nav-extra">&nbsp;et parcours</span></a></li>
+          <li><a href="../index.html#a-propos"><span class="nav-extra">À propos et&nbsp;</span>Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </section>
-  <div class="band" style="padding-top:clamp(32px,4vw,56px)">
-    <div class="wrap">
-      <div class="kpis" data-reveal><div><b>24</b><span>questions, en 7 thèmes</span></div><div><b>2</b><span>filtres de parcours</span></div><div><b>≈ 10 min</b><span>pour répondre</span></div><div><b>0</b><span>donnée nominative collectée</span></div></div>
-      
-      <div class="story">
-      <section class="chapter" id="enjeu" data-reveal>
-        <div class="chapter-label"><span class="mono">01</span><h2>Enjeu</h2></div>
-        <div class="chapter-body">
-          <p>Les réseaux sociaux occupent une part importante du temps des étudiants. La question de départ : <strong>comment les étudiants du site de Roubaix les utilisent-ils, et quelles répercussions perçoivent-ils sur leur quotidien ?</strong></p>
-          <p>Pour y répondre, il fallait une mesure comparable d'un répondant à l'autre : des questions fermées, des échelles identiques et un vocabulaire défini à l'avance (par exemple, un assistant d'IA utilisé seul n'est pas un réseau social).</p>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
+          <ol>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets">Projets</a></li>
+            <li aria-current="page">SAÉ Enquête</li>
+          </ol>
+        </nav>
+
+        <div class="page-head__title-row" data-reveal>
+          <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-team"/></svg></span>
+          <div>
+            <p class="page-head__kicker"><strong>Projet 03</strong> · SAÉ 1.06 · Enquête · Google Forms · Apps Script</p>
+            <h1 class="page-head__title">Enquête : les étudiants de Roubaix et les réseaux sociaux</h1>
+          </div>
         </div>
-      </section>
-      <section class="chapter" id="methode" data-reveal>
-        <div class="chapter-label"><span class="mono">02</span><h2>Méthode</h2></div>
-        <div class="chapter-body">
-          <h3>1. Concevoir le questionnaire</h3>
-          <p>24 questions réparties en thèmes, du plus factuel au plus personnel. Deux filtres évitent les questions inutiles : un non-usager ne voit pas la suite, et le bloc « comparaison » ne s'affiche qu'à ceux qui se comparent.</p><div class="flow"><div class="flow-step is-key"><span class="n">01</span><div><b>Profil</b><span>Âge, genre, formation, niveau</span></div><span class="q">Q1-5</span></div><div class="flow-step is-branch"><span class="n">→</span><div><b>Non-usagers</b><span>Filtre : pas de réseau social en 30 jours → raisons, fin</span></div><span class="q">Q6</span></div><div class="flow-step "><span class="n">02</span><div><b>Réseaux utilisés</b><span>Lesquels, le plus utilisé, fréquence des activités</span></div><span class="q">Q7-9</span></div><div class="flow-step "><span class="n">03</span><div><b>Utilisation</b><span>Fréquence, temps par jour, raisons, thèmes, moments</span></div><span class="q">Q10-14</span></div><div class="flow-step "><span class="n">04</span><div><b>Études et vie sociale</b><span>Échelles d&#x27;accord, procrastination sur 7 jours</span></div><span class="q">Q15-17</span></div><div class="flow-step "><span class="n">05</span><div><b>Bien-être</b><span>Ressenti après usage, comparaison aux autres</span></div><span class="q">Q18-20</span></div><div class="flow-step is-branch"><span class="n">→</span><div><b>Comparaison</b><span>Filtre : seulement si la personne se compare</span></div><span class="q">Q21</span></div><div class="flow-step is-key"><span class="n">06</span><div><b>Quotidien et information</b><span>Sommeil, information, envie de réduire</span></div><span class="q">Q22-24</span></div></div>
-          <p>Les échelles sont homogènes : fréquence en 5 niveaux (de « jamais » à « très souvent ») et accord en 5 niveaux (de « pas du tout d'accord » à « tout à fait d'accord »), pour pouvoir comparer les réponses entre elles.</p>
-          <h3>2. Automatiser la mise en ligne</h3>
-          <p>Plutôt que de saisir le formulaire à la main, j'ai écrit un script Google Apps Script qui le génère entièrement : questions, échelles, sections, filtres de parcours et réglages d'anonymat. Une correction se fait dans le script et le formulaire est reconstruit à l'identique. Une version papier recto-verso reprend exactement la même structure.</p>
-          <div class="code"><div class="code-top"><span>Extrait du script de génération</span><span>Apps Script</span></div><pre><span class="k">var</span> form = FormApp.create(<span class="c">"Les étudiants de l'IUT de Roubaix et les réseaux sociaux"</span>);
-form.setCollectEmail(<span class="k">false</span>);      <span class="c">// anonyme</span>
-form.setProgressBar(<span class="k">true</span>);
-<span class="k">var</span> pbNon = form.addPageBreakItem()
-  .setTitle(<span class="c">"Vous n'utilisez pas les réseaux sociaux"</span>);  <span class="c">// filtre Q5 → Q6</span></pre></div>
-          <h3>3. Traiter les réponses</h3>
-          <p>Export des réponses, codage des modalités, contrôle des réponses incomplètes ou incohérentes, puis tris à plat pour chaque question et tris croisés par formation, niveau et genre.</p>
+
+        <div class="button-group" data-reveal>
+          <a class="button button--secondary" href="../index.html#projets">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            Tous les projets
+          </a>
         </div>
-      </section>
-      <section class="chapter" id="resultat" data-reveal>
-        <div class="chapter-label"><span class="mono">03</span><h2>Résultat</h2></div>
-        <div class="chapter-body">
-          <ul>
-            <li>Un questionnaire publié en ligne et sur papier, avec un parcours adapté à chaque répondant.</li>
-            <li>Une base de réponses propre et codée, prête pour l'analyse.</li>
-            <li>Un rapport de synthèse : profils des répondants, usages, effets perçus sur les études, la vie sociale et le bien-être, avec graphiques et limites de l'enquête.</li>
-          </ul>
-          <div class="note"><b>Ce que je retiens</b>Une enquête se joue avant la collecte : une question mal posée ne se rattrape pas à l'analyse. D'où les définitions en tête de questionnaire, les échelles identiques et les filtres.</div>
-        </div>
-      </section>
-        <section class="chapter" data-reveal>
-          <div class="chapter-label"><span class="mono">Bilan</span><h2>Compétences mobilisées</h2></div>
-          <div class="chapter-body"><ul class="tags skills-proved"><li class="tag">Conception de questionnaire</li><li class="tag">Échantillonnage</li><li class="tag">Google Forms</li><li class="tag">Apps Script</li><li class="tag">Tris à plat et croisés</li><li class="tag">Synthèse écrite</li></ul></div>
-        </section>
       </div>
-      <a class="next-case" href="dashboard-adidas.html" data-reveal style="margin-top:40px">
-        <span class="mono">Étude de cas suivante · Projet personnel · Reporting</span>
-        <b>Reporting des ventes Adidas aux États-Unis <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
-      </a>
     </div>
-  </div>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© 2026 Anis Nefikha · Lille</span>
-    <nav aria-label="Liens externes">
-      <a href="https://www.linkedin.com/in/anis-nefikha" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/anis-nefikha" rel="noopener">GitHub</a>
-      <a href="../assets/cv/cv-anis-nefikha.pdf">CV (PDF)</a>
-      <a href="mailto:nefikhaanis9@gmail.com">nefikhaanis9@gmail.com</a>
-    </nav>
-  </div>
-</footer>
+
+    <div class="container project-layout">
+      <aside class="project-aside" aria-label="Sommaire et fiche de la SAÉ" data-reveal>
+        <nav class="aside-box toc" aria-labelledby="sommaire-titre">
+          <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
+          <ol class="toc__list"><li><a href="#mission">La mission</a></li><li><a href="#realisation">Comment je l'ai réalisé</a><ol class="toc__sub"><li><a href="#etape-1">Cadrer l'enquête</a></li><li><a href="#etape-2">Construire le questionnaire</a></li><li><a href="#etape-3">Gérer les parcours</a></li><li><a href="#etape-4">Automatiser la mise en ligne</a></li><li><a href="#etape-5">Collecter et traiter</a></li><li><a href="#etape-6">Restituer</a></li></ol></li><li><a href="#resultats">Résultats et livrables</a></li><li><a href="#apprentissages">Ce que j'ai appris</a></li></ol>
+        </nav>
+        <div class="aside-box aside-box--source">
+          <h2 class="aside-box__title">Fiche SAÉ</h2>
+          <p><strong>Cadre</strong> : SAÉ 1.06, BUT SD, 1re année</p><p><strong>Période</strong> : novembre 2026, en binôme</p><p><strong>Outils</strong> : Google Forms, Apps Script, tableur</p><p><strong>Livrable</strong> : questionnaire, base de réponses, rapport</p>
+        </div>
+      </aside>
+
+      <article class="readme" aria-label="README du projet">
+        <header class="readme__bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="readme__file">README.md</span>
+          <span class="readme__repo">SAÉ 1.06 · IUT de Lille</span>
+        </header>
+        <div class="readme__body md">
+
+          <ul data-reveal class="md-badges" aria-label="Technologies"><li class="md-badge"><span class="md-badge__k">méthode</span><span class="md-badge__v">Questionnaire</span></li><li class="md-badge"><span class="md-badge__k">outil</span><span class="md-badge__v">Google Forms</span></li><li class="md-badge"><span class="md-badge__k">automatisation</span><span class="md-badge__v">Apps Script</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">SAÉ 1.06</span></li></ul>
+          <p data-reveal>Enquête statistique menée en binôme auprès des étudiants du site de Roubaix : <strong>comment utilisent-ils les réseaux sociaux, et quels effets perçoivent-ils sur leurs études, leur vie sociale et leur bien-être ?</strong> De la question de départ au rapport de synthèse.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>questions</dt><dd>24</dd></div><div class="md-stats__item"><dt>thèmes</dt><dd>7</dd></div><div class="md-stats__item"><dt>formations ciblées</dt><dd>12</dd></div></dl>
+
+          <h2 data-reveal class="md-h2" id="mission">La mission</h2>
+          <p data-reveal>Les réseaux sociaux prennent une place importante dans le quotidien des étudiants, mais on en parle souvent sans chiffres. L'objectif de la SAÉ : produire une mesure fiable à partir d'une enquête par questionnaire, sur une population réelle, celle du site de Roubaix de l'IUT.</p>
+          <p data-reveal>La difficulté n'est pas de poser des questions, c'est d'obtenir des réponses <strong>comparables d'un répondant à l'autre</strong> : même vocabulaire, mêmes échelles, et aucune question inutile pour celui qui répond.</p>
+
+          <h2 data-reveal class="md-h2" id="realisation">Comment je l'ai réalisé</h2>
+          <ol class="md-steps">
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Cadrer l'enquête</h3>
+                <p>Population : tous les étudiants du site de Roubaix, soit 3 BUT (Science des données, Techniques de commercialisation, Carrières juridiques) et 9 licences professionnelles. Enquête anonyme, environ 10 minutes, sans nom ni adresse électronique.</p>
+                <p>Définitions posées dès l'introduction pour que tout le monde réponde à la même question : par exemple, un assistant d'IA utilisé seul (ChatGPT) n'est pas compté comme un réseau social, et la période de référence est « les 30 derniers jours ».</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Construire le questionnaire</h3>
+                <p>24 questions organisées du plus factuel au plus personnel, pour mettre le répondant en confiance avant les questions de ressenti.</p>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Thème</th><th scope="col">Questions</th><th scope="col">Ce qu'on mesure</th></tr></thead>
+              <tbody><tr><td>Profil</td><td>Q1 à Q5</td><td>âge, genre, formation, niveau, usage ou non sur 30 jours</td></tr><tr><td>Non-usagers</td><td>Q6</td><td>les raisons de ne pas utiliser de réseau social</td></tr><tr><td>Réseaux utilisés</td><td>Q7 à Q9</td><td>lesquels, le plus utilisé, fréquence de chaque activité</td></tr><tr><td>Utilisation</td><td>Q10 à Q14</td><td>fréquence, temps par jour, raisons, thèmes, moments</td></tr><tr><td>Études et vie sociale</td><td>Q15 à Q17</td><td>effets perçus, devoirs repoussés sur 7 jours</td></tr><tr><td>Bien-être et comparaison</td><td>Q18 à Q21</td><td>ressenti après usage, comparaison aux autres</td></tr><tr><td>Quotidien et information</td><td>Q22 à Q24</td><td>sommeil, information, envie de réduire</td></tr></tbody>
+            </table>
+          </div>
+                <p>Les échelles sont homogènes pour pouvoir comparer les réponses entre elles : fréquence en 5 niveaux (de « jamais » à « très souvent ») et accord en 5 niveaux (de « pas du tout d'accord » à « tout à fait d'accord »).</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Gérer les parcours</h3>
+                <p>Deux filtres évitent de poser des questions qui n'ont pas de sens pour le répondant :</p>
+                <ul>
+                  <li>un étudiant qui n'a utilisé aucun réseau social en 30 jours répond seulement à la question 6 (pourquoi), puis le questionnaire se termine ;</li>
+                  <li>un étudiant qui ne se compare « jamais » aux autres passe directement de la question 20 à la question 22.</li>
+                </ul>
+                <div class="md-alert md-alert--important">
+                  <p class="md-alert__title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Pourquoi c'est important</p>
+                  <p>Une question posée à quelqu'un qui n'est pas concerné produit des réponses au hasard, qui faussent ensuite les pourcentages. Les filtres protègent la qualité des données dès la collecte.</p>
+                </div>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Automatiser la mise en ligne</h3>
+                <p>Plutôt que de saisir le formulaire à la main, j'ai écrit un script Google Apps Script qui le génère entièrement : questions, échelles, sections, filtres et réglages d'anonymat. Une correction se fait dans le script, et le formulaire est reconstruit à l'identique, sans risque d'oubli.</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>SAE106_script_Google_Forms.gs</span>
+                    <span class="md-code__lines">L298–L309 · filtres</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">298</span><span class="c1">// ---------- Renvois (filtres) ----------</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">299</span><span class="nx">q5</span><span class="p">.</span><span class="nx">setChoices</span><span class="p">(</span><span class="p">[</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">300</span><span class="w">  </span><span class="nx">q5</span><span class="p">.</span><span class="nx">createChoice</span><span class="p">(</span><span class="s2">&quot;Oui&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">pbReseaux</span><span class="p">)</span><span class="p">,</span><span class="w"> </span><span class="c1">// Oui -&gt; Q7</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">301</span><span class="w">  </span><span class="nx">q5</span><span class="p">.</span><span class="nx">createChoice</span><span class="p">(</span><span class="s2">&quot;Non&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">pbNon</span><span class="p">)</span><span class="w">      </span><span class="c1">// Non -&gt; Q6 puis fin</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">302</span><span class="p">]</span><span class="p">)</span><span class="p">;</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">303</span><span class="nx">q20</span><span class="p">.</span><span class="nx">setChoices</span><span class="p">(</span><span class="p">[</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">304</span><span class="w">  </span><span class="nx">q20</span><span class="p">.</span><span class="nx">createChoice</span><span class="p">(</span><span class="s2">&quot;Jamais&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">pbQuotidien</span><span class="p">)</span><span class="p">,</span><span class="w">                                   </span><span class="c1">// Jamais -&gt; Q22</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">305</span><span class="w">  </span><span class="nx">q20</span><span class="p">.</span><span class="nx">createChoice</span><span class="p">(</span><span class="s2">&quot;Rarement&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">FormApp</span><span class="p">.</span><span class="nx">PageNavigationType</span><span class="p">.</span><span class="nx">CONTINUE</span><span class="p">)</span><span class="p">,</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">306</span><span class="w">  </span><span class="nx">q20</span><span class="p">.</span><span class="nx">createChoice</span><span class="p">(</span><span class="s2">&quot;Parfois&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">FormApp</span><span class="p">.</span><span class="nx">PageNavigationType</span><span class="p">.</span><span class="nx">CONTINUE</span><span class="p">)</span><span class="p">,</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">307</span><span class="w">  </span><span class="nx">q20</span><span class="p">.</span><span class="nx">createChoice</span><span class="p">(</span><span class="s2">&quot;Souvent&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">FormApp</span><span class="p">.</span><span class="nx">PageNavigationType</span><span class="p">.</span><span class="nx">CONTINUE</span><span class="p">)</span><span class="p">,</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">308</span><span class="w">  </span><span class="nx">q20</span><span class="p">.</span><span class="nx">createChoice</span><span class="p">(</span><span class="s2">&quot;Très souvent&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">FormApp</span><span class="p">.</span><span class="nx">PageNavigationType</span><span class="p">.</span><span class="nx">CONTINUE</span><span class="p">)</span></span><span class="code__line"><span class="code__ln" aria-hidden="true">309</span><span class="p">]</span><span class="p">)</span><span class="p">;</span></span></code></pre>
+                </figure>
+                <p>Le script crée aussi la feuille de réponses liée au formulaire, prête pour l'export. Une version papier recto-verso reprend exactement la même structure.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>Collecter et traiter</h3>
+                <p>Diffusion auprès des différentes formations du site, puis export des réponses. Avant toute analyse :</p>
+                <ul>
+                  <li>codage des modalités et des échelles en valeurs exploitables ;</li>
+                  <li>contrôle des réponses incomplètes ou incohérentes (par exemple deux choix exclusifs cochés ensemble) ;</li>
+                  <li>vérification que les filtres ont bien été respectés.</li>
+                </ul>
+                <p>Traitement statistique : tris à plat pour décrire chaque question, puis tris croisés par formation, niveau et genre pour comparer les profils.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-6"><span class="md-step__n" aria-hidden="true">06</span>Restituer</h3>
+                <p>Rapport de synthèse : profil des répondants, usages, puis effets perçus sur les études, la vie sociale et le bien-être, avec un graphique par résultat clé et une partie consacrée aux limites de l'enquête (taille et représentativité de l'échantillon, réponses déclaratives).</p>
+              </li>
+          </ol>
+
+          <h2 data-reveal class="md-h2" id="resultats">Résultats et livrables</h2>
+          <ul data-reveal>
+            <li>Un questionnaire de 24 questions, en ligne et sur papier, avec un parcours adapté à chaque répondant.</li>
+            <li>Un script qui reconstruit le formulaire et sa feuille de réponses en une exécution.</li>
+            <li>Une base de réponses codée et contrôlée, prête pour l'analyse.</li>
+            <li>Un rapport de synthèse avec tris à plat, tris croisés, graphiques et limites.</li>
+          </ul>
+
+          <h2 data-reveal class="md-h2" id="apprentissages">Ce que j'ai appris</h2>
+          <ul data-reveal class="md-checklist"><li><strong>Une enquête se joue avant la collecte</strong> : une question mal posée ne se rattrape pas à l'analyse.</li><li><strong>Définir les mots</strong> (« réseau social », « 30 derniers jours ») pour que chacun réponde à la même question.</li><li><strong>Filtrer les parcours</strong> pour ne pas polluer les données avec des réponses non concernées.</li><li><strong>Automatiser ce qui se répète</strong> : un script plutôt qu'une saisie manuelle, donc un formulaire reproductible.</li></ul>
+
+        </div>
+        <footer class="readme__foot">
+          <a class="button button--secondary" href="dashboard-adidas.html">
+            Projet suivant : Ventes Adidas
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Anis Nefikha</div>
+  </footer>
+
 </body>
 </html>
