@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Interroger la base d&#x27;une plateforme de streaming, et vérifier chaque résultat · Anis Nefikha</title>
+  <meta name="description" content="Répondre aux questions d&#x27;une plateforme sur son catalogue et son audience. 45 requêtes sous SQLite puis Access, avec contrôle du nombre de lignes. 3 comptes rendus, dont un piège WHERE / ON qui faisait perdre 39 abonnés.">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta property="og:title" content="Interroger la base d&#x27;une plateforme de streaming, et vérifier chaque résultat · Anis Nefikha">
+  <meta property="og:description" content="Répondre aux questions d&#x27;une plateforme sur son catalogue et son audience. 45 requêtes sous SQLite puis Access, avec contrôle du nombre de lignes. 3 comptes rendus, dont un piège WHERE / ON qui faisait perdre 39 abonnés.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anis-nefikha.github.io/projets/sql-cineflux.html">
+  <meta property="og:image" content="https://anis-nefikha.github.io/assets/images/apercu-partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://anis-nefikha.github.io/projets/sql-cineflux.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Crect x='10' y='18' width='44' height='28' rx='5' fill='%23fff'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='15' fill='%230b0d12'%3EAN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261201">
+  <script>document.documentElement.classList.add('js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver'in window){document.documentElement.classList.add('js-reveal');setTimeout(function(){document.querySelectorAll('[data-reveal]').forEach(function(n){n.classList.add('is-in')})},3000)}</script>
+  <script src="../js/site.js?v=20261201" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Anis Nefikha, accueil"><span class="brand-mark">AN</span><span class="brand-name">Anis Nefikha</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../#cas" aria-current="page">Études de cas</a>
+      <a href="../#competences">Compétences</a>
+      <a href="../#parcours">Parcours</a>
+      <a class="nav-cta" href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="case-hero on-navy">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">/</span><a href="../#cas">Études de cas</a><span aria-hidden="true">/</span><span>SAÉ 1.01 · Bases de données</span></nav>
+      <ul class="tags"><li class="tag">SQL</li><li class="tag">SQLite</li><li class="tag">Access</li><li class="tag">Jointures</li></ul>
+      <h1>Interroger la base d&#x27;une plateforme de streaming, et vérifier chaque résultat</h1>
+      <p class="lead">Étude de cas CinéFlux : une plateforme de streaming pose 45 questions sur son catalogue, ses abonnés et leurs visionnages. Je les traduis en requêtes SQL, sous SQLite puis sous Access, et je contrôle chaque résultat.</p>
+      <div class="btns"><a class="btn" href="../#cas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Toutes les études de cas</a></div>
+      <dl class="meta-grid"><div><dt>Cadre</dt><dd>SAÉ 1.01, BUT SD, IUT de Lille · nov. 2026</dd></div><div><dt>Base</dt><dd>1 000 films, 919 abonnés, visionnages, licences, acteurs, réalisateurs</dd></div><div><dt>Outils</dt><dd>SQL (SQLite), Microsoft Access</dd></div><div><dt>Livrable</dt><dd>3 comptes rendus : requête, nombre de lignes, capture, explication</dd></div></dl>
+    </div>
+  </section>
+  <div class="band" style="padding-top:clamp(32px,4vw,56px)">
+    <div class="wrap">
+      <div class="kpis" data-reveal><div><b>45</b><span>questions métier traitées</span></div><div><b>2</b><span>SGBD : SQLite et Access</span></div><div><b>1 000</b><span>films au catalogue</span></div><div><b>919</b><span>abonnés</span></div></div>
+      
+      <div class="story">
+      <section class="chapter" id="enjeu" data-reveal>
+        <div class="chapter-label"><span class="mono">01</span><h2>Enjeu</h2></div>
+        <div class="chapter-body">
+          <p>CinéFlux veut piloter son catalogue et son audience : quels films ne sont jamais regardés, quelles licences ne servent à rien, quels abonnés décrochent. Chaque réponse peut déclencher une décision (retirer un film, relancer un abonné). Une requête qui « tourne » mais compte mal mène à une mauvaise décision.</p>
+          <p>Ma règle : une requête n'est terminée que lorsque son nombre de lignes est expliqué.</p>
+        </div>
+      </section>
+      <section class="chapter" id="methode" data-reveal>
+        <div class="chapter-label"><span class="mono">02</span><h2>Méthode</h2></div>
+        <div class="chapter-body">
+          <p>Pour chaque question : reformuler le besoin, écrire la requête sous SQLite, relever le nombre de lignes, le confronter à un ordre de grandeur connu, puis traduire la requête pour Access.</p>
+          <div class="code"><div class="code-top"><span>Q31 · Réalisateurs avec au moins 6 films</span><span>SQLite · 28 lignes</span></div><pre><span class="k">SELECT</span> prenom_real || ' ' || nom_real <span class="k">AS</span> nom_prenom, COUNT(titre) <span class="k">AS</span> nb_film
+<span class="k">FROM</span> FILM <span class="k">INNER JOIN</span> REALISATEUR <span class="k">ON</span> FILM.id_real = REALISATEUR.id_real
+<span class="k">GROUP BY</span> nom_prenom
+<span class="k">HAVING</span> nb_film >= 6
+<span class="k">ORDER BY</span> nb_film <span class="k">DESC</span>;</pre></div>
+          <h3>Le contrôle qui a tout changé : WHERE ou ON ?</h3>
+          <p>Basculez entre les deux versions : même question, même base, deux réponses différentes.</p>
+          <div class="demo" data-demo="where-on">
+            <div class="demo-top"><p>Q34 · Inscrits 2026 : visionnages de septembre, y compris ceux à 0</p>
+              <div class="ledger-switch" role="group" aria-label="Version de la requête"><button type="button" data-v="where" aria-pressed="true">Filtre dans le WHERE</button><button type="button" data-v="on" aria-pressed="false">Filtre dans le ON</button></div></div>
+            <div class="code" style="margin-top:0"><div class="code-top"><span data-label>Première version</span><span>SQLite</span></div><pre data-code="where"><span class="k">SELECT</span> COUNT(minutes_vues) <span class="k">AS</span> visionnage, ABONNE.id_abonne
+<span class="k">FROM</span> ABONNE <span class="k">LEFT JOIN</span> VISIONNAGE
+  <span class="k">ON</span> ABONNE.id_abonne = VISIONNAGE.id_abonne
+<span class="k">WHERE</span> <span class="bad">strftime('%Y-%m', date_vis) = '2026-09'</span>
+  <span class="k">AND</span> strftime('%Y', date_inscription) = '2026'
+<span class="k">GROUP BY</span> ABONNE.id_abonne;</pre><pre data-code="on" hidden><span class="k">SELECT</span> COUNT(minutes_vues) <span class="k">AS</span> visionnage, ABONNE.id_abonne
+<span class="k">FROM</span> ABONNE <span class="k">LEFT JOIN</span> VISIONNAGE
+  <span class="k">ON</span> ABONNE.id_abonne = VISIONNAGE.id_abonne
+ <span class="hl"><span class="k">AND</span> strftime('%Y-%m', date_vis) = '2026-09'</span>
+<span class="k">WHERE</span> strftime('%Y', date_inscription) = '2026'
+<span class="k">GROUP BY</span> ABONNE.id_abonne;</pre></div>
+            <div class="ledger-rows">
+              <div class="lrow"><span class="lrow-label">Lignes</span><span class="lbar is-bad" data-bar="rows"><i style="--w:74%"></i></span><span class="lval" data-val="rows">111</span></div>
+              <div class="lrow"><span class="lrow-label">À zéro</span><span class="lbar is-bad" data-bar="zero"><i style="--w:0%"></i></span><span class="lval" data-val="zero">0</span></div>
+            </div>
+            <div class="ledger-verdict is-bad" data-verdict aria-live="polite"><span class="stamp">FAUX</span><span>111 lignes et aucun abonné à 0, alors que 150 abonnés se sont inscrits en 2026. Le WHERE s'applique après la jointure : il élimine les lignes NULL créées par le LEFT JOIN.</span></div>
+          </div>
+          <h3>Deux SGBD, deux syntaxes</h3>
+          <p>Access n'accepte pas tout ce que SQLite accepte. J'ai adapté chaque requête : <code>&amp;</code> au lieu de <code>||</code> pour concaténer, <code>\</code> et <code>mod</code> pour la division entière, alias entre crochets, et une sous-requête quand Access refuse une condition sur une seule table dans le <code>ON</code>.</p>
+          <h3>Expliquer, pas seulement exécuter</h3>
+          <ul>
+            <li><strong>Q33</strong> : 26 films n'ont aucune licence, mais 34 n'ont jamais été regardés. L'écart de 8 correspond aux films sous licence que personne n'a lancés.</li>
+            <li><strong>Q38</strong> : le ou les films les mieux notés, sans <code>LIMIT</code> ni <code>TOP</code>. Un <code>LIMIT 1</code> aurait masqué les ex æquo ; une sous-requête sur le <code>MAX</code> les garde tous.</li>
+            <li><strong>Q17</strong> : <code>COUNT(prix_acte)</code> ignore les NULL, ce qui donne directement le nombre de films proposés à l'acte.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="chapter" id="resultat" data-reveal>
+        <div class="chapter-label"><span class="mono">03</span><h2>Résultat</h2></div>
+        <div class="chapter-body">
+          <p>Trois comptes rendus, avec pour chaque question la requête, le nombre de lignes, une capture du résultat et une explication. Quelques réponses :</p>
+          <div class="scroll"><table class="data">
+            <thead><tr><th>Question</th><th>Réponse</th></tr></thead>
+            <tbody>
+              <tr><td>Films proposés en location à l'acte</td><td class="num">87 / 1 000 · 2 prix</td></tr>
+              <tr><td>Films courts / standards / longs</td><td class="num">58 / 858 / 84</td></tr>
+              <tr><td>Réalisateurs avec au moins 6 films</td><td class="num">28</td></tr>
+              <tr><td>Abonnés sans aucun visionnage</td><td class="num">30 / 919</td></tr>
+              <tr><td>Films jamais proposés / jamais regardés</td><td class="num">26 / 34</td></tr>
+              <tr><td>Inscrits 2026 sans visionnage en septembre</td><td class="num">39 / 150</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+        <section class="chapter" data-reveal>
+          <div class="chapter-label"><span class="mono">Bilan</span><h2>Compétences mobilisées</h2></div>
+          <div class="chapter-body"><ul class="tags skills-proved"><li class="tag">SQL</li><li class="tag">Jointures internes et externes</li><li class="tag">Agrégats et HAVING</li><li class="tag">Sous-requêtes</li><li class="tag">SQLite</li><li class="tag">Access</li><li class="tag">Contrôle des résultats</li></ul></div>
+        </section>
+      </div>
+      <a class="next-case" href="enquete-reseaux-sociaux.html" data-reveal style="margin-top:40px">
+        <span class="mono">Étude de cas suivante · SAÉ 1.06 · Enquête statistique</span>
+        <b>Enquête : les étudiants de Roubaix et les réseaux sociaux <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+      </a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Anis Nefikha · Lille</span>
+    <nav aria-label="Liens externes">
+      <a href="https://www.linkedin.com/in/anis-nefikha" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/anis-nefikha" rel="noopener">GitHub</a>
+      <a href="../assets/cv/cv-anis-nefikha.pdf">CV (PDF)</a>
+      <a href="mailto:nefikhaanis9@gmail.com">nefikhaanis9@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

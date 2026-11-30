@@ -5,35 +5,25 @@ Science des Données (IUT de Lille), à la recherche d'un stage d'un mois en dat
 
 ## Stack
 
-- HTML5, CSS natif, JavaScript vanilla
-- Aucun framework, aucun build, aucune dépendance
-- Contenu écrit directement dans le HTML (pas de rendu JavaScript)
-- JavaScript limité au lien actif de la navigation et aux apparitions au défilement
+- HTML5, CSS natif, JavaScript vanilla, aucun framework ni build
+- Contenu écrit dans le HTML ; le JavaScript n'ajoute que des interactions
+  (registre des contrôles du hero, filtre des études de cas, démonstrateur WHERE / ON,
+  apparitions au défilement). Sans JavaScript, tout reste lisible.
+- Polices Geist et Geist Mono (Google Fonts). Thème clair et sombre automatiques.
 
 ## Arborescence
 
 ```
-portfolio/
-├── index.html               accueil, projets, compétences, à propos et contact
+├── index.html                         accueil : hero, études de cas, compétences, parcours, contact
 ├── projets/
-│   └── dashboard-adidas.html         README du projet Excel
-├── centres-interet/                  une page par centre d'intérêt (JJB, voyages, …)
-├── css/
-│   ├── 01-tokens.css        variables uniquement
-│   ├── 02-base.css          reset minimal, typographie de base, focus visible
-│   ├── 03-layout.css        conteneur, header, sections, grille, breakpoints
-│   └── 04-components.css    cartes projets, badges, boutons, timeline
-├── js/
-│   └── main.js              lien actif, sommaire, apparitions au défilement
-├── assets/
-│   ├── images/              photo, bannière, photos des centres d'intérêt, captures des projets
-│   └── cv/                  CV en PDF
-├── README.md
-└── .gitignore
+│   ├── dashboard-adidas.html          reporting Excel (projet personnel)
+│   ├── sql-cineflux.html              SAÉ 1.01, requêtes SQL
+│   └── enquete-reseaux-sociaux.html   SAÉ 1.06, enquête statistique
+├── centres-interet/                   JJB et voyages (e-commerce.html redirige vers l'accueil)
+├── css/site.css                       tout le style, tokens en tête de fichier
+├── js/site.js                         interactions
+└── assets/                            images, captures, CV en PDF
 ```
-
-Les CSS sont chargés dans l'ordre de leur préfixe numérique : chaque fichier peut
-s'appuyer sur les précédents.
 
 ## Lancer en local
 
