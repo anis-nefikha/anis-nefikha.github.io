@@ -17,9 +17,12 @@ portfolio/
 ├── index.html               accueil, projets, compétences, à propos et contact
 ├── projets/
 │   ├── dashboard-adidas.html         README du projet Excel
-│   ├── sql-cineflux.html             SAÉ 1.01, requêtes SQL (généré par outils/pages_sae.py)
-│   ├── enquete-reseaux-sociaux.html  SAÉ 1.06, enquête (généré par outils/pages_sae.py)
-│   └── etude-prime-velo.html         TP stats, prime vélo (généré par outils/page_prime_velo.py)
+│   ├── francobois-cloture-is.html    BTS CG E6, clôture et IS (outils/pages_star.py)
+│   ├── cartelort-immobilisations.html BTS CG E6, immobilisations (outils/pages_star.py)
+│   ├── douce-musique-ebp-tva.html    BTS CG E6, EBP et TVA (outils/pages_star.py)
+│   ├── sql-cineflux.html             SAÉ 1.01, requêtes SQL (outils/pages_star.py)
+│   ├── enquete-reseaux-sociaux.html  SAÉ 1.06, enquête (outils/pages_star.py)
+│   └── etude-prime-velo.html         TP stats, prime vélo (outils/pages_star.py)
 ├── centres-interet/                  une page par centre d'intérêt (JJB, voyages, …)
 ├── css/
 │   ├── 01-tokens.css        variables uniquement

@@ -126,7 +126,7 @@
         </div>
 
         <div class="hero__text">
-          <p class="hero__intro" data-reveal>Étudiant en Science des Données, j'ai passé deux ans en alternance comme collaborateur comptable. J'y contrôlais notamment les données de TVA de 15 dossiers clients. J'en garde un réflexe&nbsp;: vérifier les chiffres avant de m'en servir.</p>
+          <p class="hero__intro" data-reveal>Étudiant en Science des Données, j'ai des <strong>bases comptables solides</strong>&nbsp;: un BTS Comptabilité et Gestion et deux ans en cabinet comptable. Je sais lire un bilan et un compte de résultat, en repérer vite les postes importants et les analyser, un atout rare en data. J'en garde aussi un réflexe&nbsp;: vérifier les chiffres avant de m'en servir.</p>
 
           <p class="hero__goal" data-reveal>Je recherche un <strong>stage d'un mois en juillet-août 2027</strong> pour mettre un pied dans le monde de la data, et je continue de me former en Python et en SQL d'ici là.</p>
 
@@ -178,8 +178,223 @@
       <div class="container">
         <h2 id="projets-titre" class="section-title" data-reveal><span class="section-number" aria-hidden="true">01</span>Projets</h2>
 
-        <!-- Chaque carte ouvre la page du projet (README complet). Pages SAÉ : outils/pages_sae.py -->
-        <ul class="project-list grid">
+        <!-- Projets classés par matière. Chaque carte ouvre la page du projet, rédigée en STAR : outils/pages_star.py -->
+        <div class="project-category" id="projets-compta">
+          <div class="project-category__head" data-reveal>
+            <h3 class="project-category__title"><span aria-hidden="true">A</span>Comptabilité &amp; gestion</h3>
+            <p class="project-category__desc">Cas du BTS Comptabilité et Gestion : clôture, fiscalité, immobilisations, TVA.</p>
+          </div>
+          <ul class="project-list grid">
+          <li data-reveal>
+            <article class="project-card">
+              <div class="project-card__cover" aria-hidden="true">
+                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <rect width="320" height="140" fill="#13213A"/>
+                  <rect x="16" y="16" width="288" height="108" rx="6" fill="#0A0F18" fill-opacity=".55" stroke="#8DB4E8" stroke-opacity=".22"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#A6B1C2"><text x="30" y="38">RÉSULTAT COMPTABLE</text><text x="30" y="60">+ AMENDE RÉINTÉGRÉE</text><text x="30" y="82">= RÉSULTAT FISCAL</text><text x="30" y="108" fill="#FF5A36">IS 15 % · 25 %</text></g>
+                  <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#ECEFF4" text-anchor="end"><text x="288" y="38">balance déf.</text><text x="288" y="60">+ 300 €</text><text x="288" y="82">2058-A</text><text x="288" y="108">4 acomptes</text></g>
+                  <path d="M30 90h258" stroke="#8DB4E8" stroke-opacity=".35"/>
+                </svg>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-table"/></svg></span>
+                  <p class="project-card__kicker">BTS CG · E6 · Clôture · Fiscalité</p>
+                </div>
+                <h3 class="project-card__title"><a class="project-card__link" href="projets/francobois-cloture-is.html">Francobois : clôturer l'exercice et calculer l'IS</a></h3>
+                <p class="project-card__summary">Écritures d'inventaire (charge constatée d'avance, créance douteuse de 47&nbsp;377&nbsp;€, congés payés), résultat fiscal, IS à deux taux et échéancier.</p>
+                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </article>
+          </li>
+          <li data-reveal>
+            <article class="project-card">
+              <div class="project-card__cover" aria-hidden="true">
+                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <rect width="320" height="140" fill="#13213A"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2"><text x="18" y="26">AMORTISSEMENT DÉGRESSIF · PRESSE OFFSET</text></g>
+                  <g fill="#8DB4E8"><rect x="24" y="44" width="34" height="76" rx="2" fill="#FF5A36"/><rect x="70" y="64" width="34" height="56" rx="2"/><rect x="116" y="80" width="34" height="40" rx="2"/><rect x="162" y="91" width="34" height="29" rx="2"/><rect x="208" y="99" width="34" height="21" rx="2"/><rect x="254" y="99" width="34" height="21" rx="2"/></g>
+                  <path d="M18 120h284" stroke="#A6B1C2" stroke-opacity=".5"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="8" fill="#ECEFF4"><text x="196" y="50">109 403 €</text></g>
+                </svg>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+                  <p class="project-card__kicker">BTS CG · E6 · Immobilisations · EBP</p>
+                </div>
+                <h3 class="project-card__title"><a class="project-card__link" href="projets/cartelort-immobilisations.html">Cartelort : investir, amortir et céder au meilleur coût fiscal</a></h3>
+                <p class="project-card__summary">Veille fiscale, coût de revient de 109&nbsp;403&nbsp;€ pour une presse offset, amortissement dégressif, cession et CERFA 2054-2055 recoupés avec EBP.</p>
+                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </article>
+          </li>
+          <li data-reveal>
+            <article class="project-card">
+              <div class="project-card__cover" aria-hidden="true">
+                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <rect width="320" height="140" fill="#13213A"/>
+                  <rect x="16" y="16" width="136" height="108" rx="6" fill="#0A0F18" fill-opacity=".55" stroke="#8DB4E8" stroke-opacity=".22"/>
+                  <rect x="168" y="16" width="136" height="108" rx="6" fill="#0A0F18" fill-opacity=".55" stroke="#8DB4E8" stroke-opacity=".22"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="8" fill="#A6B1C2"><text x="28" y="36">CA3 · EXCEL</text><text x="180" y="36">CA3 · EBP</text></g>
+                  <g fill="#8DB4E8" fill-opacity=".8"><rect x="28" y="50" width="100" height="6" rx="2"/><rect x="28" y="64" width="80" height="6" rx="2"/><rect x="28" y="78" width="90" height="6" rx="2"/><rect x="180" y="50" width="100" height="6" rx="2"/><rect x="180" y="64" width="80" height="6" rx="2"/><rect x="180" y="78" width="90" height="6" rx="2"/></g>
+                  <g font-family="JetBrains Mono, monospace" font-size="11" fill="#FF5A36"><text x="28" y="110">TVA due</text><text x="180" y="110">TVA due</text></g>
+                  <text x="160" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" fill="#3FBF8A">=</text>
+                </svg>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-box"/></svg></span>
+                  <p class="project-card__kicker">BTS CG · E6 · EBP · TVA</p>
+                </div>
+                <h3 class="project-card__title"><a class="project-card__link" href="projets/douce-musique-ebp-tva.html">Douce Musique : mettre en place EBP et déclarer la TVA</a></h3>
+                <p class="project-card__summary">Paramétrage d'un logiciel de gestion de zéro, stocks, transfert en comptabilité et déclaration de TVA calculée sur Excel puis comparée à celle d'EBP.</p>
+                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </article>
+          </li>
+          </ul>
+        </div>
+
+        <div class="project-category" id="projets-stats">
+          <div class="project-category__head" data-reveal>
+            <h3 class="project-category__title"><span aria-hidden="true">B</span>Statistique</h3>
+            <p class="project-category__desc">Enquêtes et études chiffrées, de la question de départ à la réponse.</p>
+          </div>
+          <ul class="project-list grid">
+          <li data-reveal>
+            <article class="project-card">
+              <div class="project-card__cover" aria-hidden="true">
+                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <defs>
+                    <linearGradient id="couvEnqFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3A5F"/><stop offset="1" stop-color="#0D1726"/></linearGradient>
+                  </defs>
+                  <rect width="320" height="140" fill="url(#couvEnqFond)"/>
+                  <rect x="16" y="16" width="120" height="108" rx="6" fill="#0A0F18" fill-opacity=".6" stroke="#8DB4E8" stroke-opacity=".22"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2"><text x="26" y="32">Q9 · FRÉQUENCE</text></g>
+                  <g fill="none" stroke="#8DB4E8" stroke-opacity=".7" stroke-width="1.3">
+                    <circle cx="32" cy="50" r="4.5"/><circle cx="52" cy="50" r="4.5"/><circle cx="92" cy="50" r="4.5"/><circle cx="112" cy="50" r="4.5"/>
+                    <circle cx="32" cy="72" r="4.5"/><circle cx="72" cy="72" r="4.5"/><circle cx="92" cy="72" r="4.5"/><circle cx="112" cy="72" r="4.5"/>
+                    <circle cx="52" cy="94" r="4.5"/><circle cx="72" cy="94" r="4.5"/><circle cx="92" cy="94" r="4.5"/><circle cx="112" cy="94" r="4.5"/>
+                  </g>
+                  <g fill="#FF5A36"><circle cx="72" cy="50" r="4.5"/><circle cx="52" cy="72" r="4.5"/><circle cx="32" cy="94" r="4.5"/></g>
+                  <path d="M26 110h100" stroke="#A6B1C2" stroke-opacity=".3"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2"><text x="150" y="32">RÉPONSES PAR THÈME</text></g>
+                  <g>
+                    <rect x="150" y="42" width="120" height="9" rx="2" fill="#38B6FF"/>
+                    <rect x="150" y="57" width="92" height="9" rx="2" fill="#3FBF8A"/>
+                    <rect x="150" y="72" width="140" height="9" rx="2" fill="#F5C542"/>
+                    <rect x="150" y="87" width="74" height="9" rx="2" fill="#F2545B"/>
+                    <rect x="150" y="102" width="104" height="9" rx="2" fill="#FF5A36"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-team"/></svg></span>
+                  <p class="project-card__kicker">SAÉ 1.06 · Enquête · Apps Script</p>
+                </div>
+                <h3 class="project-card__title"><a class="project-card__link" href="projets/enquete-reseaux-sociaux.html">Enquête : les étudiants de Roubaix et les réseaux sociaux</a></h3>
+                <p class="project-card__summary">Questionnaire de 24 questions à filtres, généré par script, puis tris à plat et croisés pour mesurer les usages et leurs effets perçus.</p>
+                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </article>
+          </li>
+          <li data-reveal>
+            <article class="project-card">
+              <div class="project-card__cover" aria-hidden="true">
+                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <defs>
+                    <linearGradient id="couvVeloFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3A5F"/><stop offset="1" stop-color="#0D1726"/></linearGradient>
+                  </defs>
+                  <rect width="320" height="140" fill="url(#couvVeloFond)"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2"><text x="18" y="26">ÉCART DE DURÉE (MIN)</text><text x="196" y="26">CIBLE PAR ZONE</text></g>
+                  <path d="M56 36v90" stroke="#A6B1C2" stroke-opacity=".45" stroke-dasharray="3 3"/>
+                  <rect x="64" y="44" width="108" height="26" rx="3" fill="#8DB4E8" fill-opacity=".18" stroke="#8DB4E8" stroke-opacity=".7"/>
+                  <path d="M118 44v26" stroke="#8DB4E8" stroke-width="3"/>
+                  <rect x="42" y="88" width="78" height="26" rx="3" fill="#FF5A36" fill-opacity=".2" stroke="#FF5A36"/>
+                  <path d="M77 88v26" stroke="#FF5A36" stroke-width="3"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="8" fill="#ECEFF4"><text x="18" y="61">VÉLO</text><text x="18" y="105" fill="#FF5A36">VAE</text></g>
+                  <g>
+                    <rect x="196" y="38" width="108" height="14" rx="2" fill="#2A3A52"/><rect x="196" y="38" width="45" height="14" rx="2" fill="#FF5A36"/>
+                    <rect x="196" y="60" width="108" height="14" rx="2" fill="#2A3A52"/><rect x="196" y="60" width="31" height="14" rx="2" fill="#8DB4E8"/>
+                    <rect x="196" y="82" width="108" height="14" rx="2" fill="#2A3A52"/><rect x="196" y="82" width="31" height="14" rx="2" fill="#8DB4E8"/>
+                    <rect x="196" y="104" width="108" height="14" rx="2" fill="#2A3A52"/><rect x="196" y="104" width="18" height="14" rx="2" fill="#8DB4E8"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-dashboard"/></svg></span>
+                  <p class="project-card__kicker">TP de statistique · Excel · TCD</p>
+                </div>
+                <h3 class="project-card__title"><a class="project-card__link" href="projets/etude-prime-velo.html">Prime vélo : quelle aide pour faire lâcher la voiture ?</a></h3>
+                <p class="project-card__summary">Étude sur 1&nbsp;800 actifs : 563 automobilistes visés, et une prime vélo électrique qui limite l'écart de trajet à +2,33&nbsp;min en médiane.</p>
+                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </article>
+          </li>
+          </ul>
+        </div>
+
+        <div class="project-category" id="projets-info">
+          <div class="project-category__head" data-reveal>
+            <h3 class="project-category__title"><span aria-hidden="true">C</span>Informatique</h3>
+            <p class="project-category__desc">Bases de données et programmation : SQL.</p>
+          </div>
+          <ul class="project-list grid">
+          <li data-reveal>
+            <article class="project-card">
+              <div class="project-card__cover" aria-hidden="true">
+                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
+                  <defs>
+                    <linearGradient id="couvSqlFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3A5F"/><stop offset="1" stop-color="#0D1726"/></linearGradient>
+                  </defs>
+                  <rect width="320" height="140" fill="url(#couvSqlFond)"/>
+                  <rect x="16" y="16" width="172" height="108" rx="6" fill="#0A0F18" fill-opacity=".6" stroke="#8DB4E8" stroke-opacity=".22"/>
+                  <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#ECEFF4">
+                    <text x="28" y="36"><tspan fill="#FF5A36">SELECT</tspan> COUNT(minutes_vues)</text>
+                    <text x="28" y="52"><tspan fill="#FF5A36">FROM</tspan> ABONNE</text>
+                    <text x="28" y="68"><tspan fill="#FF5A36">LEFT JOIN</tspan> VISIONNAGE</text>
+                    <text x="28" y="84"><tspan fill="#FF5A36">ON</tspan> … <tspan fill="#3FBF8A">AND sept. 2026</tspan></text>
+                    <text x="28" y="100"><tspan fill="#FF5A36">WHERE</tspan> inscription = 2026</text>
+                    <text x="28" y="116"><tspan fill="#FF5A36">GROUP BY</tspan> id_abonne;</text>
+                  </g>
+                  <g fill="#0A0F18" fill-opacity=".55" stroke="#8DB4E8" stroke-opacity=".22">
+                    <rect x="200" y="16" width="104" height="50" rx="6"/>
+                    <rect x="200" y="74" width="104" height="50" rx="6"/>
+                  </g>
+                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2">
+                    <text x="210" y="32">LIGNES</text>
+                    <text x="210" y="90">ABONNÉS À 0</text>
+                  </g>
+                  <g font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600" fill="#ECEFF4">
+                    <text x="210" y="56">150</text>
+                    <text x="210" y="114">39</text>
+                  </g>
+                  <path d="M262 52l5 5 9-11" fill="none" stroke="#3FBF8A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__head">
+                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-database"/></svg></span>
+                  <p class="project-card__kicker">SAÉ 1.01 · SQL · Access</p>
+                </div>
+                <h3 class="project-card__title"><a class="project-card__link" href="projets/sql-cineflux.html">CinéFlux : interroger la base d'une plateforme de streaming</a></h3>
+                <p class="project-card__summary">29 requêtes sur 17 tables, sous SQLite et Access, avec un contrôle du nombre de lignes qui a révélé 39 abonnés perdus par un mauvais filtre.</p>
+                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </article>
+          </li>
+          </ul>
+        </div>
+
+        <div class="project-category" id="projets-reporting">
+          <div class="project-category__head" data-reveal>
+            <h3 class="project-category__title"><span aria-hidden="true">D</span>Reporting</h3>
+            <p class="project-category__desc">Tableaux de bord Excel sur données contrôlées.</p>
+          </div>
+          <ul class="project-list grid">
           <li data-reveal>
             <article class="project-card">
               <div class="project-card__cover" aria-hidden="true">
@@ -217,7 +432,7 @@
               <div class="project-card__body">
                 <div class="project-card__head">
                   <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-dashboard"/></svg></span>
-                  <p class="project-card__kicker">Projet 01 · Excel · TCD · Dashboard</p>
+                  <p class="project-card__kicker">Projet personnel · Excel · TCD · Dashboard</p>
                 </div>
                 <h3 class="project-card__title"><a class="project-card__link" href="projets/dashboard-adidas.html">Analyse des ventes Adidas aux États-Unis</a></h3>
                 <p class="project-card__summary">Tableau de bord interactif construit dans Excel à partir de 9&nbsp;648 ventes Adidas aux États-Unis, avec un audit de la qualité des données avant toute analyse.</p>
@@ -225,122 +440,8 @@
               </div>
             </article>
           </li>
-          <li data-reveal>
-            <article class="project-card">
-              <div class="project-card__cover" aria-hidden="true">
-                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
-                  <defs>
-                    <linearGradient id="couvSqlFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3A5F"/><stop offset="1" stop-color="#0D1726"/></linearGradient>
-                  </defs>
-                  <rect width="320" height="140" fill="url(#couvSqlFond)"/>
-                  <rect x="16" y="16" width="172" height="108" rx="6" fill="#0A0F18" fill-opacity=".6" stroke="#8DB4E8" stroke-opacity=".22"/>
-                  <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="#ECEFF4">
-                    <text x="28" y="36"><tspan fill="#FF5A36">SELECT</tspan> COUNT(minutes_vues)</text>
-                    <text x="28" y="52"><tspan fill="#FF5A36">FROM</tspan> ABONNE</text>
-                    <text x="28" y="68"><tspan fill="#FF5A36">LEFT JOIN</tspan> VISIONNAGE</text>
-                    <text x="28" y="84"><tspan fill="#FF5A36">ON</tspan> … <tspan fill="#3FBF8A">AND sept. 2026</tspan></text>
-                    <text x="28" y="100"><tspan fill="#FF5A36">WHERE</tspan> inscription = 2026</text>
-                    <text x="28" y="116"><tspan fill="#FF5A36">GROUP BY</tspan> id_abonne;</text>
-                  </g>
-                  <g fill="#0A0F18" fill-opacity=".55" stroke="#8DB4E8" stroke-opacity=".22">
-                    <rect x="200" y="16" width="104" height="50" rx="6"/>
-                    <rect x="200" y="74" width="104" height="50" rx="6"/>
-                  </g>
-                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2">
-                    <text x="210" y="32">LIGNES</text>
-                    <text x="210" y="90">ABONNÉS À 0</text>
-                  </g>
-                  <g font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600" fill="#ECEFF4">
-                    <text x="210" y="56">150</text>
-                    <text x="210" y="114">39</text>
-                  </g>
-                  <path d="M262 52l5 5 9-11" fill="none" stroke="#3FBF8A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__head">
-                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-database"/></svg></span>
-                  <p class="project-card__kicker">Projet 02 · SAÉ 1.01 · SQL · Access</p>
-                </div>
-                <h3 class="project-card__title"><a class="project-card__link" href="projets/sql-cineflux.html">CinéFlux : interroger la base d'une plateforme de streaming</a></h3>
-                <p class="project-card__summary">45 questions métier traduites en SQL sous SQLite et Access, avec un contrôle du nombre de lignes qui a révélé 39 abonnés perdus par un mauvais filtre.</p>
-                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
-              </div>
-            </article>
-          </li>
-          <li data-reveal>
-            <article class="project-card">
-              <div class="project-card__cover" aria-hidden="true">
-                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
-                  <defs>
-                    <linearGradient id="couvEnqFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3A5F"/><stop offset="1" stop-color="#0D1726"/></linearGradient>
-                  </defs>
-                  <rect width="320" height="140" fill="url(#couvEnqFond)"/>
-                  <rect x="16" y="16" width="120" height="108" rx="6" fill="#0A0F18" fill-opacity=".6" stroke="#8DB4E8" stroke-opacity=".22"/>
-                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2"><text x="26" y="32">Q9 · FRÉQUENCE</text></g>
-                  <g fill="none" stroke="#8DB4E8" stroke-opacity=".7" stroke-width="1.3">
-                    <circle cx="32" cy="50" r="4.5"/><circle cx="52" cy="50" r="4.5"/><circle cx="92" cy="50" r="4.5"/><circle cx="112" cy="50" r="4.5"/>
-                    <circle cx="32" cy="72" r="4.5"/><circle cx="72" cy="72" r="4.5"/><circle cx="92" cy="72" r="4.5"/><circle cx="112" cy="72" r="4.5"/>
-                    <circle cx="52" cy="94" r="4.5"/><circle cx="72" cy="94" r="4.5"/><circle cx="92" cy="94" r="4.5"/><circle cx="112" cy="94" r="4.5"/>
-                  </g>
-                  <g fill="#FF5A36"><circle cx="72" cy="50" r="4.5"/><circle cx="52" cy="72" r="4.5"/><circle cx="32" cy="94" r="4.5"/></g>
-                  <path d="M26 110h100" stroke="#A6B1C2" stroke-opacity=".3"/>
-                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2"><text x="150" y="32">RÉPONSES PAR THÈME</text></g>
-                  <g>
-                    <rect x="150" y="42" width="120" height="9" rx="2" fill="#38B6FF"/>
-                    <rect x="150" y="57" width="92" height="9" rx="2" fill="#3FBF8A"/>
-                    <rect x="150" y="72" width="140" height="9" rx="2" fill="#F5C542"/>
-                    <rect x="150" y="87" width="74" height="9" rx="2" fill="#F2545B"/>
-                    <rect x="150" y="102" width="104" height="9" rx="2" fill="#FF5A36"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__head">
-                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-team"/></svg></span>
-                  <p class="project-card__kicker">Projet 03 · SAÉ 1.06 · Enquête · Apps Script</p>
-                </div>
-                <h3 class="project-card__title"><a class="project-card__link" href="projets/enquete-reseaux-sociaux.html">Enquête : les étudiants de Roubaix et les réseaux sociaux</a></h3>
-                <p class="project-card__summary">Questionnaire de 24 questions à filtres, généré par script, puis tris à plat et croisés pour mesurer les usages et leurs effets perçus.</p>
-                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
-              </div>
-            </article>
-          </li>
-          <li data-reveal>
-            <article class="project-card">
-              <div class="project-card__cover" aria-hidden="true">
-                <svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" focusable="false">
-                  <defs>
-                    <linearGradient id="couvVeloFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3A5F"/><stop offset="1" stop-color="#0D1726"/></linearGradient>
-                  </defs>
-                  <rect width="320" height="140" fill="url(#couvVeloFond)"/>
-                  <g font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing=".6" fill="#A6B1C2"><text x="18" y="26">ÉCART DE DURÉE (MIN)</text><text x="196" y="26">CIBLE PAR ZONE</text></g>
-                  <path d="M56 36v90" stroke="#A6B1C2" stroke-opacity=".45" stroke-dasharray="3 3"/>
-                  <rect x="64" y="44" width="108" height="26" rx="3" fill="#8DB4E8" fill-opacity=".18" stroke="#8DB4E8" stroke-opacity=".7"/>
-                  <path d="M118 44v26" stroke="#8DB4E8" stroke-width="3"/>
-                  <rect x="42" y="88" width="78" height="26" rx="3" fill="#FF5A36" fill-opacity=".2" stroke="#FF5A36"/>
-                  <path d="M77 88v26" stroke="#FF5A36" stroke-width="3"/>
-                  <g font-family="JetBrains Mono, monospace" font-size="8" fill="#ECEFF4"><text x="18" y="61">VÉLO</text><text x="18" y="105" fill="#FF5A36">VAE</text></g>
-                  <g>
-                    <rect x="196" y="38" width="108" height="14" rx="2" fill="#2A3A52"/><rect x="196" y="38" width="45" height="14" rx="2" fill="#FF5A36"/>
-                    <rect x="196" y="60" width="108" height="14" rx="2" fill="#2A3A52"/><rect x="196" y="60" width="31" height="14" rx="2" fill="#8DB4E8"/>
-                    <rect x="196" y="82" width="108" height="14" rx="2" fill="#2A3A52"/><rect x="196" y="82" width="31" height="14" rx="2" fill="#8DB4E8"/>
-                    <rect x="196" y="104" width="108" height="14" rx="2" fill="#2A3A52"/><rect x="196" y="104" width="18" height="14" rx="2" fill="#8DB4E8"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__head">
-                  <span class="project-logo" aria-hidden="true"><svg class="icon"><use href="#i-dashboard"/></svg></span>
-                  <p class="project-card__kicker">Projet 04 · Statistique descriptive · Excel</p>
-                </div>
-                <h3 class="project-card__title"><a class="project-card__link" href="projets/etude-prime-velo.html">Prime vélo : quelle aide pour faire lâcher la voiture ?</a></h3>
-                <p class="project-card__summary">Étude sur 1&nbsp;800 actifs : 563 automobilistes visés, et une prime vélo électrique qui limite l'écart de trajet à +2,33&nbsp;min en médiane.</p>
-                <span class="project-card__cta" aria-hidden="true">Lire le README <svg class="icon"><use href="#i-arrow-right"/></svg></span>
-              </div>
-            </article>
-          </li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -353,6 +454,17 @@
 
         <ul class="skill-groups">
           <li class="skill-group">
+            <p class="atout" data-reveal><strong>Mon atout en data&nbsp;:</strong> grâce à mon BTS et à mon alternance en cabinet, je comprends ce que les chiffres d'une entreprise veulent dire. Face à un bilan ou un compte de résultat, je repère vite les postes qui comptent et je sais expliquer d'où vient un résultat. Voir mes <a href="#projets-compta">projets de comptabilité</a>.</p>
+          </li>
+          <li class="skill-group">
+            <h3 class="skill-group__title" data-reveal>Comptabilité &amp; analyse financière</h3>
+            <ul class="skill-group__list">
+              <li data-reveal><span class="skill-logo" aria-hidden="true"><svg class="skill-logo__img" focusable="false" viewBox="0 0 24 24" fill="none" stroke="#ECEFF4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z" stroke="#F5C542"/></svg></span><span>Lecture du bilan et du compte de résultat <span class="skill-group__detail">Repérer les postes clés, expliquer un résultat, analyser</span></span></li>
+              <li data-reveal><span class="skill-logo" aria-hidden="true"><svg class="skill-logo__img" focusable="false" viewBox="0 0 24 24" fill="none" stroke="#ECEFF4" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#8DB4E8"/><path d="M12 3v18" stroke-opacity=".3"/></svg></span><span>Tenue, révision et clôture <span class="skill-group__detail">Inventaire, provisions, charges constatées d'avance, créances douteuses</span></span></li>
+              <li data-reveal><span class="skill-logo" aria-hidden="true"><svg class="skill-logo__img" focusable="false" viewBox="0 0 24 24" fill="none" stroke="#ECEFF4" stroke-width="1.5" stroke-linecap="round"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.5" stroke="#FF5A36"/><circle cx="16.5" cy="16.5" r="2.5" stroke="#FF5A36"/></svg></span><span>Fiscalité des entreprises <span class="skill-group__detail">TVA et déclaration CA3, impôt sur les sociétés, amortissements</span></span></li>
+            </ul>
+          </li>
+          <li class="skill-group">
             <h3 class="skill-group__title" data-reveal>Langages</h3>
             <ul class="skill-group__list">
               <li data-reveal><span class="skill-logo" aria-hidden="true"><svg class="skill-logo__img" focusable="false" viewBox="0 0 256 255"><defs><linearGradient id="logoPython0" x1="12.959%" x2="79.639%" y1="12.039%" y2="78.201%"><stop offset="0%" stop-color="#387EB8"/><stop offset="100%" stop-color="#366994"/></linearGradient><linearGradient id="logoPython1" x1="19.128%" x2="90.742%" y1="20.579%" y2="88.429%"><stop offset="0%" stop-color="#FFE052"/><stop offset="100%" stop-color="#FFC331"/></linearGradient></defs><path fill="url(#logoPython0)" d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072M92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13"/><path fill="url(#logoPython1)" d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897m34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13"/></svg></span>Python</li>
@@ -363,7 +475,7 @@
             <h3 class="skill-group__title" data-reveal>Outils &amp; compétences analytiques</h3>
             <ul class="skill-group__list">
               <li data-reveal><span class="skill-logo" aria-hidden="true"><svg class="skill-logo__img" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="logoExcel0" x1="4.494" x2="13.832" y1="-2092.086" y2="-2075.914" gradientTransform="translate(0 2100)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#18884f"/><stop offset=".5" stop-color="#117e43"/><stop offset="1" stop-color="#0b6631"/></linearGradient></defs><path fill="#185c37" d="M19.581 15.35L8.512 13.4v14.409A1.19 1.19 0 0 0 9.705 29h19.1A1.19 1.19 0 0 0 30 27.809V22.5Z"/><path fill="#21a366" d="M19.581 3H9.705a1.19 1.19 0 0 0-1.193 1.191V9.5L19.581 16l5.861 1.95L30 16V9.5Z"/><path fill="#107c41" d="M8.512 9.5h11.069V16H8.512Z"/><path d="M16.434 8.2H8.512v16.25h7.922a1.2 1.2 0 0 0 1.194-1.191V9.391A1.2 1.2 0 0 0 16.434 8.2" opacity=".1"/><path d="M15.783 8.85H8.512V25.1h7.271a1.2 1.2 0 0 0 1.194-1.191V10.041a1.2 1.2 0 0 0-1.194-1.191" opacity=".2"/><path d="M15.783 8.85H8.512V23.8h7.271a1.2 1.2 0 0 0 1.194-1.191V10.041a1.2 1.2 0 0 0-1.194-1.191" opacity=".2"/><path d="M15.132 8.85h-6.62V23.8h6.62a1.2 1.2 0 0 0 1.194-1.191V10.041a1.2 1.2 0 0 0-1.194-1.191" opacity=".2"/><path fill="url(#logoExcel0)" d="M3.194 8.85h11.938a1.193 1.193 0 0 1 1.194 1.191v11.918a1.193 1.193 0 0 1-1.194 1.191H3.194A1.19 1.19 0 0 1 2 21.959V10.041A1.19 1.19 0 0 1 3.194 8.85"/><path fill="#fff" d="m5.7 19.873l2.511-3.884l-2.3-3.862h1.847L9.013 14.6c.116.234.2.408.238.524h.017q.123-.281.26-.546l1.342-2.447h1.7l-2.359 3.84l2.419 3.905h-1.809l-1.45-2.711A2.4 2.4 0 0 1 9.2 16.8h-.024a1.7 1.7 0 0 1-.168.351l-1.493 2.722Z"/><path fill="#33c481" d="M28.806 3h-9.225v6.5H30V4.191A1.19 1.19 0 0 0 28.806 3"/><path fill="#107c41" d="M19.581 16H30v6.5H19.581Z"/></svg></span><span>Excel <span class="skill-group__detail">TCD, automatisation, analyse, <svg class="vba-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M9 9.5l3-2.5 3 2.5-3 2.5zM17 9.5l3-2.5 3 2.5-3 2.5zM13 6l3-2.5L19 6l-3 2.5z"/><rect x="3" y="13" width="26" height="15" rx="2.5"/><text x="16" y="24.5" text-anchor="middle">VBA</text></svg>notions de VBA</span></span></li>
-              <li data-reveal><span class="skill-logo" aria-hidden="true"><svg class="skill-logo__img skill-logo__img--wide" focusable="false" viewBox="0 4.8 24 14.4"><path fill="#00D639" d="M2.702 5.316C1.167 5.316 0 6.48 0 7.972c0 1.635 1.167 2.267 2.46 2.655c1.224.387 1.804.818 1.804 1.666c0 .86-.64 1.465-1.477 1.465c-.84 0-1.566-.604-1.566-1.535c0-.516.242-.647.242-.934c0-.33-.227-.574-.599-.574c-.423 0-.864.647-.864 1.566c0 1.48 1.266 2.57 2.787 2.57c1.535 0 2.701-1.163 2.701-2.656c0-1.623-1.166-2.267-2.472-2.655c-1.209-.372-1.792-.818-1.792-1.666c0-.845.626-1.45 1.463-1.45c.867 0 1.565.617 1.577 1.465c.016.388.285.617.599.617a.592.592 0 0 0 .61-.647c-.027-1.48-1.263-2.543-2.771-2.543m6.171 9.52c.683 0 1.21-.23 1.21-.69a.57.57 0 0 0-.557-.574c-.2 0-.341.085-.668.085c-.882 0-1.577-.76-1.577-1.65c0-.962.71-1.725 1.608-1.725c1.009 0 1.65.775 1.65 1.895v2.054c0 .36.284.604.625.604c.327 0 .61-.244.61-.604v-2.097c0-1.72-1.178-2.984-2.858-2.984c-1.566 0-2.86 1.22-2.86 2.856c0 1.58 1.282 2.83 2.817 2.83m6.257 3.848c1.535 0 2.701-1.163 2.701-2.656c0-1.635-1.166-2.267-2.472-2.655c-1.209-.387-1.792-.818-1.792-1.666s.64-1.465 1.463-1.465c.84 0 1.577.604 1.577 1.535c0 .519-.241.647-.241.934c0 .33.226.574.583.574c.441 0 .882-.647.882-1.566c0-1.48-1.278-2.57-2.801-2.57c-1.535 0-2.687 1.163-2.687 2.656c0 1.623 1.152 2.267 2.46 2.655c1.224.372 1.804.818 1.804 1.666c0 .86-.64 1.45-1.462 1.45c-.883 0-1.566-.601-1.578-1.465c-.015-.388-.3-.604-.598-.604c-.327 0-.626.216-.61.631c.011 1.499 1.247 2.546 2.77 2.546zm6.171-3.849c.795 0 1.424-.229 1.862-.503c.426-.272.595-.504.595-.76c0-.272-.2-.516-.568-.516c-.441 0-.795.66-1.877.66c-.952 0-1.707-.76-1.707-1.722c0-.95.725-1.724 1.635-1.724c.982 0 1.508.647 1.508 1.062c0 .116-.085.174-.2.174h-1.194c-.326 0-.568.216-.568.503c0 .314.242.546.568.546h1.636c.625 0 1.009-.33 1.009-.89c0-1.408-1.194-2.512-2.774-2.512c-1.566 0-2.83 1.263-2.83 2.84s1.312 2.842 2.905 2.842"/></svg></span><span>Sage Comptabilité <span class="skill-group__detail">Saisie, lettrage, immobilisations, révision des comptes</span></span></li>
+              <li data-reveal><span class="skill-logo" aria-hidden="true"><svg class="skill-logo__img skill-logo__img--wide" focusable="false" viewBox="0 4.8 24 14.4"><path fill="#00D639" d="M2.702 5.316C1.167 5.316 0 6.48 0 7.972c0 1.635 1.167 2.267 2.46 2.655c1.224.387 1.804.818 1.804 1.666c0 .86-.64 1.465-1.477 1.465c-.84 0-1.566-.604-1.566-1.535c0-.516.242-.647.242-.934c0-.33-.227-.574-.599-.574c-.423 0-.864.647-.864 1.566c0 1.48 1.266 2.57 2.787 2.57c1.535 0 2.701-1.163 2.701-2.656c0-1.623-1.166-2.267-2.472-2.655c-1.209-.372-1.792-.818-1.792-1.666c0-.845.626-1.45 1.463-1.45c.867 0 1.565.617 1.577 1.465c.016.388.285.617.599.617a.592.592 0 0 0 .61-.647c-.027-1.48-1.263-2.543-2.771-2.543m6.171 9.52c.683 0 1.21-.23 1.21-.69a.57.57 0 0 0-.557-.574c-.2 0-.341.085-.668.085c-.882 0-1.577-.76-1.577-1.65c0-.962.71-1.725 1.608-1.725c1.009 0 1.65.775 1.65 1.895v2.054c0 .36.284.604.625.604c.327 0 .61-.244.61-.604v-2.097c0-1.72-1.178-2.984-2.858-2.984c-1.566 0-2.86 1.22-2.86 2.856c0 1.58 1.282 2.83 2.817 2.83m6.257 3.848c1.535 0 2.701-1.163 2.701-2.656c0-1.635-1.166-2.267-2.472-2.655c-1.209-.387-1.792-.818-1.792-1.666s.64-1.465 1.463-1.465c.84 0 1.577.604 1.577 1.535c0 .519-.241.647-.241.934c0 .33.226.574.583.574c.441 0 .882-.647.882-1.566c0-1.48-1.278-2.57-2.801-2.57c-1.535 0-2.687 1.163-2.687 2.656c0 1.623 1.152 2.267 2.46 2.655c1.224.372 1.804.818 1.804 1.666c0 .86-.64 1.45-1.462 1.45c-.883 0-1.566-.601-1.578-1.465c-.015-.388-.3-.604-.598-.604c-.327 0-.626.216-.61.631c.011 1.499 1.247 2.546 2.77 2.546zm6.171-3.849c.795 0 1.424-.229 1.862-.503c.426-.272.595-.504.595-.76c0-.272-.2-.516-.568-.516c-.441 0-.795.66-1.877.66c-.952 0-1.707-.76-1.707-1.722c0-.95.725-1.724 1.635-1.724c.982 0 1.508.647 1.508 1.062c0 .116-.085.174-.2.174h-1.194c-.326 0-.568.216-.568.503c0 .314.242.546.568.546h1.636c.625 0 1.009-.33 1.009-.89c0-1.408-1.194-2.512-2.774-2.512c-1.566 0-2.83 1.263-2.83 2.84s1.312 2.842 2.905 2.842"/></svg></span><span>Sage &amp; EBP <span class="skill-group__detail">Saisie, lettrage, immobilisations, révision, TVA</span></span></li>
               <li data-reveal><span class="skill-logo" aria-hidden="true"><svg class="skill-logo__img" focusable="false" viewBox="0 0 24 24"><rect x="3" y="14.5" width="3.2" height="6.5" rx=".6" fill="#F2545B"/><rect x="7.6" y="10.5" width="3.2" height="10.5" rx=".6" fill="#38B6FF"/><rect x="12.2" y="13" width="3.2" height="8" rx=".6" fill="#F5C542"/><rect x="16.8" y="7.5" width="3.2" height="13.5" rx=".6" fill="#3FBF8A"/><path d="M2 21.4h20" stroke="#A6B1C2" stroke-width="1.2" stroke-linecap="round"/><path d="M4.6 10.4l4.6-4.2 4.6 2.6 4.6-5.4" fill="none" stroke="#ECEFF4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.6" cy="10.4" r="1.35" fill="#ECEFF4"/><circle cx="9.2" cy="6.2" r="1.35" fill="#F5C542"/><circle cx="13.8" cy="8.8" r="1.35" fill="#ECEFF4"/><circle cx="18.4" cy="3.4" r="1.35" fill="#F5C542"/></svg></span><span>Statistiques &amp; probabilités <span class="skill-group__detail">Fondamentaux en cours d'apprentissage au BUT SD</span></span></li>
             </ul>
           </li>
@@ -388,7 +500,7 @@
           <li class="timeline__item" data-reveal>
             <h3 class="timeline__title">BTS Comptabilité et Gestion (BTS CG)</h3>
             <p class="timeline__meta">Obtenu en alternance · 2024–2026</p>
-            <p class="timeline__text">Expérience en comptabilité &amp; gestion financière.</p>
+            <p class="timeline__text">Comptabilité générale, fiscalité, contrôle de gestion et analyse financière. Épreuve E6 : <a href="projets/francobois-cloture-is.html">Francobois</a>, <a href="projets/cartelort-immobilisations.html">Cartelort</a> et <a href="projets/douce-musique-ebp-tva.html">Douce Musique</a>.</p>
           </li>
         </ol>
       </div>
