@@ -323,11 +323,6 @@
 
 /* --- Breakpoint : desktop (1024px) -------------------------------------- */
 @media (min-width: 64em) {
-  /* Trois projets : une rangée de trois cartes */
-  .project-list > li {
-    grid-column: span 4;
-  }
-
   .nav-extra {
     display: inline;
   }

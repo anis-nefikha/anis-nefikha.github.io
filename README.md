@@ -18,7 +18,8 @@ portfolio/
 ├── projets/
 │   ├── dashboard-adidas.html         README du projet Excel
 │   ├── sql-cineflux.html             SAÉ 1.01, requêtes SQL (généré par outils/pages_sae.py)
-│   └── enquete-reseaux-sociaux.html  SAÉ 1.06, enquête (généré par outils/pages_sae.py)
+│   ├── enquete-reseaux-sociaux.html  SAÉ 1.06, enquête (généré par outils/pages_sae.py)
+│   └── etude-prime-velo.html         TP stats, prime vélo (généré par outils/page_prime_velo.py)
 ├── centres-interet/                  une page par centre d'intérêt (JJB, voyages, …)
 ├── css/
 │   ├── 01-tokens.css        variables uniquement
