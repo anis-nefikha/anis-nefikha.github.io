@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francobois : clôturer l&#x27;exercice et calculer l&#x27;impôt sur les sociétés — Anis Nefikha</title>
+  <meta name="description" content="Cas de BTS Comptabilité et Gestion (épreuve E6) : travaux d&#x27;inventaire, passage du résultat comptable au résultat fiscal, calcul de l&#x27;IS et échéancier des acomptes pour une SARL. Projet d&#x27;Anis Nefikha.">
+  <meta name="theme-color" content="#0A0F18">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Francobois : clôturer l&#x27;exercice et calculer l&#x27;impôt sur les sociétés — Anis Nefikha">
+  <meta property="og:description" content="Cas de BTS Comptabilité et Gestion (épreuve E6) : travaux d&#x27;inventaire, passage du résultat comptable au résultat fiscal, calcul de l&#x27;IS et échéancier des acomptes pour une SARL. Projet d&#x27;Anis Nefikha.">
+  <meta property="og:type" content="article">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google : uniquement les graisses utilisées, font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600&display=swap">
+
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css">
+  <link rel="stylesheet" href="../css/04-components.css">
+
+  <!-- Apparitions au défilement : masque les blocs [data-reveal] avant le premier affichage.
+       Mouvement réduit demandé, ou main.js indisponible : rien n'est masqué. -->
+  <script>
+    (function (root) {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+      root.classList.add('reveal-on');
+      setTimeout(function () {
+        if (!root.classList.contains('reveal-ready')) root.classList.remove('reveal-on');
+      }, 2500);
+    })(document.documentElement);
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Icônes (sprite SVG décoratif, réutilisé avec <use>) -->
+  <svg class="icon-sprite" aria-hidden="true" hidden>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3.5h4l2 4.5 2-4.5h4L15.5 10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 14.2c.6-.1 1.3-.2 2-.2 2.2 0 4 1.8 4 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2 1 2.2 2.5v3.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-4 4-9.3 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5M3 20.5h12M7 7.5h4"/><path d="M13.5 10H15a1.5 1.5 0 0 1 1.5 1.5v4.25a1.25 1.25 0 0 0 2.5 0V8.5L16.5 6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 8.5h17M8.5 8.5v12"/><path d="M11.5 17v-2.5M14.5 17v-5M17.5 17v-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 4.5A1.5 1.5 0 0 1 6 3h12.5v15H6a1.5 1.5 0 0 0-1.5 1.5zM4.5 19.5A1.5 1.5 0 0 0 6 21h12.5v-3"/><path d="M8.5 7h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.75"/><path d="M20.5 16l-5-5-8 8.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.75v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AN</span><span class="brand-name">Anis Nefikha</span></a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="site-nav__list">
+          <li><a href="../index.html#accueil">Accueil</a></li>
+          <li><a href="../index.html#projets" aria-current="true">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences<span class="nav-extra">&nbsp;et parcours</span></a></li>
+          <li><a href="../index.html#a-propos"><span class="nav-extra">À propos et&nbsp;</span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
+          <ol>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets-compta">Comptabilité &amp; gestion</a></li>
+            <li aria-current="page">Francobois</li>
+          </ol>
+        </nav>
+
+        <div class="page-head__title-row" data-reveal>
+          <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-table"/></svg></span>
+          <div>
+            <p class="page-head__kicker"><strong>Comptabilité &amp; gestion</strong> · BTS CG · E6 · Clôture · Fiscalité</p>
+            <h1 class="page-head__title">Francobois : clôturer l&#x27;exercice et calculer l&#x27;impôt sur les sociétés</h1>
+          </div>
+        </div>
+
+        <div class="button-group" data-reveal>
+          <a class="button button--secondary" href="../index.html#projets">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            Tous les projets
+          </a>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="container project-layout">
+      <aside class="project-aside" aria-label="Sommaire et fiche du projet" data-reveal>
+        <nav class="aside-box toc" aria-labelledby="sommaire-titre">
+          <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
+          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">Saisir la balance et les factures de fin d'année</a></li><li><a href="#etape-2">Choisir entre avoir et provision</a></li><li><a href="#etape-3">Traiter une créance douteuse</a></li><li><a href="#etape-4">Provisionner les congés payés</a></li><li><a href="#etape-5">Passer au résultat fiscal</a></li><li><a href="#etape-6">Calculer l'IS et l'échéancier</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
+        </nav>
+        <div class="aside-box aside-box--source">
+          <h2 class="aside-box__title">Fiche du projet</h2>
+          <p><strong>Cadre</strong> : BTS Comptabilité et Gestion, épreuve E6, session 2026</p><p><strong>Entreprise</strong> : SARL de distribution de machines à bois (Jura), 6 salariés</p><p><strong>Outil</strong> : PGI (progiciel de gestion intégré)</p><p><strong>Livrable</strong> : écritures d'inventaire, résultat fiscal, IS, échéancier, oral</p>
+        </div>
+      </aside>
+
+      <article class="readme" aria-label="README du projet">
+        <header class="readme__bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="readme__file">README.md</span>
+          <span class="readme__repo">BTS CG · épreuve E6</span>
+        </header>
+        <div class="readme__body md">
+
+          <ul data-reveal class="md-badges" aria-label="Outils et notions"><li class="md-badge"><span class="md-badge__k">domaine</span><span class="md-badge__v">Clôture</span></li><li class="md-badge"><span class="md-badge__k">fiscalité</span><span class="md-badge__v">IS</span></li><li class="md-badge"><span class="md-badge__k">outil</span><span class="md-badge__v">PGI</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">BTS CG · E6</span></li></ul>
+          <p data-reveal>Cas pratique présenté à l'oral de l'épreuve E6 du BTS : en fin d'exercice, toutes les opérations courantes sont saisies, il reste <strong>l'inventaire et l'impôt</strong>. C'est le moment où se décide le résultat de l'année.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>types d'écritures d'inventaire</dt><dd>4</dd></div><div class="md-stats__item"><dt>de créance douteuse traitée</dt><dd>47&nbsp;377&nbsp;€</dd></div><div class="md-stats__item"><dt>les deux taux d'IS appliqués</dt><dd>15&nbsp;% / 25&nbsp;%</dd></div></dl>
+          
+
+          <p data-reveal class="md-star-note">Ce projet est présenté en méthode <strong>STAR</strong> : la situation, la tâche qui m'était confiée, les actions que j'ai menées et le résultat obtenu.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="situation"><span class="md-star__l" aria-hidden="true">S</span>Situation</h2>
+          <p data-reveal>Francobois est une SARL créée il y a trois ans dans le Jura. Elle distribue et installe des machines à bois auprès d'artisans menuisiers et de revendeurs. Elle relève du régime réel normal, à la TVA comme à l'impôt sur les sociétés, et vient de passer à un PGI.</p>
+          <p data-reveal>Le cabinet comptable, dans lequel je me place, est mandaté pour finaliser les comptes au 31 décembre. Point de départ : une balance avant inventaire, quelques factures de fin d'année et un mail du dirigeant.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="tache"><span class="md-star__l" aria-hidden="true">T</span>Tâche</h2>
+          <p data-reveal>Ma mission comportait trois volets :</p><ul><li>passer <strong>toutes les écritures d'inventaire</strong> pour que le résultat reflète vraiment l'exercice ;</li><li>passer du <strong>résultat comptable au résultat fiscal</strong> ;</li><li>calculer l'<strong>impôt sur les sociétés</strong> et préparer l'échéancier des acomptes de l'année suivante.</li></ul>
+
+          <h2 data-reveal class="md-h2 md-star" id="action"><span class="md-star__l" aria-hidden="true">A</span>Action</h2>
+          <ol class="md-steps">
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Saisir la balance et les factures de fin d'année</h3>
+                <p>Saisie de la balance au 31/12 en opérations diverses, puis de deux factures : de l'outillage chez Würth (642,52&nbsp;€ TTC) et une prime d'assurance du bâtiment de 2&nbsp;050&nbsp;€.</p>
+                <p>La prime couvre la période du 1<sup>er</sup> octobre N au 30 septembre N+1. Seuls 3 mois concernent l'exercice : les 9 autres sont une <strong>charge constatée d'avance</strong>, à sortir du résultat de N (principe d'indépendance des exercices).</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Journal OD · 31/12/N</span>
+                    <span class="md-code__lines">charge constatée d&#x27;avance</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>CCA = 2 050 × 9 / 12 = 1 537,50 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>Débit 486 Charges constatées d&#x27;avance   1 537,50</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>  Crédit 616 Primes d&#x27;assurance           1 537,50</span></code></pre>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Choisir entre avoir et provision</h3>
+                <p>Deux situations qui baissent le résultat, mais pas de la même façon :</p>
+                <ul>
+                  <li>une <strong>ristourne</strong> calculée sur le chiffre d'affaires de N mais facturée en N+1 : avoir à établir constaté dès N (compte 4198) ;</li>
+                  <li>un <strong>litige client</strong> sur un retour de marchandises de 2&nbsp;000&nbsp;€ HT.</li>
+                </ul>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Si le retour est…</th><th scope="col">Écriture</th><th scope="col">Pourquoi</th></tr></thead>
+              <tbody><tr><td>certain</td><td>avoir à établir : débit 709 et 44571 / crédit 4198</td><td>la perte de chiffre d'affaires est acquise, TVA régularisée</td></tr><tr><td>incertain</td><td>provision pour risque : 6815 / 1518</td><td>principe de prudence, sans toucher à la TVA</td></tr></tbody>
+            </table>
+          </div><p>Le critère de choix, c'est la <strong>certitude</strong> du retour. C'est exactement le type de question qu'un jury, ou un client, pose.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Traiter une créance douteuse</h3>
+                <p>Le client Astafort est en redressement judiciaire. Sa créance de 47&nbsp;377,20&nbsp;€ TTC ne sera recouvrée qu'à 40&nbsp;% : j'ai constaté la perte sur les 60&nbsp;% restants, en séparant la part HT et la TVA à récupérer.</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Créance Astafort</span>
+                    <span class="md-code__lines">calcul et contrôle</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>Perte TTC   47 377,20 × 60 %   = 28 426,32 €   Crédit 416</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>Perte HT    28 426,32 / 1,20   = 23 688,60 €   Débit 654</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>TVA         23 688,60 × 20 %   =  4 737,72 €   Débit 44571</span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span>Contrôle    23 688,60 + 4 737,72 = 28 426,32 €  ✓</span></code></pre>
+                </figure>
+                <p>Le contrôle final n'est pas décoratif : sur une écriture à trois lignes, il garantit que débit et crédit s'équilibrent au centime.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Provisionner les congés payés</h3>
+                <p>Les salariés ont acquis des congés qu'ils prendront en N+1 : la charge appartient pourtant à N. Méthode du 1/10<sup>e</sup> sur les salaires bruts du 1<sup>er</sup> juin au 31 décembre.</p>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Élément</th><th scope="col">Calcul</th><th scope="col">Montant</th><th scope="col">Comptes</th></tr></thead>
+              <tbody><tr><td>Congés payés</td><td>62&nbsp;500 × 10&nbsp;%</td><td>6&nbsp;250&nbsp;€</td><td>641200 / 428200</td></tr><tr><td>Charges sociales sur congés</td><td>6&nbsp;250 × 40&nbsp;%</td><td>2&nbsp;500&nbsp;€</td><td>645800 / 438200</td></tr></tbody>
+            </table>
+          </div><p>Une fois toutes les opérations diverses passées, j'ai édité la <strong>balance définitive</strong> et relevé le bénéfice comptable.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>Passer au résultat fiscal</h3>
+                <p>Le résultat comptable n'est pas la base de l'impôt. Ici, une seule correction : une <strong>amende de 300&nbsp;€</strong>, charge non déductible, à réintégrer (tableau 2058-A).</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Tableau 2058-A</span>
+                    
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>Résultat fiscal = bénéfice comptable + 300 € (amende réintégrée)</span></code></pre>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-6"><span class="md-step__n" aria-hidden="true">06</span>Calculer l'IS et l'échéancier</h3>
+                <p>Avant d'appliquer le taux réduit, j'ai vérifié ses trois conditions sur les documents de l'entreprise : capital entièrement libéré, détenu majoritairement par des personnes physiques, chiffre d'affaires inférieur à 10 millions d'euros. Toutes remplies.</p>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Tranche de résultat fiscal</th><th scope="col">Taux</th></tr></thead>
+              <tbody><tr><td>jusqu'à 42&nbsp;500&nbsp;€</td><td>15&nbsp;%</td></tr><tr><td>au-delà</td><td>25&nbsp;%</td></tr></tbody>
+            </table>
+          </div>
+                <p>IS à payer = IS brut − acomptes déjà versés (compte 444). Pour N+1, les acomptes se calculent sur l'IS de l'exercice précédent, calculé sur un résultat fiscal de 80&nbsp;000&nbsp;€ :</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Échéancier N+1</span>
+                    <span class="md-code__lines">4 acomptes</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>IS N-1  = 42 500 × 15 % + 37 500 × 25 % = 6 375 + 9 375 = 15 750 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>Acompte = 15 750 / 4 = 3 937,50 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>Échéances : 15 mars · 15 juin · 15 septembre · 15 décembre</span></code></pre>
+                </figure>
+              </li>
+          </ol>
+
+          <h2 data-reveal class="md-h2 md-star" id="resultat"><span class="md-star__l" aria-hidden="true">R</span>Résultat</h2>
+          <p data-reveal>Un exercice clôturé de bout en bout : <strong>balance définitive, résultat fiscal, IS et échéancier</strong> justifiés ligne par ligne, puis présentés et défendus devant le jury de l'épreuve E6.</p>
+          <p data-reveal>Surtout, chaque écriture a un effet que je sais lire sur le compte de résultat (la CCA l'augmente, la créance douteuse et les congés payés le baissent) et sur le bilan (486, 416, 428). C'est ce qui permet d'expliquer pourquoi le résultat est ce qu'il est.</p>
+
+          <h2 data-reveal class="md-h2" id="preuves">Compétences prouvées</h2>
+          <p data-reveal>Pas une liste de compétences déclarées : pour chacune, l'endroit précis du projet qui la démontre.</p>
+          <div data-reveal><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Compétence</th><th scope="col">La preuve dans ce projet</th></tr></thead>
+              <tbody><tr><td><strong>Lire le compte de résultat</strong></td><td>Je sais dire comment chaque écriture d'inventaire (CCA, perte sur créance, congés payés) fait monter ou baisser le résultat.</td></tr><tr><td><strong>Appliquer les principes comptables</strong></td><td>Indépendance des exercices pour la CCA, prudence pour la provision : le bon traitement selon la certitude du risque.</td></tr><tr><td><strong>Fiscalité des entreprises</strong></td><td>Réintégration d'une charge non déductible, conditions du taux réduit vérifiées, IS à deux taux, acomptes.</td></tr><tr><td><strong>Rigueur dans les calculs</strong></td><td>Contrôle systématique : HT + TVA = TTC sur la créance Astafort, somme des 4 acomptes = IS de référence.</td></tr><tr><td><strong>Utiliser un PGI</strong></td><td>Saisie de la balance, des factures et des opérations diverses dans un progiciel de gestion intégré.</td></tr></tbody>
+            </table>
+          </div></div>
+
+        </div>
+        <footer class="readme__foot">
+          <a class="button button--secondary" href="cartelort-immobilisations.html">
+            Projet suivant : Cartelort
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Anis Nefikha</div>
+  </footer>
+
+</body>
+</html>

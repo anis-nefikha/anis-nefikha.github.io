@@ -1945,3 +1945,90 @@
 .skill-logo__img--wide {
   width: 1.75rem;
 }
+
+/* --- Méthode STAR : lettre S, T, A ou R devant les titres de section ---- */
+.md-star {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.md-star__l {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0A0F18;
+  background-color: var(--color-accent);
+  border-radius: 4px;
+}
+
+.md-star-note {
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-surface);
+}
+
+/* --- Accueil : projets classés par matière ------------------------------ */
+.project-category + .project-category {
+  margin-top: var(--space-7, 4rem);
+}
+
+.project-category__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-category__title {
+  font-size: var(--text-h3);
+}
+
+.project-category__title span {
+  margin-right: 0.5em;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--color-accent);
+}
+
+.project-category__desc {
+  max-width: none;
+  color: var(--color-muted);
+}
+
+@media (min-width: 64em) {
+  /* Comptabilité : trois cas, une rangée de trois cartes */
+  #projets-compta .project-list > li {
+    grid-column: span 4;
+  }
+}
+
+/* Compétences : encadré « Mon atout en data » */
+.atout {
+  max-width: none;
+  padding: var(--space-4);
+  color: var(--color-text);
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-surface);
+}
+
+.atout a {
+  color: var(--color-text);
+  text-decoration-color: var(--color-accent);
+}
+
+/* Liens dans le texte du parcours : jamais de texte orange sur le bandeau bleu */
+.timeline__text a {
+  color: var(--color-text);
+  text-decoration-color: var(--color-accent);
+}

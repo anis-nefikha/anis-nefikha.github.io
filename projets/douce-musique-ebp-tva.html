@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Douce Musique : mettre en place EBP et déclarer la TVA — Anis Nefikha</title>
+  <meta name="description" content="Cas de BTS Comptabilité et Gestion (épreuve E6) : paramétrage d&#x27;EBP, gestion commerciale et des stocks, transfert en comptabilité et déclaration de TVA CA3 vérifiée sur Excel. Projet d&#x27;Anis Nefikha.">
+  <meta name="theme-color" content="#0A0F18">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Douce Musique : mettre en place EBP et déclarer la TVA — Anis Nefikha">
+  <meta property="og:description" content="Cas de BTS Comptabilité et Gestion (épreuve E6) : paramétrage d&#x27;EBP, gestion commerciale et des stocks, transfert en comptabilité et déclaration de TVA CA3 vérifiée sur Excel. Projet d&#x27;Anis Nefikha.">
+  <meta property="og:type" content="article">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google : uniquement les graisses utilisées, font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600&display=swap">
+
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css">
+  <link rel="stylesheet" href="../css/04-components.css">
+
+  <!-- Apparitions au défilement : masque les blocs [data-reveal] avant le premier affichage.
+       Mouvement réduit demandé, ou main.js indisponible : rien n'est masqué. -->
+  <script>
+    (function (root) {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+      root.classList.add('reveal-on');
+      setTimeout(function () {
+        if (!root.classList.contains('reveal-ready')) root.classList.remove('reveal-on');
+      }, 2500);
+    })(document.documentElement);
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Icônes (sprite SVG décoratif, réutilisé avec <use>) -->
+  <svg class="icon-sprite" aria-hidden="true" hidden>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3.5h4l2 4.5 2-4.5h4L15.5 10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 14.2c.6-.1 1.3-.2 2-.2 2.2 0 4 1.8 4 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2 1 2.2 2.5v3.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-4 4-9.3 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5M3 20.5h12M7 7.5h4"/><path d="M13.5 10H15a1.5 1.5 0 0 1 1.5 1.5v4.25a1.25 1.25 0 0 0 2.5 0V8.5L16.5 6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 8.5h17M8.5 8.5v12"/><path d="M11.5 17v-2.5M14.5 17v-5M17.5 17v-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 4.5A1.5 1.5 0 0 1 6 3h12.5v15H6a1.5 1.5 0 0 0-1.5 1.5zM4.5 19.5A1.5 1.5 0 0 0 6 21h12.5v-3"/><path d="M8.5 7h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.75"/><path d="M20.5 16l-5-5-8 8.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.75v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AN</span><span class="brand-name">Anis Nefikha</span></a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="site-nav__list">
+          <li><a href="../index.html#accueil">Accueil</a></li>
+          <li><a href="../index.html#projets" aria-current="true">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences<span class="nav-extra">&nbsp;et parcours</span></a></li>
+          <li><a href="../index.html#a-propos"><span class="nav-extra">À propos et&nbsp;</span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
+          <ol>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets-compta">Comptabilité &amp; gestion</a></li>
+            <li aria-current="page">Douce Musique</li>
+          </ol>
+        </nav>
+
+        <div class="page-head__title-row" data-reveal>
+          <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-box"/></svg></span>
+          <div>
+            <p class="page-head__kicker"><strong>Comptabilité &amp; gestion</strong> · BTS CG · E6 · EBP · TVA</p>
+            <h1 class="page-head__title">Douce Musique : mettre en place EBP et déclarer la TVA</h1>
+          </div>
+        </div>
+
+        <div class="button-group" data-reveal>
+          <a class="button button--secondary" href="../index.html#projets">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            Tous les projets
+          </a>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="container project-layout">
+      <aside class="project-aside" aria-label="Sommaire et fiche du projet" data-reveal>
+        <nav class="aside-box toc" aria-labelledby="sommaire-titre">
+          <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
+          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">Paramétrer dans le bon ordre</a></li><li><a href="#etape-2">Saisir les achats et suivre les stocks</a></li><li><a href="#etape-3">Transférer en comptabilité</a></li><li><a href="#etape-4">Déclarer la TVA et la vérifier</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
+        </nav>
+        <div class="aside-box aside-box--source">
+          <h2 class="aside-box__title">Fiche du projet</h2>
+          <p><strong>Cadre</strong> : BTS Comptabilité et Gestion, épreuve E6, session 2026</p><p><strong>Entreprise</strong> : SARL de vente et réparation d'instruments, créée en 2019</p><p><strong>Outils</strong> : EBP Gestion commerciale et Comptabilité, Excel</p><p><strong>Livrable</strong> : dossier paramétré, états de stock, CA3, oral</p>
+        </div>
+      </aside>
+
+      <article class="readme" aria-label="README du projet">
+        <header class="readme__bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="readme__file">README.md</span>
+          <span class="readme__repo">BTS CG · épreuve E6</span>
+        </header>
+        <div class="readme__body md">
+
+          <ul data-reveal class="md-badges" aria-label="Outils et notions"><li class="md-badge"><span class="md-badge__k">domaine</span><span class="md-badge__v">Gestion commerciale</span></li><li class="md-badge"><span class="md-badge__k">fiscalité</span><span class="md-badge__v">TVA</span></li><li class="md-badge"><span class="md-badge__k">outil</span><span class="md-badge__v">EBP + Excel</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">BTS CG · E6</span></li></ul>
+          <p data-reveal>Cas pratique présenté à l'oral de l'épreuve E6 : une gérante vient d'acheter EBP et doit l'utiliser dès le 1<sup>er</sup> mars. Je l'accompagne <strong>du dossier vide jusqu'à la première déclaration de TVA</strong>.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>missions enchaînées</dt><dd>3</dd></div><div class="md-stats__item"><dt>modules EBP reliés</dt><dd>2</dd></div><div class="md-stats__item"><dt>CA3 vérifiée deux fois</dt><dd>1</dd></div></dl>
+          
+
+          <p data-reveal class="md-star-note">Ce projet est présenté en méthode <strong>STAR</strong> : la situation, la tâche qui m'était confiée, les actions que j'ai menées et le résultat obtenu.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="situation"><span class="md-star__l" aria-hidden="true">S</span>Situation</h2>
+          <p data-reveal>Douce Musique est une SARL créée en 2019 par une ancienne bassiste. Elle vend des guitares et des amplificateurs, et assure l'entretien et la réparation d'instruments, avec deux vendeurs et un luthier.</p>
+          <p data-reveal>L'entreprise vient de choisir EBP pour sa gestion commerciale et sa comptabilité. La gérante doit l'exploiter à partir du 1<sup>er</sup> mars et a besoin d'être accompagnée.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="tache"><span class="md-star__l" aria-hidden="true">T</span>Tâche</h2>
+          <p data-reveal>Trois missions dans un ordre imposé, chacune conditionnant la suivante :</p><ul><li><strong>paramétrer</strong> le logiciel : dossier, familles d'articles, articles, tiers, balance de départ ;</li><li><strong>saisir l'activité de mars</strong> en gestion commerciale et la transférer en comptabilité ;</li><li><strong>déclarer la TVA</strong> de mars, en vérifiant la déclaration produite par le logiciel.</li></ul>
+
+          <h2 data-reveal class="md-h2 md-star" id="action"><span class="md-star__l" aria-hidden="true">A</span>Action</h2>
+          <ol class="md-steps">
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Paramétrer dans le bon ordre</h3>
+                <p>Dans EBP, l'ordre compte : un article ne peut pas être rattaché à une famille qui n'existe pas encore.</p>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Ordre</th><th scope="col">Paramétrage</th><th scope="col">Point d'attention</th></tr></thead>
+              <tbody><tr><td>1</td><td>Dossier : SIRET, adresse, forme juridique, exercice</td><td>préalable à tout le reste</td></tr><tr><td>2</td><td>Familles F1 et F2</td><td>case « gérer en stock » cochée, sinon aucun suivi de stock</td></tr><tr><td>3</td><td>Taux de marge</td><td>F1 : 25&nbsp;% fixe · F2 : 25&nbsp;% par défaut, ajustable jusqu'à 60&nbsp;%</td></tr><tr><td>4</td><td>Articles, rattachés à leur famille</td><td>—</td></tr><tr><td>5</td><td>Fournisseurs et clients</td><td>règlement par LCR à 30 jours, ajouté à la main</td></tr><tr><td>6</td><td>Balance de départ au 1<sup>er</sup> mars</td><td>cohérence entre comptes et fiches tiers</td></tr></tbody>
+            </table>
+          </div>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Saisir les achats et suivre les stocks</h3>
+                <p>Saisie des factures d'achat, puis édition de l'état des stocks. Côté ventes, certaines sont facturées directement, d'autres passent d'abord par un <strong>devis transformé en facture</strong>.</p>
+                <p>Le second état des stocks, après les ventes, fait apparaître les <strong>articles en rupture</strong> : le signal qu'il faut repasser commande auprès des fournisseurs.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Transférer en comptabilité</h3>
+                <p>Une fois les factures validées, transfert depuis la gestion commerciale et import dans le module Comptabilité. Vérification : les comptes 401 (fournisseurs) et 411 (clients) doivent être alimentés des bons montants.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Déclarer la TVA et la vérifier</h3>
+                <p>L'entreprise a opté pour la <strong>TVA sur les débits</strong> : c'est la date de la facture qui compte, pas celle du paiement. J'ai construit la déclaration CA3 sur Excel à partir des grands livres :</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Déclaration CA3 · mars</span>
+                    <span class="md-code__lines">double calcul</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>TVA collectée   = grand livre 4457 (contrôlé par les comptes 70 × taux)</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>TVA déductible  = grand livre 4456</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>TVA à payer     = TVA collectée − TVA déductible</span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span>Contrôle        : CA3 Excel = CA3 générée par EBP ?</span></code></pre>
+                </figure>
+                <p>Les deux déclarations concordant, j'ai enregistré l'écriture de TVA puis son règlement.</p>
+              </li>
+          </ol>
+
+          <h2 data-reveal class="md-h2 md-star" id="resultat"><span class="md-star__l" aria-hidden="true">R</span>Résultat</h2>
+          <p data-reveal>Un logiciel <strong>opérationnel en partant de zéro</strong>, le mois de mars saisi et transféré en comptabilité, les ruptures de stock signalées et une déclaration de TVA <strong>calculée deux fois, à la main sur Excel et par EBP, avec le même résultat</strong>.</p>
+          <p data-reveal>J'ai aussi montré que je sais passer d'un logiciel à l'autre : Sage au cabinet, EBP ici. La logique comptable reste la même, seul le chemin dans les menus change.</p>
+
+          <h2 data-reveal class="md-h2" id="preuves">Compétences prouvées</h2>
+          <p data-reveal>Pas une liste de compétences déclarées : pour chacune, l'endroit précis du projet qui la démontre.</p>
+          <div data-reveal><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Compétence</th><th scope="col">La preuve dans ce projet</th></tr></thead>
+              <tbody><tr><td><strong>Maîtrise de la TVA</strong></td><td>CA3 construite à partir des grands livres, régime des débits compris et appliqué.</td></tr><tr><td><strong>Contrôle croisé</strong></td><td>Calcul Excel indépendant comparé à la déclaration générée par le logiciel avant de valider.</td></tr><tr><td><strong>Paramétrer un logiciel de gestion</strong></td><td>Dossier, familles, marges, articles, tiers et balance de départ, dans l'ordre que le logiciel impose.</td></tr><tr><td><strong>Gestion commerciale et stocks</strong></td><td>Devis transformés en factures, états de stock avant et après ventes, ruptures repérées.</td></tr><tr><td><strong>Adaptabilité</strong></td><td>Passage de Sage (alternance) à EBP sans perdre la logique comptable.</td></tr></tbody>
+            </table>
+          </div></div>
+
+        </div>
+        <footer class="readme__foot">
+          <a class="button button--secondary" href="enquete-reseaux-sociaux.html">
+            Projet suivant : SAÉ Enquête
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Anis Nefikha</div>
+  </footer>
+
+</body>
+</html>

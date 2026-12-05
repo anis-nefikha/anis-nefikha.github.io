@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CinéFlux : interroger la base d&#x27;une plateforme de streaming — Anis Nefikha</title>
-  <meta name="description" content="SAÉ 1.01 du BUT Science des Données : 45 questions métier sur une base de streaming, traduites en requêtes SQL sous SQLite et Access, avec contrôle de chaque résultat. Projet d&#x27;Anis Nefikha.">
+  <meta name="description" content="SAÉ 1.01 du BUT Science des Données : 29 requêtes SQL sur une base de streaming de 17 tables, sous SQLite puis Access, avec contrôle de chaque résultat. Projet d&#x27;Anis Nefikha.">
   <meta name="theme-color" content="#0A0F18">
 
   <!-- Open Graph -->
   <meta property="og:title" content="CinéFlux : interroger la base d&#x27;une plateforme de streaming — Anis Nefikha">
-  <meta property="og:description" content="SAÉ 1.01 du BUT Science des Données : 45 questions métier sur une base de streaming, traduites en requêtes SQL sous SQLite et Access, avec contrôle de chaque résultat. Projet d&#x27;Anis Nefikha.">
+  <meta property="og:description" content="SAÉ 1.01 du BUT Science des Données : 29 requêtes SQL sur une base de streaming de 17 tables, sous SQLite puis Access, avec contrôle de chaque résultat. Projet d&#x27;Anis Nefikha.">
   <meta property="og:type" content="article">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
@@ -88,7 +88,7 @@
         <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
           <ol>
             <li><a href="../index.html">Accueil</a></li>
-            <li><a href="../index.html#projets">Projets</a></li>
+            <li><a href="../index.html#projets-info">Informatique</a></li>
             <li aria-current="page">SAÉ CinéFlux</li>
           </ol>
         </nav>
@@ -96,7 +96,7 @@
         <div class="page-head__title-row" data-reveal>
           <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-database"/></svg></span>
           <div>
-            <p class="page-head__kicker"><strong>Projet 02</strong> · SAÉ 1.01 · SQL · SQLite · Access</p>
+            <p class="page-head__kicker"><strong>Informatique</strong> · SAÉ 1.01 · SQL · SQLite · Access</p>
             <h1 class="page-head__title">CinéFlux : interroger la base d&#x27;une plateforme de streaming</h1>
           </div>
         </div>
@@ -106,18 +106,19 @@
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
             Tous les projets
           </a>
+          
         </div>
       </div>
     </div>
 
     <div class="container project-layout">
-      <aside class="project-aside" aria-label="Sommaire et fiche de la SAÉ" data-reveal>
+      <aside class="project-aside" aria-label="Sommaire et fiche du projet" data-reveal>
         <nav class="aside-box toc" aria-labelledby="sommaire-titre">
           <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
-          <ol class="toc__list"><li><a href="#mission">La mission</a></li><li><a href="#realisation">Comment je l'ai réalisé</a><ol class="toc__sub"><li><a href="#etape-1">Comprendre la base</a></li><li><a href="#etape-2">Écrire et contrôler</a></li><li><a href="#etape-3">Le piège du LEFT JOIN</a></li><li><a href="#etape-4">Expliquer les écarts</a></li><li><a href="#etape-5">De SQLite à Access</a></li></ol></li><li><a href="#resultats">Résultats et livrables</a></li><li><a href="#apprentissages">Ce que j'ai appris</a></li></ol>
+          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">Comprendre la base</a></li><li><a href="#etape-2">Écrire et contrôler chaque requête</a></li><li><a href="#etape-3">Le piège du LEFT JOIN</a></li><li><a href="#etape-4">Expliquer les écarts, pas seulement exécuter</a></li><li><a href="#etape-5">Passer de SQLite à Access</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
         </nav>
         <div class="aside-box aside-box--source">
-          <h2 class="aside-box__title">Fiche SAÉ</h2>
+          <h2 class="aside-box__title">Fiche du projet</h2>
           <p><strong>Cadre</strong> : SAÉ 1.01, BUT SD, 1re année</p><p><strong>Période</strong> : novembre 2026</p><p><strong>Outils</strong> : SQLite, Microsoft Access</p><p><strong>Livrable</strong> : 3 comptes rendus (lots de questions)</p>
         </div>
       </aside>
@@ -130,15 +131,22 @@
         </header>
         <div class="readme__body md">
 
-          <ul data-reveal class="md-badges" aria-label="Technologies"><li class="md-badge"><span class="md-badge__k">langage</span><span class="md-badge__v">SQL</span></li><li class="md-badge"><span class="md-badge__k">sgbd</span><span class="md-badge__v">SQLite</span></li><li class="md-badge"><span class="md-badge__k">sgbd</span><span class="md-badge__v">Access</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">SAÉ 1.01</span></li></ul>
-          <p data-reveal>Étude de cas sur <strong>CinéFlux</strong>, une plateforme de streaming fictive : 45 questions posées par l'entreprise sur son catalogue, ses abonnés et leurs visionnages, auxquelles j'ai répondu en SQL, <strong>sous SQLite puis sous Access</strong>, en contrôlant chaque résultat.</p>
-          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>questions métier</dt><dd>45</dd></div><div class="md-stats__item"><dt>films au catalogue</dt><dd>1&nbsp;000</dd></div><div class="md-stats__item"><dt>abonnés</dt><dd>919</dd></div></dl>
+          <ul data-reveal class="md-badges" aria-label="Outils et notions"><li class="md-badge"><span class="md-badge__k">langage</span><span class="md-badge__v">SQL</span></li><li class="md-badge"><span class="md-badge__k">sgbd</span><span class="md-badge__v">SQLite</span></li><li class="md-badge"><span class="md-badge__k">sgbd</span><span class="md-badge__v">Access</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">SAÉ 1.01</span></li></ul>
+          <p data-reveal>Étude de cas sur <strong>CinéFlux</strong>, une plateforme de streaming fictive : les questions de l'entreprise sur son catalogue, ses abonnés et leurs visionnages, traduites en SQL <strong>sous SQLite puis sous Access</strong>, avec un contrôle de chaque résultat.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>requêtes rédigées</dt><dd>29</dd></div><div class="md-stats__item"><dt>tables interrogées</dt><dd>17</dd></div><div class="md-stats__item"><dt>réécrites pour Access</dt><dd>25</dd></div></dl>
+          
 
-          <h2 data-reveal class="md-h2" id="mission">La mission</h2>
-          <p data-reveal>CinéFlux veut piloter son activité à partir de sa base de données : quels films ne sont jamais regardés, quelles licences ne servent à rien, quels abonnés décrochent, quels réalisateurs portent le catalogue. Chaque réponse peut déclencher une décision (retirer un film, relancer un abonné).</p>
-          <p data-reveal>Une requête qui « tourne » mais compte mal mène donc à une mauvaise décision. Ma règle pendant toute la SAÉ : <strong>une requête n'est terminée que lorsque son nombre de lignes est expliqué.</strong></p>
+          <p data-reveal class="md-star-note">Ce projet est présenté en méthode <strong>STAR</strong> : la situation, la tâche qui m'était confiée, les actions que j'ai menées et le résultat obtenu.</p>
 
-          <h2 data-reveal class="md-h2" id="realisation">Comment je l'ai réalisé</h2>
+          <h2 data-reveal class="md-h2 md-star" id="situation"><span class="md-star__l" aria-hidden="true">S</span>Situation</h2>
+          <p data-reveal>CinéFlux veut piloter son activité à partir de sa base de données : 1&nbsp;000 films, 919 abonnés, des licences de diffusion, des visionnages, des factures et des achats, répartis dans 17 tables.</p>
+          <p data-reveal>Chaque réponse peut déclencher une décision (retirer un film, relancer un abonné). Une requête qui « tourne » mais compte mal mène donc à une mauvaise décision.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="tache"><span class="md-star__l" aria-hidden="true">T</span>Tâche</h2>
+          <p data-reveal>Répondre en SQL aux questions des lots 2 et 3 (questions 17 à 45), <strong>en deux versions, SQLite et Access</strong>, avec pour chacune le nombre de lignes et une explication dans un compte rendu.</p>
+          <p data-reveal>Ma règle : <strong>une requête n'est terminée que lorsque son nombre de lignes est expliqué.</strong></p>
+
+          <h2 data-reveal class="md-h2 md-star" id="action"><span class="md-star__l" aria-hidden="true">A</span>Action</h2>
           <ol class="md-steps">
             <li class="md-step" data-reveal>
                 <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Comprendre la base</h3>
@@ -218,22 +226,28 @@
               </li>
           </ol>
 
-          <h2 data-reveal class="md-h2" id="resultats">Résultats et livrables</h2>
-          <p data-reveal>Trois comptes rendus, un par lot de questions, avec pour chacune la requête SQLite, la requête Access, le nombre de lignes, une capture du résultat et une explication. Quelques réponses :</p>
+          <h2 data-reveal class="md-h2 md-star" id="resultat"><span class="md-star__l" aria-hidden="true">R</span>Résultat</h2>
+          <p data-reveal>Des comptes rendus par lot de questions, avec pour chacune la requête SQLite, la requête Access, le nombre de lignes, une capture du résultat et une explication. Quelques réponses :</p>
           <div data-reveal><div class="md-table-wrap">
             <table class="md-table">
               <thead><tr><th scope="col">Question de l'entreprise</th><th scope="col">Réponse</th></tr></thead>
               <tbody><tr><td>Films proposés en location à l'acte</td><td>87 sur 1&nbsp;000, à 2 tarifs</td></tr><tr><td>Films courts, standards et longs</td><td>58 / 858 / 84</td></tr><tr><td>Réalisateurs avec au moins 6 films</td><td>28</td></tr><tr><td>Abonnés qui n'ont jamais rien regardé</td><td>30 sur 919</td></tr><tr><td>Films jamais proposés / jamais regardés</td><td>26 / 34</td></tr><tr><td>Inscrits 2026 sans visionnage en septembre</td><td>39 sur 150</td></tr></tbody>
             </table>
-          </div></div>
+          </div></div><p data-reveal>Au total : <strong>19 requêtes à jointures</strong> (jusqu'à 4 tables), <strong>11 agrégations</strong> GROUP BY / HAVING, <strong>8 sous-requêtes</strong> (IN, EXISTS, EXCEPT) et 40 nombres de lignes vérifiés dans les comptes rendus.</p>
 
-          <h2 data-reveal class="md-h2" id="apprentissages">Ce que j'ai appris</h2>
-          <ul data-reveal class="md-checklist"><li><strong>Contrôler le nombre de lignes</strong> : c'est lui qui a révélé l'erreur de la question 34.</li><li><strong>WHERE ou ON</strong> : avec un <code>LEFT JOIN</code>, un filtre sur la table de droite se met dans le <code>ON</code>, sinon la jointure externe redevient interne.</li><li><strong>Penser aux NULL et aux ex æquo</strong> : <code>COUNT(colonne)</code> les ignore, <code>LIMIT</code> les coupe.</li><li><strong>Changer d'outil sans changer le résultat</strong> : deux SGBD, deux syntaxes, une seule réponse.</li></ul>
+          <h2 data-reveal class="md-h2" id="preuves">Compétences prouvées</h2>
+          <p data-reveal>Pas une liste de compétences déclarées : pour chacune, l'endroit précis du projet qui la démontre.</p>
+          <div data-reveal><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Compétence</th><th scope="col">La preuve dans ce projet</th></tr></thead>
+              <tbody><tr><td><strong>Jointures</strong></td><td>19 requêtes à jointures, dont 4 LEFT JOIN pour garder les abonnés sans visionnage.</td></tr><tr><td><strong>Débogage</strong></td><td>Q34 : 111 lignes au lieu de 150, causées par un filtre dans le WHERE ; corrigé en le passant dans le ON.</td></tr><tr><td><strong>Agrégation et sous-requêtes</strong></td><td>11 GROUP BY, 4 HAVING, 8 sous-requêtes, EXCEPT et UNION ALL.</td></tr><tr><td><strong>Contrôle des résultats</strong></td><td>Chaque nombre de lignes confronté à un ordre de grandeur connu (26 films sans licence, 34 jamais vus : écart expliqué).</td></tr><tr><td><strong>Adaptabilité</strong></td><td>25 requêtes réécrites pour Access : Switch au lieu de CASE, jointures entre parenthèses, &amp; au lieu de ||.</td></tr></tbody>
+            </table>
+          </div></div>
 
         </div>
         <footer class="readme__foot">
-          <a class="button button--secondary" href="enquete-reseaux-sociaux.html">
-            Projet suivant : Enquête réseaux sociaux
+          <a class="button button--secondary" href="dashboard-adidas.html">
+            Projet suivant : Ventes Adidas
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a>
         </footer>

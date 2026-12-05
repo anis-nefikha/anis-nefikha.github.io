@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartelort : investir, amortir et céder au meilleur coût fiscal — Anis Nefikha</title>
+  <meta name="description" content="Cas de BTS Comptabilité et Gestion (épreuve E6) : veille fiscale sur les modes d&#x27;amortissement, coût de revient d&#x27;une presse offset, plans d&#x27;amortissement sous EBP, cession et états CERFA 2054-2055. Projet d&#x27;Anis Nefikha.">
+  <meta name="theme-color" content="#0A0F18">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Cartelort : investir, amortir et céder au meilleur coût fiscal — Anis Nefikha">
+  <meta property="og:description" content="Cas de BTS Comptabilité et Gestion (épreuve E6) : veille fiscale sur les modes d&#x27;amortissement, coût de revient d&#x27;une presse offset, plans d&#x27;amortissement sous EBP, cession et états CERFA 2054-2055. Projet d&#x27;Anis Nefikha.">
+  <meta property="og:type" content="article">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google : uniquement les graisses utilisées, font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600&display=swap">
+
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css">
+  <link rel="stylesheet" href="../css/04-components.css">
+
+  <!-- Apparitions au défilement : masque les blocs [data-reveal] avant le premier affichage.
+       Mouvement réduit demandé, ou main.js indisponible : rien n'est masqué. -->
+  <script>
+    (function (root) {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+      root.classList.add('reveal-on');
+      setTimeout(function () {
+        if (!root.classList.contains('reveal-ready')) root.classList.remove('reveal-on');
+      }, 2500);
+    })(document.documentElement);
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Icônes (sprite SVG décoratif, réutilisé avec <use>) -->
+  <svg class="icon-sprite" aria-hidden="true" hidden>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3.5h4l2 4.5 2-4.5h4L15.5 10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 14.2c.6-.1 1.3-.2 2-.2 2.2 0 4 1.8 4 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2 1 2.2 2.5v3.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-4 4-9.3 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5M3 20.5h12M7 7.5h4"/><path d="M13.5 10H15a1.5 1.5 0 0 1 1.5 1.5v4.25a1.25 1.25 0 0 0 2.5 0V8.5L16.5 6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 8.5h17M8.5 8.5v12"/><path d="M11.5 17v-2.5M14.5 17v-5M17.5 17v-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 4.5A1.5 1.5 0 0 1 6 3h12.5v15H6a1.5 1.5 0 0 0-1.5 1.5zM4.5 19.5A1.5 1.5 0 0 0 6 21h12.5v-3"/><path d="M8.5 7h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.75"/><path d="M20.5 16l-5-5-8 8.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.75v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AN</span><span class="brand-name">Anis Nefikha</span></a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="site-nav__list">
+          <li><a href="../index.html#accueil">Accueil</a></li>
+          <li><a href="../index.html#projets" aria-current="true">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences<span class="nav-extra">&nbsp;et parcours</span></a></li>
+          <li><a href="../index.html#a-propos"><span class="nav-extra">À propos et&nbsp;</span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
+          <ol>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets-compta">Comptabilité &amp; gestion</a></li>
+            <li aria-current="page">Cartelort</li>
+          </ol>
+        </nav>
+
+        <div class="page-head__title-row" data-reveal>
+          <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+          <div>
+            <p class="page-head__kicker"><strong>Comptabilité &amp; gestion</strong> · BTS CG · E6 · Immobilisations · EBP</p>
+            <h1 class="page-head__title">Cartelort : investir, amortir et céder au meilleur coût fiscal</h1>
+          </div>
+        </div>
+
+        <div class="button-group" data-reveal>
+          <a class="button button--secondary" href="../index.html#projets">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            Tous les projets
+          </a>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="container project-layout">
+      <aside class="project-aside" aria-label="Sommaire et fiche du projet" data-reveal>
+        <nav class="aside-box toc" aria-labelledby="sommaire-titre">
+          <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
+          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">Mener la veille fiscale</a></li><li><a href="#etape-2">Calculer le coût de revient de la presse</a></li><li><a href="#etape-3">Saisir et contrôler dans EBP</a></li><li><a href="#etape-4">Céder les rayonnages</a></li><li><a href="#etape-5">Établir les états CERFA 2054 et 2055</a></li><li><a href="#etape-6">Calculer une saisie sur salaire</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
+        </nav>
+        <div class="aside-box aside-box--source">
+          <h2 class="aside-box__title">Fiche du projet</h2>
+          <p><strong>Cadre</strong> : BTS Comptabilité et Gestion, épreuve E6, session 2026</p><p><strong>Entreprise</strong> : SARL d'impression et d'édition (Marseille), créée en 2016</p><p><strong>Outils</strong> : EBP Comptabilité et Immobilisations, Excel</p><p><strong>Livrable</strong> : note de veille, plans d'amortissement, CERFA 2054-2055, oral</p>
+        </div>
+      </aside>
+
+      <article class="readme" aria-label="README du projet">
+        <header class="readme__bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="readme__file">README.md</span>
+          <span class="readme__repo">BTS CG · épreuve E6</span>
+        </header>
+        <div class="readme__body md">
+
+          <ul data-reveal class="md-badges" aria-label="Outils et notions"><li class="md-badge"><span class="md-badge__k">domaine</span><span class="md-badge__v">Immobilisations</span></li><li class="md-badge"><span class="md-badge__k">fiscalité</span><span class="md-badge__v">Amortissements</span></li><li class="md-badge"><span class="md-badge__k">outil</span><span class="md-badge__v">EBP</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">BTS CG · E6</span></li></ul>
+          <p data-reveal>Cas pratique présenté à l'oral de l'épreuve E6 : un dirigeant investit dans une presse offset et veut <strong>exploiter toutes les possibilités fiscales de l'amortissement</strong>. Le choix du mode d'amortissement change l'impôt des premières années.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>coût de revient de la presse</dt><dd>109&nbsp;403&nbsp;€</dd></div><div class="md-stats__item"><dt>par rapport au seul prix d'achat</dt><dd>+15,8&nbsp;%</dd></div><div class="md-stats__item"><dt>états CERFA contrôlés</dt><dd>2</dd></div></dl>
+          
+
+          <p data-reveal class="md-star-note">Ce projet est présenté en méthode <strong>STAR</strong> : la situation, la tâche qui m'était confiée, les actions que j'ai menées et le résultat obtenu.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="situation"><span class="md-star__l" aria-hidden="true">S</span>Situation</h2>
+          <p data-reveal>Cartelort est une SARL marseillaise créée en 2016, avec deux activités : la confection de cartes de visite et de faire-part, et l'impression de journaux pour enfants. Elle tient sa comptabilité sous EBP, avec le module Immobilisations.</p>
+          <p data-reveal>Son gérant investit dans du matériel, dont une presse offset neuve achetée en Allemagne, et cède d'anciens rayonnages. Il veut que chaque investissement soit traité de la façon fiscalement la plus avantageuse, et sans erreur.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="tache"><span class="md-star__l" aria-hidden="true">T</span>Tâche</h2>
+          <p data-reveal>Je l'accompagnais sur toute la vie des immobilisations :</p><ul><li>une <strong>veille fiscale</strong> pour choisir le mode d'amortissement de chaque bien ;</li><li>le calcul du <strong>coût de revient</strong> de la presse, base de son amortissement ;</li><li>la saisie dans EBP, la <strong>cession</strong> des rayonnages et les <strong>états CERFA 2054 et 2055</strong> ;</li><li>en parallèle, le calcul d'une <strong>saisie sur salaire</strong> pour un salarié.</li></ul>
+
+          <h2 data-reveal class="md-h2 md-star" id="action"><span class="md-star__l" aria-hidden="true">A</span>Action</h2>
+          <ol class="md-steps">
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Mener la veille fiscale</h3>
+                <p>Pour chaque immobilisation, j'ai recherché le mode d'amortissement autorisé et je l'ai consigné dans une note de synthèse avec ses sources.</p>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Bien</th><th scope="col">Mode retenu</th><th scope="col">Pourquoi</th></tr></thead>
+              <tbody><tr><td>Logiciels</td><td>linéaire</td><td>le dégressif ne leur est pas ouvert</td></tr><tr><td>Véhicule de tourisme (186 g de CO₂/km)</td><td>linéaire, plafonné</td><td>la part d'amortissement au-delà du plafond est réintégrée au résultat fiscal</td></tr><tr><td><strong>Presse offset neuve</strong></td><td><strong>dégressif</strong></td><td>équipement industriel neuf, éligible (article 39 A du CGI) : plus de charges déductibles les premières années</td></tr></tbody>
+            </table>
+          </div>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Calculer le coût de revient de la presse</h3>
+                <p>Une immobilisation s'amortit sur son coût de revient, pas sur le prix de la facture : tout ce qui est nécessaire à sa mise en service s'ajoute, y compris le temps du technicien salarié qui l'installe.</p>
+                <div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Élément</th><th scope="col">Montant</th></tr></thead>
+              <tbody><tr><td>Prix d'achat (fournisseur allemand)</td><td>94&nbsp;500,00&nbsp;€</td></tr><tr><td>Transport</td><td>8&nbsp;500,00&nbsp;€</td></tr><tr><td>Assurance transport</td><td>1&nbsp;000,00&nbsp;€</td></tr><tr><td>Formation</td><td>5&nbsp;200,00&nbsp;€</td></tr><tr><td>Installation : 14&nbsp;h × 10&nbsp;€ + 45&nbsp;% de charges</td><td>203,00&nbsp;€</td></tr><tr><td><strong>Coût de revient</strong></td><td><strong>109&nbsp;403,00&nbsp;€</strong></td></tr></tbody>
+            </table>
+          </div><div class="md-alert md-alert--important">
+                  <p class="md-alert__title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Ce que ça change</p>
+                  <p>Amortir sur le seul prix d'achat aurait laissé 14&nbsp;903&nbsp;€ hors de la base d'amortissement, soit 15,8&nbsp;% de charges déductibles en moins sur la durée de vie de la presse.</p>
+                </div>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Saisir et contrôler dans EBP</h3>
+                <ul>
+                  <li>saisie de chaque facture d'immobilisation dans le module Immobilisations ;</li>
+                  <li>génération des plans d'amortissement, linéaires ou dégressifs selon la veille ;</li>
+                  <li>transfert des écritures vers le module Comptabilité et des dotations au 31/12 ;</li>
+                  <li><strong>contrôle de cohérence</strong> entre les deux modules, par exemple que le compte 2815 est bien alimenté.</li>
+                </ul>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Céder les rayonnages</h3>
+                <p>Les rayonnages sont vendus 1&nbsp;500&nbsp;€ HT le 30 novembre. La démarche :</p>
+                <figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Cession au 30/11/N</span>
+                    <span class="md-code__lines">4 étapes</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>1. Dotation complémentaire au prorata temporis jusqu&#x27;au 30/11</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>2. VNC = valeur brute − amortissements cumulés</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>3. Sortie de l&#x27;actif : débit 281 (amortissements) / crédit 215 (valeur brute)</span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span>4. Prix de cession : débit 462 / crédit 775</span><span class="code__line"><span class="code__ln" aria-hidden="true">5</span>   VNC &lt; prix → plus-value · VNC &gt; prix → moins-value</span></code></pre>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>Établir les états CERFA 2054 et 2055</h3>
+                <p>J'ai établi à la main l'état des immobilisations (2054) et celui des amortissements (2055), puis je les ai comparés aux états produits par EBP. <strong>Deux méthodes, un seul résultat attendu</strong> : un écart aurait signalé une erreur de saisie ou de paramétrage.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-6"><span class="md-step__n" aria-hidden="true">06</span>Calculer une saisie sur salaire</h3>
+                <p>Pour un salarié touchant 1&nbsp;500&nbsp;€ net avec un enfant à charge : détermination de la part insaisissable selon le barème, puis du montant retenu chaque mois et versé au créancier.</p>
+              </li>
+          </ol>
+
+          <h2 data-reveal class="md-h2 md-star" id="resultat"><span class="md-star__l" aria-hidden="true">R</span>Résultat</h2>
+          <p data-reveal>Une base d'amortissement juste (<strong>109&nbsp;403&nbsp;€</strong> au lieu de 94&nbsp;500&nbsp;€), le <strong>mode dégressif</strong> retenu pour la presse pour déduire plus de charges dès les premières années, une cession correctement sortie du bilan et des états CERFA contrôlés par recoupement avec EBP. Le tout présenté à l'oral E6.</p>
+          <p data-reveal>Ce cas m'a appris à lire l'actif immobilisé d'un bilan : derrière une valeur nette, il y a un coût de revient, un mode d'amortissement et des choix fiscaux.</p>
+
+          <h2 data-reveal class="md-h2" id="preuves">Compétences prouvées</h2>
+          <p data-reveal>Pas une liste de compétences déclarées : pour chacune, l'endroit précis du projet qui la démontre.</p>
+          <div data-reveal><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Compétence</th><th scope="col">La preuve dans ce projet</th></tr></thead>
+              <tbody><tr><td><strong>Lire le bilan</strong></td><td>Je sais passer de la valeur brute à la valeur nette comptable et expliquer l'actif immobilisé d'une entreprise.</td></tr><tr><td><strong>Veille et recherche documentaire</strong></td><td>Note de synthèse sourcée sur les modes d'amortissement autorisés pour chaque bien.</td></tr><tr><td><strong>Optimisation fiscale</strong></td><td>Choix du dégressif pour un équipement industriel neuf, réintégration de l'amortissement excédentaire du véhicule.</td></tr><tr><td><strong>Calcul de coût</strong></td><td>Coût de revient complet, y compris la main-d'œuvre interne chargée à 45&nbsp;%.</td></tr><tr><td><strong>Contrôle croisé</strong></td><td>États CERFA établis à la main puis comparés aux états EBP ; cohérence entre modules vérifiée.</td></tr><tr><td><strong>Logiciel comptable</strong></td><td>EBP Comptabilité et Immobilisations, en plus de Sage utilisé en cabinet.</td></tr></tbody>
+            </table>
+          </div></div>
+
+        </div>
+        <footer class="readme__foot">
+          <a class="button button--secondary" href="douce-musique-ebp-tva.html">
+            Projet suivant : Douce Musique
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Anis Nefikha</div>
+  </footer>
+
+</body>
+</html>
