@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pack Inbox : choisir le bon investissement grâce à la VAN — Anis Nefikha</title>
+  <meta name="description" content="Choix entre deux projets d&#x27;investissement sous Excel : amortissement au rythme des commandes, flux nets de trésorerie, actualisation, VAN, indice de profitabilité et délai de récupération. Projet d&#x27;Anis Nefikha, BTS Comptabilité et Gestion.">
+  <meta name="theme-color" content="#0A0F18">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pack Inbox : choisir le bon investissement grâce à la VAN — Anis Nefikha">
+  <meta property="og:description" content="Choix entre deux projets d&#x27;investissement sous Excel : amortissement au rythme des commandes, flux nets de trésorerie, actualisation, VAN, indice de profitabilité et délai de récupération. Projet d&#x27;Anis Nefikha, BTS Comptabilité et Gestion.">
+  <meta property="og:type" content="article">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google : uniquement les graisses utilisées, font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600&display=swap">
+
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css">
+  <link rel="stylesheet" href="../css/04-components.css">
+
+  <!-- Apparitions au défilement : masque les blocs [data-reveal] avant le premier affichage.
+       Mouvement réduit demandé, ou main.js indisponible : rien n'est masqué. -->
+  <script>
+    (function (root) {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+      root.classList.add('reveal-on');
+      setTimeout(function () {
+        if (!root.classList.contains('reveal-ready')) root.classList.remove('reveal-on');
+      }, 2500);
+    })(document.documentElement);
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Icônes (sprite SVG décoratif, réutilisé avec <use>) -->
+  <svg class="icon-sprite" aria-hidden="true" hidden>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3.5h4l2 4.5 2-4.5h4L15.5 10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 14.2c.6-.1 1.3-.2 2-.2 2.2 0 4 1.8 4 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2 1 2.2 2.5v3.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-4 4-9.3 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5M3 20.5h12M7 7.5h4"/><path d="M13.5 10H15a1.5 1.5 0 0 1 1.5 1.5v4.25a1.25 1.25 0 0 0 2.5 0V8.5L16.5 6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 8.5h17M8.5 8.5v12"/><path d="M11.5 17v-2.5M14.5 17v-5M17.5 17v-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 4.5A1.5 1.5 0 0 1 6 3h12.5v15H6a1.5 1.5 0 0 0-1.5 1.5zM4.5 19.5A1.5 1.5 0 0 0 6 21h12.5v-3"/><path d="M8.5 7h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.75"/><path d="M20.5 16l-5-5-8 8.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.75v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AN</span><span class="brand-name">Anis Nefikha</span></a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="site-nav__list">
+          <li><a href="../index.html#accueil">Accueil</a></li>
+          <li><a href="../index.html#projets" aria-current="true">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences<span class="nav-extra">&nbsp;et parcours</span></a></li>
+          <li><a href="../index.html#a-propos"><span class="nav-extra">À propos et&nbsp;</span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
+          <ol>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets-compta">Gestion &amp; analyse financière</a></li>
+            <li aria-current="page">Pack Inbox · investissement</li>
+          </ol>
+        </nav>
+
+        <div class="page-head__title-row" data-reveal>
+          <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-medal"/></svg></span>
+          <div>
+            <p class="page-head__kicker"><strong>Gestion &amp; analyse financière</strong> · BTS CG · Décision d'investissement · VAN · Excel</p>
+            <h1 class="page-head__title">Pack Inbox : choisir le bon investissement grâce à la VAN</h1>
+          </div>
+        </div>
+
+        <div class="button-group" data-reveal>
+          <a class="button button--secondary" href="../index.html#projets">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            Tous les projets
+          </a>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="container project-layout">
+      <aside class="project-aside" aria-label="Sommaire et fiche du projet" data-reveal>
+        <nav class="aside-box toc" aria-labelledby="sommaire-titre">
+          <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
+          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">Amortir au rythme réel d'utilisation</a></li><li><a href="#etape-2">Calculer la CAF de chaque année</a></li><li><a href="#etape-3">Passer aux flux nets de trésorerie</a></li><li><a href="#etape-4">Actualiser et calculer la VAN</a></li><li><a href="#etape-5">Tester la solidité du choix et conclure</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
+        </nav>
+        <div class="aside-box aside-box--source">
+          <h2 class="aside-box__title">Fiche du projet</h2>
+          <p><strong>Cadre</strong> : BTS Comptabilité et Gestion, situation professionnelle, mars à avril 2026</p><p><strong>Entreprise</strong> : SA Pack Inbox, fabrication de cartons d'emballage</p><p><strong>Données</strong> : 2 équipements, 5 ans de prévisions, taux d'actualisation de 4&nbsp;%</p><p><strong>Outil</strong> : Excel</p><p><strong>Livrable</strong> : tableaux d'amortissement, de CAF et de flux, note de choix</p><p><strong>Avant</strong> : <a href="pack-inbox-diagnostic-financier.html">le diagnostic financier</a></p>
+        </div>
+      </aside>
+
+      <article class="readme" aria-label="README du projet">
+        <header class="readme__bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="readme__file">README.md</span>
+          <span class="readme__repo">BTS CG · rentabilité d'un investissement</span>
+        </header>
+        <div class="readme__body md">
+
+          <ul data-reveal class="md-badges" aria-label="Outils et notions"><li class="md-badge"><span class="md-badge__k">domaine</span><span class="md-badge__v">Investissement</span></li><li class="md-badge"><span class="md-badge__k">méthode</span><span class="md-badge__v">VAN · actualisation</span></li><li class="md-badge"><span class="md-badge__k">outil</span><span class="md-badge__v">Excel</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">BTS CG</span></li></ul>
+          <p data-reveal>Deux machines, deux prix, cinq ans de prévisions. Laquelle rapporte vraiment le plus, une fois que l'on tient compte du <strong>temps</strong> ? Un euro encaissé dans cinq ans vaut moins qu'un euro aujourd'hui : c'est tout l'enjeu de l'actualisation.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>d'investissement pour l'équipement B</dt><dd>895&nbsp;000&nbsp;€</dd></div><div class="md-stats__item"><dt>de VAN à 4&nbsp;%</dt><dd>+124&nbsp;k€</dd></div><div class="md-stats__item"><dt>pour récupérer le capital</dt><dd>4 ans 8 mois</dd></div></dl>
+          
+
+          <p data-reveal class="md-star-note">Ce projet est présenté en méthode <strong>STAR</strong> : la situation, la tâche qui m'était confiée, les actions que j'ai menées et le résultat obtenu.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="situation"><span class="md-star__l" aria-hidden="true">S</span>Situation</h2>
+          <p data-reveal>Après le <a href="pack-inbox-diagnostic-financier.html">diagnostic financier</a>, Pack Inbox envisage une activité nouvelle : un <strong>investissement de capacité</strong>. Deux équipements sont en concurrence : l'équipement A (610&nbsp;000&nbsp;€) et l'équipement B, plus cher (895&nbsp;000&nbsp;€ : machine de cartonnage 600&nbsp;000&nbsp;€, machine de finition 210&nbsp;000&nbsp;€, logiciel 85&nbsp;000&nbsp;€).</p>
+          <p data-reveal>Hypothèses pour B : 370 commandes la première année puis +25&nbsp;%, +20&nbsp;%, +20&nbsp;%, +5&nbsp;% ; 955&nbsp;€ la commande ; charges variables de 25&nbsp;% du CA ; 152&nbsp;500&nbsp;€ de charges fixes par an ; valeur résiduelle de 65&nbsp;000&nbsp;€ ; IS à 25&nbsp;%.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="tache"><span class="md-star__l" aria-hidden="true">T</span>Tâche</h2>
+          <p data-reveal>Dire à la direction <strong>quel équipement acheter</strong>, sur deux critères : la rentabilité (valeur actuelle nette, indice de profitabilité) et la sécurité (délai de récupération du capital investi).</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="action"><span class="md-star__l" aria-hidden="true">A</span>Action</h2>
+          <ol class="md-steps">
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Amortir au rythme réel d'utilisation</h3>
+                <p>Plutôt qu'un amortissement linéaire, l'équipement B est amorti <strong>au rythme des commandes</strong> : chaque année supporte une part de la base amortissable (895&nbsp;000 − 65&nbsp;000 = 830&nbsp;000&nbsp;€) proportionnelle à son activité.</p><figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Tableau d&#x27;amortissement · équipement B</span>
+                    <span class="md-code__lines">amortissement au rythme des commandes</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>Commandes : 370 ; 462,5 ; 555 ; 666 ; 699,3   →   total 2 752,8</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>Dotation année 1 = 830 000 × 370 / 2 752,8   = 111 559 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>Dotation année 5 = 830 000 × 699,3 / 2 752,8 = 210 847 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span>Contrôle : somme des 5 dotations = 830 000 €, VNC finale = 65 000 €  ✓</span></code></pre>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Calculer la CAF de chaque année</h3>
+                <p>Pour chaque année : chiffre d'affaires, charges variables et fixes, amortissement, impôt, puis on rajoute l'amortissement, une charge qui ne sort pas de la trésorerie.</p><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Année</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+              <tbody><tr><td>Chiffre d'affaires</td><td>353&nbsp;350</td><td>441&nbsp;688</td><td>530&nbsp;025</td><td>636&nbsp;030</td><td>667&nbsp;832</td></tr><tr><td>Résultat net d'exploitation</td><td>715</td><td>29&nbsp;488</td><td>58&nbsp;260</td><td>92&nbsp;787</td><td>103&nbsp;145</td></tr><tr><td>CAF</td><td>112&nbsp;274</td><td>168&nbsp;936</td><td>225&nbsp;599</td><td>293&nbsp;593</td><td>313&nbsp;992</td></tr></tbody>
+            </table>
+          </div><p>Sur 5 ans, la CAF cumulée atteint <strong>1&nbsp;114&nbsp;395&nbsp;€</strong> pour B contre 785&nbsp;960&nbsp;€ pour A.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Passer aux flux nets de trésorerie</h3>
+                <p>La CAF ne suffit pas : il faut aussi financer le <strong>besoin en fonds de roulement</strong> (BFR), qui grossit avec l'activité (de 40&nbsp;000 à 75&nbsp;600&nbsp;€), puis le récupérer à la fin, avec la valeur résiduelle de la machine.</p><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Année</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+              <tbody><tr><td>Investissement</td><td>−895&nbsp;000</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Variation du BFR</td><td></td><td>−40&nbsp;000</td><td>−10&nbsp;000</td><td>−10&nbsp;000</td><td>−12&nbsp;000</td><td>−3&nbsp;600</td></tr><tr><td>CAF</td><td></td><td>112&nbsp;274</td><td>168&nbsp;936</td><td>225&nbsp;599</td><td>293&nbsp;593</td><td>313&nbsp;992</td></tr><tr><td>Valeur résiduelle + BFR récupéré</td><td></td><td></td><td></td><td></td><td></td><td>140&nbsp;600</td></tr><tr><td><strong>Flux net de trésorerie</strong></td><td>−895&nbsp;000</td><td>72&nbsp;274</td><td>158&nbsp;936</td><td>215&nbsp;599</td><td>281&nbsp;593</td><td>450&nbsp;992</td></tr></tbody>
+            </table>
+          </div>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Actualiser et calculer la VAN</h3>
+                <p>Chaque flux est ramené à sa valeur d'aujourd'hui en le divisant par 1,04<sup>n</sup>, <em>n</em> étant le nombre d'années d'attente. La VAN est la somme de ces flux actualisés, investissement compris.</p><figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Actualisation au taux de 4 %</span>
+                    <span class="md-code__lines">VAN et indice de profitabilité</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>Flux actualisé de l&#x27;année n = FNT_n / 1,04^n</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>Année 1 :  72 274 / 1,04   =  69 494 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>Année 2 : 158 936 / 1,04^2 = 146 946 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span>Année 5 : 450 992 / 1,04^5 = 370 682 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">5</span>VAN = −895 000 + 69 494 + 146 946 + 191 666 + 240 707 + 370 682 = +124 496 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">6</span>Indice de profitabilité = 1 019 496 / 895 000                    = 1,14</span></code></pre>
+                </figure><figure class="md-shot">
+                  <a class="md-shot__link" href="../assets/images/projets/pack-inbox-van.png">
+                    <img src="../assets/images/projets/pack-inbox-van.png" alt="Histogramme des flux actualisés cumulés de l&#x27;année 0 à l&#x27;année 5 : négatifs jusqu&#x27;à l&#x27;année 4, positifs à +124 k€ en année 5." width="1470" height="690" loading="lazy" decoding="async">
+                    <span class="visually-hidden">(ouvrir en taille réelle)</span>
+                  </a>
+                  <figcaption>Le cumul ne devient positif qu'en année 5 : le capital est récupéré au bout d'environ 4 ans et 8 mois.</figcaption>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>Tester la solidité du choix et conclure</h3>
+                <p>Un chiffre seul ne suffit pas : j'ai regardé <strong>d'où venait la VAN</strong>. La valeur résiduelle et la récupération du BFR en année 5 pèsent à elles seules environ 116&nbsp;000&nbsp;€ actualisés, soit presque toute la VAN. Le projet est rentable, mais il dépend fortement de la revente de la machine et de la dernière année.</p><p>La note à la direction présente donc le choix <strong>et</strong> son point de vigilance : la rentabilité d'un côté, la sécurité de l'autre.</p>
+              </li>
+          </ol>
+
+          <h2 data-reveal class="md-h2 md-star" id="resultat"><span class="md-star__l" aria-hidden="true">R</span>Résultat</h2>
+          <p data-reveal><strong>L'équipement B est retenu.</strong> Sur 5 ans, ses flux nets cumulés atteignent 284&nbsp;395&nbsp;€ contre 225&nbsp;960&nbsp;€ pour A ; actualisés à 4&nbsp;%, ils donnent une <strong>VAN positive de 124&nbsp;496&nbsp;€</strong> et un indice de profitabilité de 1,14 : chaque euro investi en rapporte 1,14.</p>
+          <p data-reveal>Le délai de récupération actualisé est d'environ <strong>4 ans et 8 mois</strong> pour 5 ans de durée de vie : la marge de sécurité est faible, et le résultat repose en grande partie sur la valeur résiduelle. La direction décide en connaissant ce risque.</p><div class="md-alert md-alert--important">
+                  <p class="md-alert__title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Ce que ce projet a de « data »</p>
+                  <p><p>Un modèle de prévision sur 5 ans construit à partir d'hypothèses de croissance, une formule d'actualisation appliquée à une série, des contrôles de cohérence, et surtout une question de sensibilité : quelle part du résultat dépend d'une seule hypothèse ?</p></p>
+                </div>
+
+          <h2 data-reveal class="md-h2" id="preuves">Compétences prouvées</h2>
+          <p data-reveal>Pas une liste de compétences déclarées : pour chacune, l'endroit précis du projet qui la démontre.</p>
+          <div data-reveal><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Compétence</th><th scope="col">La preuve dans ce projet</th></tr></thead>
+              <tbody><tr><td><strong>Modéliser une prévision</strong></td><td>5 ans de commandes, de chiffre d'affaires et de charges construits à partir de taux de croissance (+25&nbsp;%, +20&nbsp;%, +20&nbsp;%, +5&nbsp;%).</td></tr><tr><td><strong>Mathématiques financières</strong></td><td>Actualisation des flux par 1,04<sup>n</sup>, VAN de +124&nbsp;496&nbsp;€, indice de profitabilité de 1,14.</td></tr><tr><td><strong>Contrôle des calculs</strong></td><td>Somme des dotations = base amortissable (830&nbsp;000&nbsp;€) et VNC finale = valeur résiduelle (65&nbsp;000&nbsp;€).</td></tr><tr><td><strong>Esprit critique</strong></td><td>Part de la VAN qui dépend de la valeur résiduelle et du BFR récupéré (environ 116&nbsp;k€) identifiée et signalée.</td></tr><tr><td><strong>Aide à la décision</strong></td><td>Choix entre deux projets argumenté sur la rentabilité et la sécurité, dans une note à la direction.</td></tr></tbody>
+            </table>
+          </div></div>
+
+        </div>
+        <footer class="readme__foot">
+          <a class="button button--secondary" href="francobois-cloture-is.html">
+            Projet suivant : Francobois
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Anis Nefikha</div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pack Inbox : comprendre pourquoi le résultat s&#x27;effondre — Anis Nefikha</title>
+  <meta name="description" content="Diagnostic financier sous Excel d&#x27;un fabricant de cartons sur trois exercices : soldes intermédiaires de gestion, retraitements, ratios et capacité d&#x27;autofinancement. Projet d&#x27;Anis Nefikha, BTS Comptabilité et Gestion.">
+  <meta name="theme-color" content="#0A0F18">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pack Inbox : comprendre pourquoi le résultat s&#x27;effondre — Anis Nefikha">
+  <meta property="og:description" content="Diagnostic financier sous Excel d&#x27;un fabricant de cartons sur trois exercices : soldes intermédiaires de gestion, retraitements, ratios et capacité d&#x27;autofinancement. Projet d&#x27;Anis Nefikha, BTS Comptabilité et Gestion.">
+  <meta property="og:type" content="article">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google : uniquement les graisses utilisées, font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600&display=swap">
+
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css">
+  <link rel="stylesheet" href="../css/04-components.css">
+
+  <!-- Apparitions au défilement : masque les blocs [data-reveal] avant le premier affichage.
+       Mouvement réduit demandé, ou main.js indisponible : rien n'est masqué. -->
+  <script>
+    (function (root) {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+      root.classList.add('reveal-on');
+      setTimeout(function () {
+        if (!root.classList.contains('reveal-ready')) root.classList.remove('reveal-on');
+      }, 2500);
+    })(document.documentElement);
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Icônes (sprite SVG décoratif, réutilisé avec <use>) -->
+  <svg class="icon-sprite" aria-hidden="true" hidden>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3.5h4l2 4.5 2-4.5h4L15.5 10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 14.2c.6-.1 1.3-.2 2-.2 2.2 0 4 1.8 4 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2 1 2.2 2.5v3.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-4 4-9.3 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5M3 20.5h12M7 7.5h4"/><path d="M13.5 10H15a1.5 1.5 0 0 1 1.5 1.5v4.25a1.25 1.25 0 0 0 2.5 0V8.5L16.5 6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 8.5h17M8.5 8.5v12"/><path d="M11.5 17v-2.5M14.5 17v-5M17.5 17v-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 4.5A1.5 1.5 0 0 1 6 3h12.5v15H6a1.5 1.5 0 0 0-1.5 1.5zM4.5 19.5A1.5 1.5 0 0 0 6 21h12.5v-3"/><path d="M8.5 7h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.75"/><path d="M20.5 16l-5-5-8 8.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.75v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AN</span><span class="brand-name">Anis Nefikha</span></a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="site-nav__list">
+          <li><a href="../index.html#accueil">Accueil</a></li>
+          <li><a href="../index.html#projets" aria-current="true">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences<span class="nav-extra">&nbsp;et parcours</span></a></li>
+          <li><a href="../index.html#a-propos"><span class="nav-extra">À propos et&nbsp;</span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
+          <ol>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets-compta">Gestion &amp; analyse financière</a></li>
+            <li aria-current="page">Pack Inbox · diagnostic</li>
+          </ol>
+        </nav>
+
+        <div class="page-head__title-row" data-reveal>
+          <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-dashboard"/></svg></span>
+          <div>
+            <p class="page-head__kicker"><strong>Gestion &amp; analyse financière</strong> · BTS CG · Analyse financière · SIG · Excel</p>
+            <h1 class="page-head__title">Pack Inbox : comprendre pourquoi le résultat s&#x27;effondre</h1>
+          </div>
+        </div>
+
+        <div class="button-group" data-reveal>
+          <a class="button button--secondary" href="../index.html#projets">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            Tous les projets
+          </a>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="container project-layout">
+      <aside class="project-aside" aria-label="Sommaire et fiche du projet" data-reveal>
+        <nav class="aside-box toc" aria-labelledby="sommaire-titre">
+          <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
+          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">Construire la cascade des SIG</a></li><li><a href="#etape-2">Remonter jusqu'à la cause</a></li><li><a href="#etape-3">Retraiter pour comparer ce qui est comparable</a></li><li><a href="#etape-4">Calculer les ratios et la capacité d'autofinancement</a></li><li><a href="#etape-5">Rédiger la note de synthèse</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
+        </nav>
+        <div class="aside-box aside-box--source">
+          <h2 class="aside-box__title">Fiche du projet</h2>
+          <p><strong>Cadre</strong> : BTS Comptabilité et Gestion, situation professionnelle, janvier à mars 2026</p><p><strong>Entreprise</strong> : SA Pack Inbox, fabrication de cartons d'emballage</p><p><strong>Données</strong> : comptes de résultat de 3 exercices (CA de 6,3 à 6,6 M€)</p><p><strong>Outil</strong> : Excel</p><p><strong>Livrable</strong> : tableau des SIG, retraitements, ratios, CAF et note de synthèse</p><p><strong>Suite</strong> : <a href="pack-inbox-choix-investissement.html">le choix d'investissement</a></p>
+        </div>
+      </aside>
+
+      <article class="readme" aria-label="README du projet">
+        <header class="readme__bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="readme__file">README.md</span>
+          <span class="readme__repo">BTS CG · analyse de la performance</span>
+        </header>
+        <div class="readme__body md">
+
+          <ul data-reveal class="md-badges" aria-label="Outils et notions"><li class="md-badge"><span class="md-badge__k">domaine</span><span class="md-badge__v">Analyse financière</span></li><li class="md-badge"><span class="md-badge__k">méthode</span><span class="md-badge__v">SIG · ratios</span></li><li class="md-badge"><span class="md-badge__k">outil</span><span class="md-badge__v">Excel</span></li><li class="md-badge"><span class="md-badge__k">cadre</span><span class="md-badge__v">BTS CG</span></li></ul>
+          <p data-reveal>Les ventes montent, le bénéfice baisse. Avant de décider quoi que ce soit, il faut savoir <strong>où l'argent se perd</strong>. C'est une enquête sur des chiffres : on part d'un symptôme et on remonte jusqu'à la cause.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>de chiffre d'affaires en 2 ans</dt><dd>+3,4&nbsp;%</dd></div><div class="md-stats__item"><dt>de résultat net sur la même période</dt><dd>−62&nbsp;%</dd></div><div class="md-stats__item"><dt>exercices analysés poste par poste</dt><dd>3</dd></div></dl>
+          
+
+          <p data-reveal class="md-star-note">Ce projet est présenté en méthode <strong>STAR</strong> : la situation, la tâche qui m'était confiée, les actions que j'ai menées et le résultat obtenu.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="situation"><span class="md-star__l" aria-hidden="true">S</span>Situation</h2>
+          <p data-reveal>La SA Pack Inbox fabrique des cartons d'emballage. Son chiffre d'affaires est stable, il progresse même légèrement (de 6&nbsp;341&nbsp;300&nbsp;€ à 6&nbsp;554&nbsp;100&nbsp;€), mais son résultat net baisse d'année en année.</p>
+          <p data-reveal>La responsable administrative veut comprendre pourquoi, se comparer à deux concurrents du secteur, et savoir si l'entreprise peut financer elle-même un projet d'investissement.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="tache"><span class="md-star__l" aria-hidden="true">T</span>Tâche</h2>
+          <p data-reveal>Quatre missions m'étaient confiées :</p><ul><li>établir et commenter les <strong>soldes intermédiaires de gestion</strong> (SIG) sur trois exercices ;</li><li><strong>retraiter</strong> les SIG (personnel intérimaire, crédit-bail) pour pouvoir se comparer honnêtement aux concurrents ;</li><li>calculer des <strong>ratios</strong> d'activité, de profitabilité et de rentabilité ;</li><li>mesurer la <strong>capacité d'autofinancement</strong> (CAF) et conclure dans une note de synthèse.</li></ul>
+
+          <h2 data-reveal class="md-h2 md-star" id="action"><span class="md-star__l" aria-hidden="true">A</span>Action</h2>
+          <ol class="md-steps">
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Construire la cascade des SIG</h3>
+                <p>Les SIG découpent le résultat en étages : ce que l'entreprise produit, la richesse qu'elle crée après ses achats (valeur ajoutée), ce qu'il reste après les salaires (EBE), puis après les amortissements, la finance et l'exceptionnel. J'ai monté la cascade sur Excel pour les trois années, chaque solde exprimé aussi <strong>en % du chiffre d'affaires</strong> pour comparer des années de tailles différentes.</p><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Solde</th><th scope="col">N-2</th><th scope="col">N-1</th><th scope="col">N</th><th scope="col">% du CA en N</th></tr></thead>
+              <tbody><tr><td>Chiffre d'affaires</td><td>6&nbsp;341&nbsp;300</td><td>6&nbsp;478&nbsp;800</td><td>6&nbsp;554&nbsp;100</td><td>100&nbsp;%</td></tr><tr><td>Valeur ajoutée</td><td>2&nbsp;114&nbsp;300</td><td>2&nbsp;043&nbsp;000</td><td>1&nbsp;851&nbsp;800</td><td>28,3&nbsp;%</td></tr><tr><td>Excédent brut d'exploitation</td><td>895&nbsp;000</td><td>782&nbsp;200</td><td>544&nbsp;500</td><td>8,3&nbsp;%</td></tr><tr><td>Résultat d'exploitation</td><td>602&nbsp;800</td><td>485&nbsp;800</td><td>258&nbsp;600</td><td>3,9&nbsp;%</td></tr><tr><td>Résultat courant avant impôts</td><td>643&nbsp;200</td><td>532&nbsp;700</td><td>301&nbsp;800</td><td>4,6&nbsp;%</td></tr><tr><td>Résultat net</td><td>583&nbsp;300</td><td>458&nbsp;300</td><td>224&nbsp;000</td><td>3,4&nbsp;%</td></tr></tbody>
+            </table>
+          </div><figure class="md-shot">
+                  <a class="md-shot__link" href="../assets/images/projets/pack-inbox-sig.png">
+                    <img src="../assets/images/projets/pack-inbox-sig.png" alt="Courbes de la valeur ajoutée, de l&#x27;EBE et du résultat net en pourcentage du chiffre d&#x27;affaires sur trois exercices : les trois baissent." width="1470" height="690" loading="lazy" decoding="async">
+                    <span class="visually-hidden">(ouvrir en taille réelle)</span>
+                  </a>
+                  <figcaption>Les trois soldes reculent ensemble : le problème naît dès la valeur ajoutée.</figcaption>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Remonter jusqu'à la cause</h3>
+                <p>Le graphique montre que tout se joue <strong>dès la valeur ajoutée</strong>, donc dans les achats. J'ai comparé l'évolution de chaque poste de charges à celle des ventes :</p><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Poste</th><th scope="col">N-2</th><th scope="col">N</th><th scope="col">Évolution</th></tr></thead>
+              <tbody><tr><td>Chiffre d'affaires</td><td>6&nbsp;341&nbsp;300</td><td>6&nbsp;554&nbsp;100</td><td>+3,4&nbsp;%</td></tr><tr><td>Achats de matières premières</td><td>1&nbsp;912&nbsp;500</td><td>2&nbsp;141&nbsp;200</td><td><strong>+12,0&nbsp;%</strong></td></tr><tr><td>Autres achats et charges externes</td><td>2&nbsp;299&nbsp;000</td><td>2&nbsp;514&nbsp;500</td><td><strong>+9,4&nbsp;%</strong></td></tr><tr><td>Charges de personnel</td><td>1&nbsp;212&nbsp;000</td><td>1&nbsp;300&nbsp;300</td><td>+7,3&nbsp;%</td></tr><tr><td>Dotations aux amortissements</td><td>301&nbsp;200</td><td>302&nbsp;200</td><td>+0,3&nbsp;%</td></tr></tbody>
+            </table>
+          </div><p>Conclusion : les achats de matières progressent <strong>trois fois plus vite que les ventes</strong>. Matières premières et charges externes expliquent l'essentiel de la chute ; les amortissements, stables, ne sont pas en cause.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Retraiter pour comparer ce qui est comparable</h3>
+                <p>Pack Inbox recourt à des <strong>intérimaires</strong> et au <strong>crédit-bail</strong>, contrairement aux deux concurrents. Sans retraitement, la comparaison est faussée : l'intérim est compté en charges externes (il fait baisser la valeur ajoutée) alors que chez les concurrents, des salariés équivalents sont en charges de personnel.</p><figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Retraitement du personnel intérimaire · N</span>
+                    <span class="md-code__lines">retraitement</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>Intérim (compte 621) en N                 155 500 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>Valeur ajoutée publiée                  1 851 800 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>+ intérim sorti des consommations         155 500 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span>= Valeur ajoutée retraitée              2 007 300 €   soit 30,6 % du CA</span><span class="code__line"><span class="code__ln" aria-hidden="true">5</span>Charges de personnel retraitées         1 455 800 €   (1 300 300 + 155 500)</span><span class="code__line"><span class="code__ln" aria-hidden="true">6</span>EBE retraité                              544 500 €   inchangé : le montant change seulement d&#x27;étage</span></code></pre>
+                </figure><p>Même logique pour le crédit-bail : la redevance (compte 612) est découpée en une part assimilée à un <strong>amortissement</strong> et une part de <strong>charge financière</strong>, comme si l'entreprise avait acheté le bien à crédit.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Calculer les ratios et la capacité d'autofinancement</h3>
+                <p>Ratios d'activité (évolution du CA, taux de valeur ajoutée), de profitabilité (EBE et résultat net rapportés au CA) et de rentabilité. Puis la <strong>CAF</strong> : l'argent que l'activité laisse réellement dans l'entreprise. Je l'ai calculée par les deux méthodes, qui doivent tomber sur le même chiffre.</p><figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>CAF de l&#x27;exercice N</span>
+                    <span class="md-code__lines">deux méthodes, un contrôle</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>Méthode additive (à partir du résultat net)</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>  224 000 + 302 200 dotations − 18 100 reprises</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>  + 123 800 VNC des actifs cédés − 121 100 produits de cession   = 510 800 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span>Méthode soustractive (à partir de l&#x27;EBE)</span><span class="code__line"><span class="code__ln" aria-hidden="true">5</span>  544 500 + 5 300 − 7 100 + 95 600 − 52 400 − 75 100 IS          = 510 800 €</span><span class="code__line"><span class="code__ln" aria-hidden="true">6</span>Taux de CAF = 510 800 / 6 554 100                                = 7,8 % du CA</span></code></pre>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>Rédiger la note de synthèse</h3>
+                <p>Une page pour la responsable administrative : le constat en une phrase, les deux causes chiffrées, la CAF disponible et ce qu'elle permet de financer. Les indicateurs sont choisis et hiérarchisés : on ne lui livre pas les 30 lignes du tableau.</p>
+              </li>
+          </ol>
+
+          <h2 data-reveal class="md-h2 md-star" id="resultat"><span class="md-star__l" aria-hidden="true">R</span>Résultat</h2>
+          <p data-reveal>Un diagnostic clair : <strong>le recul du résultat ne vient pas des ventes mais des coûts</strong>. Les matières premières (+12&nbsp;%) et les charges externes (+9,4&nbsp;%) progressent bien plus vite que le chiffre d'affaires (+3,4&nbsp;%) : le taux de valeur ajoutée passe de 33,3&nbsp;% à 28,3&nbsp;% et la marge nette de 9,2&nbsp;% à 3,4&nbsp;%.</p>
+          <p data-reveal>L'entreprise dégage encore une CAF de <strong>510&nbsp;800&nbsp;€</strong> (7,8&nbsp;% du CA) : de quoi envisager un investissement, à condition de bien le choisir. C'est l'objet de <a href="pack-inbox-choix-investissement.html">la suite de ce cas</a>.</p><div class="md-alert md-alert--important">
+                  <p class="md-alert__title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Ce que ce projet a de « data »</p>
+                  <p><p>Partir d'un symptôme, décomposer un indicateur en ses composantes, rendre deux sources comparables avant de les confronter, et contrôler un résultat par deux calculs indépendants : ce sont les gestes d'une analyse de données, appliqués à un compte de résultat.</p></p>
+                </div>
+
+          <h2 data-reveal class="md-h2" id="preuves">Compétences prouvées</h2>
+          <p data-reveal>Pas une liste de compétences déclarées : pour chacune, l'endroit précis du projet qui la démontre.</p>
+          <div data-reveal><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Compétence</th><th scope="col">La preuve dans ce projet</th></tr></thead>
+              <tbody><tr><td><strong>Lire un compte de résultat</strong></td><td>Cascade des SIG sur 3 exercices, chaque solde en valeur et en % du CA.</td></tr><tr><td><strong>Trouver la cause, pas seulement le symptôme</strong></td><td>Chute du résultat net (−62&nbsp;%) ramenée à deux postes : matières premières +12&nbsp;% et charges externes +9,4&nbsp;%.</td></tr><tr><td><strong>Rendre des données comparables</strong></td><td>Intérim (155&nbsp;500&nbsp;€) et crédit-bail retraités avant la comparaison avec les concurrents.</td></tr><tr><td><strong>Contrôle des calculs</strong></td><td>CAF calculée par deux méthodes qui donnent le même montant : 510&nbsp;800&nbsp;€.</td></tr><tr><td><strong>Communication</strong></td><td>Note de synthèse d'une page à destination d'une responsable non spécialiste.</td></tr></tbody>
+            </table>
+          </div></div>
+
+        </div>
+        <footer class="readme__foot">
+          <a class="button button--secondary" href="pack-inbox-choix-investissement.html">
+            Projet suivant : Pack Inbox · investissement
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Anis Nefikha</div>
+  </footer>
+
+</body>
+</html>
