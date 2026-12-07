@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prime vélo : quelle aide pour faire lâcher la voiture ? — Anis Nefikha</title>
-  <meta name="description" content="Étude statistique sous Excel sur 1 800 actifs : quelle prime vélo (classique ou électrique) rend le vélo réaliste pour les automobilistes qui habitent à moins de 10 km ? Projet d&#x27;Anis Nefikha, BUT Science des Données.">
+  <title>MobiLille : de la base brute à la prime vélo, en 5 TP — Anis Nefikha</title>
+  <meta name="description" content="Série de 5 TP de statistique descriptive sous Excel sur une enquête de 1 800 actifs : diagnostic, nettoyage, croisements, représentations, puis une étude complète pour choisir une prime vélo. Projet d&#x27;Anis Nefikha, BUT Science des Données.">
   <meta name="theme-color" content="#0A0F18">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Prime vélo : quelle aide pour faire lâcher la voiture ? — Anis Nefikha">
-  <meta property="og:description" content="Étude statistique sous Excel sur 1 800 actifs : quelle prime vélo (classique ou électrique) rend le vélo réaliste pour les automobilistes qui habitent à moins de 10 km ? Projet d&#x27;Anis Nefikha, BUT Science des Données.">
+  <meta property="og:title" content="MobiLille : de la base brute à la prime vélo, en 5 TP — Anis Nefikha">
+  <meta property="og:description" content="Série de 5 TP de statistique descriptive sous Excel sur une enquête de 1 800 actifs : diagnostic, nettoyage, croisements, représentations, puis une étude complète pour choisir une prime vélo. Projet d&#x27;Anis Nefikha, BUT Science des Données.">
   <meta property="og:type" content="article">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
@@ -89,15 +89,15 @@
           <ol>
             <li><a href="../index.html">Accueil</a></li>
             <li><a href="../index.html#projets-stats">Statistique</a></li>
-            <li aria-current="page">Prime vélo</li>
+            <li aria-current="page">MobiLille · prime vélo</li>
           </ol>
         </nav>
 
         <div class="page-head__title-row" data-reveal>
           <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-dashboard"/></svg></span>
           <div>
-            <p class="page-head__kicker"><strong>Statistique</strong> · Statistique descriptive · Excel · TCD</p>
-            <h1 class="page-head__title">Prime vélo : quelle aide pour faire lâcher la voiture ?</h1>
+            <p class="page-head__kicker"><strong>Statistique</strong> · 5 TP · Statistique descriptive · Excel · TCD</p>
+            <h1 class="page-head__title">MobiLille : de la base brute à la prime vélo, en 5 TP</h1>
           </div>
         </div>
 
@@ -118,11 +118,11 @@
       <aside class="project-aside" aria-label="Sommaire et fiche du projet" data-reveal>
         <nav class="aside-box toc" aria-labelledby="sommaire-titre">
           <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
-          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">Délimiter les variables</a></li><li><a href="#etape-2">Construire la cible</a></li><li><a href="#etape-3">Calculer les écarts de durée</a></li><li><a href="#etape-4">Comparer les deux primes</a></li><li><a href="#etape-5">Croiser avec la zone</a></li><li><a href="#etape-6">Représenter</a></li><li><a href="#etape-7">Répondre</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
+          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">TP 1 · Diagnostiquer la base avant de la croire</a></li><li><a href="#etape-2">TP 2 · Nettoyer, recoder et résumer</a></li><li><a href="#etape-3">TP 3 · Croiser les variables sans se tromper de pourcentage</a></li><li><a href="#etape-4">TP 4 · Choisir le graphique selon le type de variable</a></li><li><a href="#etape-5">TP 5 · Construire la cible</a></li><li><a href="#etape-6">TP 5 · Calculer les écarts de durée</a></li><li><a href="#etape-7">TP 5 · Comparer les deux primes</a></li><li><a href="#etape-8">TP 5 · Croiser avec la zone</a></li><li><a href="#etape-9">TP 5 · Représenter</a></li><li><a href="#etape-10">TP 5 · Répondre</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
         </nav>
         <div class="aside-box aside-box--source">
           <h2 class="aside-box__title">Fiche du projet</h2>
-          <p><strong>Cadre</strong> : TP de statistique descriptive, BUT SD, 1re année</p><p><strong>Période</strong> : semestre 1, 2026-2027</p><p><strong>Données</strong> : enquête sur 1 800 actifs fournie en cours</p><p><strong>Outils</strong> : Excel : formules, TCD, graphiques</p><p><strong>Dépôt</strong> : <a href="https://github.com/anis-nefikha/etude-prime-velo">etude-prime-velo</a></p>
+          <p><strong>Cadre</strong> : TP de statistique descriptive, BUT SD, 1re année</p><p><strong>Période</strong> : semestre 1, 2026-2027, 5 séances</p><p><strong>Données</strong> : enquête MobiLille : 1&nbsp;800 actifs, 13 variables (données simulées réalistes, fournies en cours)</p><p><strong>Outils</strong> : Excel : filtres, formules, TCD, graphiques</p><p><strong>Dépôt</strong> : <a href="https://github.com/anis-nefikha/etude-prime-velo">etude-prime-velo</a></p>
         </div>
       </aside>
 
@@ -135,40 +135,72 @@
         <div class="readme__body md">
 
           <ul data-reveal class="md-badges" aria-label="Outils et notions"><li class="md-badge"><span class="md-badge__k">outil</span><span class="md-badge__v">Excel</span></li><li class="md-badge"><span class="md-badge__k">méthode</span><span class="md-badge__v">Statistique descriptive</span></li><li class="md-badge"><span class="md-badge__k">analyse</span><span class="md-badge__v">TCD</span></li><li class="md-badge"><span class="md-badge__k">données</span><span class="md-badge__v">1 800 actifs</span></li></ul>
-          <p data-reveal>Une Métropole veut faire passer au vélo les actifs qui vont travailler en voiture ou en deux-roues motorisé alors qu'ils habitent à moins de 10 km. Elle hésite entre <strong>une prime vélo classique et une prime vélo à assistance électrique (VAE)</strong>, plus chère. Mon travail : traduire la question en variables, construire les indicateurs sous Excel, comparer les deux scénarios et rendre une réponse chiffrée et prudente.</p>
-          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>actifs concernés</dt><dd>563</dd></div><div class="md-stats__item"><dt>écart médian en VAE</dt><dd>+2,33&nbsp;min</dd></div><div class="md-stats__item"><dt>de la cible en première couronne</dt><dd>41,32&nbsp;%</dd></div></dl>
+          <p data-reveal>Cinq séances, une seule base de données, et un fil rouge : partir d'un fichier brut, avec ses erreurs, pour arriver à <strong>une décision chiffrée</strong>. Chaque TP apporte un outil que le suivant réutilise, jusqu'au TP 5 où tout sert à répondre à une vraie question de politique publique : <strong>quelle prime vélo financer ?</strong></p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>anomalies repérées et traitées</dt><dd>6</dd></div><div class="md-stats__item"><dt>TP enchaînés sur la même base</dt><dd>5</dd></div><div class="md-stats__item"><dt>écart médian retenu pour la prime VAE</dt><dd>+2,33&nbsp;min</dd></div></dl>
           
 
           <p data-reveal class="md-star-note">Ce projet est présenté en méthode <strong>STAR</strong> : la situation, la tâche qui m'était confiée, les actions que j'ai menées et le résultat obtenu.</p>
 
           <h2 data-reveal class="md-h2 md-star" id="situation"><span class="md-star__l" aria-hidden="true">S</span>Situation</h2>
-          <p data-reveal>Une Métropole veut faire passer au vélo les actifs qui vont travailler en voiture ou en deux-roues motorisé alors qu'ils habitent à moins de 10&nbsp;km. Elle hésite entre une prime vélo classique et une prime vélo électrique (VAE), plus chère.</p>
-          <p data-reveal>Données : une enquête sur les déplacements domicile-travail de 1&nbsp;800 actifs. Hypothèses : 13,4&nbsp;km/h à vélo, 18&nbsp;km/h en VAE.</p>
+          <p data-reveal>Une Métropole a fait interroger <strong>1&nbsp;800 actifs</strong> sur leurs trajets domicile-travail : mode de transport, distance, durée, zone d'habitation, revenu, télétravail, satisfaction… 13 variables par personne. Les données sont simulées pour l'enseignement, mais calées sur les ordres de grandeur de l'Insee.</p>
+          <p data-reveal>Comme toute vraie base, le fichier brut contient des <strong>imperfections</strong> : libellés mal saisis, durées impossibles, réponses manquantes. Et au bout, la Métropole a une décision à prendre : faire passer au vélo les automobilistes qui habitent à moins de 10&nbsp;km, avec une prime vélo classique ou une prime vélo électrique (VAE), plus chère.</p>
 
           <h2 data-reveal class="md-h2 md-star" id="tache"><span class="md-star__l" aria-hidden="true">T</span>Tâche</h2>
-          <p data-reveal>Répondre aux trois questions de la commande, chacune appelant un type de mesure différent :</p>
-          <div data-reveal><div class="md-table-wrap">
-            <table class="md-table">
-              <thead><tr><th scope="col"></th><th scope="col">Question</th><th scope="col">Ce qu'il faut mesurer</th></tr></thead>
-              <tbody><tr><td><strong>A</strong></td><td>Combien d'actifs sont concernés ?</td><td>un effectif et une part</td></tr><tr><td><strong>B</strong></td><td>Quelle prime rend le vélo réaliste en temps de trajet ?</td><td>un écart de durée, comparé entre deux scénarios</td></tr><tr><td><strong>C</strong></td><td>Où habitent-ils, et où aménager des pistes en priorité ?</td><td>un croisement entre la zone et la cible</td></tr></tbody>
-            </table>
-          </div></div>
-          
+          <p data-reveal>Mener l'analyse de bout en bout, en cinq étapes :</p><ul><li><strong>TP 1</strong> : comprendre la base et repérer ses défauts ;</li><li><strong>TP 2</strong> : la nettoyer, créer de nouvelles variables et la résumer ;</li><li><strong>TP 3</strong> : croiser les variables pour faire apparaître des liens ;</li><li><strong>TP 4</strong> : choisir le bon graphique pour chaque type de variable ;</li><li><strong>TP 5</strong> : tout réutiliser pour répondre à la Métropole sur la prime vélo.</li></ul><p data-reveal>Règle de départ : <strong>ne jamais modifier les données brutes</strong>. Tout se fait sur une copie de travail, et chaque correction est notée dans un journal.</p>
 
           <h2 data-reveal class="md-h2 md-star" id="action"><span class="md-star__l" aria-hidden="true">A</span>Action</h2>
           <ol class="md-steps">
             <li class="md-step" data-reveal>
-                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Délimiter les variables</h3>
-                <p>Avant de calculer, j'ai identifié les variables utiles et leur type, parce que le type décide des outils possibles : moyenne et quartiles pour une variable quantitative, effectifs et parts pour une variable qualitative.</p>
-                <div class="md-table-wrap">
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>TP 1 · Diagnostiquer la base avant de la croire</h3>
+                <p>J'ai typé les 13 variables (qualitative nominale ou ordinale, quantitative discrète ou continue), lu leurs minimums et maximums, puis cherché ce qui ne tenait pas debout à coups de filtres et de tris. Résultat : un <strong>journal des anomalies</strong>.</p><div class="md-table-wrap">
             <table class="md-table">
-              <thead><tr><th scope="col">Variable</th><th scope="col">Type</th><th scope="col">Sert à</th></tr></thead>
-              <tbody><tr><td><code>MODE</code> : mode de transport habituel</td><td>qualitative nominale</td><td>A</td></tr><tr><td><code>DISTANCE</code> : distance domicile-travail (km)</td><td>quantitative continue</td><td>A</td></tr><tr><td><code>DUREE</code> : durée actuelle du trajet (min)</td><td>quantitative continue</td><td>B</td></tr><tr><td><code>ZONE</code> : zone d'habitation</td><td>qualitative nominale</td><td>C</td></tr></tbody>
+              <thead><tr><th scope="col">Anomalie repérée</th><th scope="col">Ampleur</th><th scope="col">Décision</th></tr></thead>
+              <tbody><tr><td>« TC » au lieu de « Transports en commun »</td><td>23 lignes</td><td>harmoniser</td></tr><tr><td>« Velo » au lieu de « Vélo »</td><td>9 lignes</td><td>harmoniser</td></tr><tr><td>Durée de 450 min pour 13 km (1,7 km/h)</td><td>1 ligne (ID 90)</td><td>effacer la valeur, garder la personne</td></tr><tr><td>Automobilistes dont le ménage n'a pas de voiture</td><td>6 lignes</td><td>conserver et signaler (covoiturage, voiture de fonction)</td></tr><tr><td>Piéton à 6,4 km en 95 min</td><td>1 ligne</td><td>conserver : la durée confirme la distance</td></tr><tr><td>Moins de 20 ans avec au moins un enfant</td><td>5 lignes</td><td>conserver et signaler : rare mais possible</td></tr></tbody>
+            </table>
+          </div><p>Toutes les « bizarreries » ne sont pas des erreurs : la vraie compétence est de distinguer l'<strong>impossible</strong> (à corriger) du <strong>rare mais plausible</strong> (à garder). Les 67 salaires manquants, eux, restent vides : une non-réponse n'est pas un zéro.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>TP 2 · Nettoyer, recoder et résumer</h3>
+                <p>Nettoyage appliqué sur la copie de travail, puis 6 nouvelles variables créées par formules et recopiées sur 1&nbsp;800 lignes : télétravailleur ou non, classe d'âge, groupe de modes, <strong>vitesse</strong>, classe de distance, trajet court motorisé.</p><figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Feuille TRAVAIL · colonnes créées</span>
+                    <span class="md-code__lines">recodage</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>VITESSE        =SI(L2=&quot;&quot;;&quot;&quot;;J2/(L2/60))</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>CLASSE_DIST    =SI(J2&lt;2;&quot;1. Moins de 2 km&quot;;SI(J2&lt;5;&quot;2. De 2 à 5 km&quot;;SI(J2&lt;10;&quot;3. De 5 à 10 km&quot;;SI(J2&lt;20;&quot;4. De 10 à 20 km&quot;;&quot;5. 20 km ou plus&quot;))))</span></code></pre>
+                </figure><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Constat</th><th scope="col">Chiffre</th><th scope="col">Ce que j'en tire</th></tr></thead>
+              <tbody><tr><td>Distance : moyenne contre médiane</td><td>11,8 km contre 8,1 km</td><td>quelques très longs trajets tirent la moyenne : je décris l'actif typique par la médiane</td></tr><tr><td>Salaire non renseigné selon la CSP</td><td>8,45&nbsp;% des indépendants, 2,66&nbsp;% des employés</td><td>la non-réponse n'est pas aléatoire : un salaire moyen serait biaisé</td></tr><tr><td>Vitesse moyenne des cyclistes</td><td><strong>13,4 km/h</strong></td><td>c'est l'hypothèse que réutilise le TP 5</td></tr></tbody>
             </table>
           </div>
               </li>
             <li class="md-step" data-reveal>
-                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Construire la cible</h3>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>TP 3 · Croiser les variables sans se tromper de pourcentage</h3>
+                <p>Tableaux croisés dynamiques : mode × durée, zone × groupe de modes, âge × mode, distance × mode, télétravail × CSP. Un même tableau peut se lire de trois façons, et chacune répond à une question différente :</p><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Lecture</th><th scope="col">Question</th><th scope="col">Réponse</th></tr></thead>
+              <tbody><tr><td>% du total général</td><td>Quelle part des 1&nbsp;800 actifs vit en périurbain et roule en voiture ou en deux-roues ?</td><td>26,39&nbsp;%</td></tr><tr><td>% de la ligne</td><td>Parmi les habitants de la ville-centre, combien utilisent un mode actif ?</td><td>31,16&nbsp;%</td></tr><tr><td>% de la colonne</td><td>Parmi les usagers des transports en commun, combien vivent au cœur urbain ?</td><td>87,86&nbsp;%</td></tr></tbody>
+            </table>
+          </div><p>Deux résultats qui préparent le TP 5 :</p><ul><li>les modes actifs (vélo, marche) deviennent marginaux <strong>au-delà de 10 km</strong> (1,14&nbsp;% des trajets de 10 à 20 km) : d'où le seuil de 10 km de l'étude ;</li><li>les 18-29 ans prennent plus les transports en commun (30,06&nbsp;% contre environ 16&nbsp;%), mais ils habitent aussi plus souvent la ville-centre (31,79&nbsp;%) : la zone explique une partie de l'écart. <strong>Une association n'est pas une cause.</strong></li></ul>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>TP 4 · Choisir le graphique selon le type de variable</h3>
+                <p>Pour chaque type de variable, le bon graphique : bâtons pour une variable discrète, histogramme pour une continue, barres triées plutôt que secteurs, boîtes à moustaches pour comparer des distributions, barres empilées à 100&nbsp;% pour deux variables qualitatives, nuage de points pour deux quantitatives.</p><figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Histogramme des distances</span>
+                    <span class="md-code__lines">largeur des classes</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>Largeur de classe (règle de Freedman-Diaconis)</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>h = 2 × (Q3 − Q1) / n^(1/3)</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>  = 2 × (14,825 − 4,4) / 1 800^(1/3)</span><span class="code__line"><span class="code__ln" aria-hidden="true">4</span>  = 1,71 km   →   classes de 2 km</span></code></pre>
+                </figure><p>Et l'exercice le plus parlant : <strong>corriger un graphique trompeur</strong>.</p><figure class="md-shot">
+                  <a class="md-shot__link" href="../assets/images/projets/velo-graphique-corrige.png">
+                    <img src="../assets/images/projets/velo-graphique-corrige.png" alt="À gauche, un graphique trompeur : axe qui démarre à 5,8, titre causal, couleurs sans signification, effectifs absents. À droite, sa version corrigée : satisfaction moyenne par mode, axe à zéro, effectifs indiqués, vélo 8,41 et transports en commun 6,05." width="1650" height="690" loading="lazy" decoding="async">
+                    <span class="visually-hidden">(ouvrir en taille réelle)</span>
+                  </a>
+                  <figcaption>L'axe tronqué faisait paraître la satisfaction des cyclistes plus de dix fois plus haute que celle des usagers des transports en commun ; en réalité, c'est 8,41 contre 6,05, et sur seulement 132 cyclistes.</figcaption>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>TP 5 · Construire la cible</h3>
                 <p>Une colonne <code>CIBLE</code> vaut « Oui » pour un actif motorisé (voiture ou deux-roues motorisé) habitant à moins de 10&nbsp;km. La formule combine le mode (<code>OU</code>) <strong>et</strong> la distance (<code>ET</code>).</p>
                 <figure class="md-code">
                   <figcaption class="md-code__bar">
@@ -187,7 +219,7 @@
                 </div>
               </li>
             <li class="md-step" data-reveal>
-                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Calculer les écarts de durée</h3>
+                <h3 class="md-h3" id="etape-6"><span class="md-step__n" aria-hidden="true">06</span>TP 5 · Calculer les écarts de durée</h3>
                 <p>Pour chaque actif, la durée estimée à vélo puis en VAE (distance / vitesse × 60), moins sa durée actuelle. Un écart positif signifie un trajet plus long qu'aujourd'hui.</p>
                 <figure class="md-code">
                   <figcaption class="md-code__bar">
@@ -199,7 +231,7 @@
                 <p>Le <code>SI(L2="";"";…)</code> laisse la cellule vide quand la durée manque, pour qu'une valeur manquante ne soit jamais comptée comme un zéro.</p>
               </li>
             <li class="md-step" data-reveal>
-                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Comparer les deux primes</h3>
+                <h3 class="md-h3" id="etape-7"><span class="md-step__n" aria-hidden="true">07</span>TP 5 · Comparer les deux primes</h3>
                 <p>Les 563 actifs de la cible sont copiés dans une feuille dédiée (filtre, puis collage spécial en valeurs), et les mêmes indicateurs sont calculés pour les deux scénarios.</p>
                 <div class="md-table-wrap">
             <table class="md-table">
@@ -210,7 +242,7 @@
                 <p>Les parts sont calculées sur les <strong>562 écarts renseignés</strong> (<code>NB</code> ne compte que les cellules numériques). Avec un VAE, la moitié des actifs perd au plus 2,33 minutes par trajet et plus d'un tiers gagne du temps.</p>
               </li>
             <li class="md-step" data-reveal>
-                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>Croiser avec la zone</h3>
+                <h3 class="md-h3" id="etape-8"><span class="md-step__n" aria-hidden="true">08</span>TP 5 · Croiser avec la zone</h3>
                 <p>Tableau croisé dynamique : <code>ZONE</code> en lignes, <code>CIBLE</code> en colonnes, nombre d'actifs en valeurs, affiché en % du total de la ligne.</p>
                 <div class="md-table-wrap">
             <table class="md-table">
@@ -221,7 +253,7 @@
                 <p>La première couronne arrive en tête <strong>sur les deux critères</strong> : le plus d'actifs visés (257) et la plus forte part parmi les actifs (41,32&nbsp;%, contre 16,47&nbsp;% en zone rurale).</p>
               </li>
             <li class="md-step" data-reveal>
-                <h3 class="md-h3" id="etape-6"><span class="md-step__n" aria-hidden="true">06</span>Représenter</h3>
+                <h3 class="md-h3" id="etape-9"><span class="md-step__n" aria-hidden="true">09</span>TP 5 · Représenter</h3>
                 <p>Le graphique dépend des variables : deux distributions quantitatives se comparent avec des <strong>boîtes à moustaches</strong>, deux variables qualitatives avec des <strong>barres empilées à 100&nbsp;%</strong>.</p>
                 <figure class="md-shot">
                   <a class="md-shot__link" href="../assets/images/projets/velo-ecart-duree.png">
@@ -238,7 +270,7 @@
                 </figure>
               </li>
             <li class="md-step" data-reveal>
-                <h3 class="md-h3" id="etape-7"><span class="md-step__n" aria-hidden="true">07</span>Répondre</h3>
+                <h3 class="md-h3" id="etape-10"><span class="md-step__n" aria-hidden="true">10</span>TP 5 · Répondre</h3>
                 <p>La réponse à la Métropole tient en une phrase chiffrée par question :</p>
                 <ul>
                   <li><strong>A.</strong> 563 actifs sont concernés, soit 46,34&nbsp;% des actifs motorisés individuels.</li>
@@ -253,20 +285,18 @@
           </ol>
 
           <h2 data-reveal class="md-h2 md-star" id="resultat"><span class="md-star__l" aria-hidden="true">R</span>Résultat</h2>
-          <p data-reveal>Une réponse chiffrée aux trois questions : <strong>563 actifs</strong> concernés (46,34&nbsp;% des motorisés individuels), la <strong>prime VAE</strong> recommandée (+2,33&nbsp;min en médiane, 87,72&nbsp;% perdent 10 minutes au plus, 35,05&nbsp;% gagnent du temps) et la <strong>première couronne</strong> désignée comme priorité pour les pistes (41,32&nbsp;% des actifs de la zone).</p><ul data-reveal>
-            <li>Un classeur Excel avec 3 variables construites (<code>CIBLE</code>, <code>ECART_VELO</code>, <code>ECART_VAE</code>) sur 1 800 lignes.</li>
-            <li>Un tableau comparatif des deux primes : moyenne, quartiles, parts.</li>
-            <li>Un TCD zone × cible et deux graphiques adaptés aux types de variables.</li>
-            <li>Une réponse de 5 lignes à la commande, avec ses limites.</li>
-          </ul>
-          <p data-reveal><a class="button button--secondary" href="https://github.com/anis-nefikha/etude-prime-velo"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Voir le dépôt sur GitHub</a></p>
+          <p data-reveal><strong>TP 5, le point fort de la série.</strong> Une réponse chiffrée aux trois questions de la Métropole : <strong>563 actifs</strong> concernés (46,34&nbsp;% des motorisés individuels), la <strong>prime VAE</strong> recommandée (+2,33&nbsp;min en médiane, 87,72&nbsp;% perdent 10 minutes au plus, 35,05&nbsp;% gagnent du temps) et la <strong>première couronne</strong> désignée comme priorité pour les pistes (41,32&nbsp;% des actifs de la zone).</p>
+          <p data-reveal>Cette réponse ne tient que parce que les quatre TP précédents l'ont rendue possible : une base nettoyée (TP 1-2), une vitesse de 13,4 km/h mesurée sur les cyclistes de l'enquête (TP 2), un seuil de 10 km justifié par les croisements (TP 3) et des graphiques choisis selon le type de variable (TP 4).</p><div class="md-alert md-alert--important">
+                  <p class="md-alert__title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Ce que la série prouve</p>
+                  <p><p>Je sais suivre tout le cycle d'une analyse de données : diagnostiquer, nettoyer, transformer, explorer, représenter, puis répondre à une question concrète, en disant ses limites. Les outils changeront (Python, SQL), la démarche reste la même.</p></p>
+                </div>
 
           <h2 data-reveal class="md-h2" id="preuves">Compétences prouvées</h2>
           <p data-reveal>Pas une liste de compétences déclarées : pour chacune, l'endroit précis du projet qui la démontre.</p>
           <div data-reveal><div class="md-table-wrap">
             <table class="md-table">
               <thead><tr><th scope="col">Compétence</th><th scope="col">La preuve dans ce projet</th></tr></thead>
-              <tbody><tr><td><strong>Traduire une question en indicateurs</strong></td><td>Trois questions de la Métropole ramenées à 4 variables, chacune typée avant le moindre calcul.</td></tr><tr><td><strong>Excel</strong></td><td>Formules imbriquées SI / ET / OU, NB.SI.ENS, quartiles, TCD affiché en % de la ligne.</td></tr><tr><td><strong>Valeurs manquantes</strong></td><td>1 durée manquante repérée et exclue : les parts portent sur 562 écarts, pas 563.</td></tr><tr><td><strong>Choix des indicateurs</strong></td><td>Médiane et écart interquartile plutôt que la seule moyenne pour comparer les deux primes.</td></tr><tr><td><strong>Communication</strong></td><td>Une réponse de 5 lignes, une phrase chiffrée par question, et ses limites.</td></tr></tbody>
+              <tbody><tr><td><strong>Qualité des données</strong></td><td>Journal de 6 anomalies : 32 libellés harmonisés, 1 durée impossible effacée, cas rares conservés et justifiés.</td></tr><tr><td><strong>Feature engineering</strong></td><td>6 variables créées par formules sur 1&nbsp;800 lignes (vitesse, classes d'âge et de distance, groupes de modes).</td></tr><tr><td><strong>Esprit critique</strong></td><td>Non-réponse au salaire inégale selon la CSP (8,45&nbsp;% contre 2,66&nbsp;%) ; association âge × transports en commun expliquée en partie par la zone.</td></tr><tr><td><strong>Tableaux croisés</strong></td><td>Même TCD lu en % du total, de la ligne et de la colonne, chacun relié à la bonne question.</td></tr><tr><td><strong>Visualisation</strong></td><td>Largeur de classes par Freedman-Diaconis (1,71 km → 2 km) ; graphique trompeur identifié et corrigé.</td></tr><tr><td><strong>Aide à la décision</strong></td><td>Prime VAE recommandée sur 562 écarts renseignés : médiane +2,33 min, 87,72&nbsp;% perdent 10 minutes au plus.</td></tr></tbody>
             </table>
           </div></div>
 
