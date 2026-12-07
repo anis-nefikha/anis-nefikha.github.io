@@ -24,7 +24,7 @@ portfolio/
 │   ├── pack-inbox-choix-investissement.html   BTS CG, VAN et flux actualisés (outils/pages_star.py)
 │   ├── sql-cineflux.html             SAÉ 1.01, requêtes SQL (outils/pages_star.py)
 │   ├── enquete-reseaux-sociaux.html  SAÉ 1.06, enquête (outils/pages_star.py)
-│   └── etude-prime-velo.html         TP stats, prime vélo (outils/pages_star.py)
+│   └── etude-prime-velo.html         TP 1 à 5 de stats, MobiLille et prime vélo (outils/pages_star.py)
 ├── centres-interet/                  une page par centre d'intérêt (JJB, voyages, …)
 ├── css/
 │   ├── 01-tokens.css        variables uniquement
