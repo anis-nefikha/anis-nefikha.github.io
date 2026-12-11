@@ -23,6 +23,7 @@ portfolio/
 │   ├── pack-inbox-diagnostic-financier.html   BTS CG, SIG, ratios et CAF (outils/pages_star.py)
 │   ├── pack-inbox-choix-investissement.html   BTS CG, VAN et flux actualisés (outils/pages_star.py)
 │   ├── sql-cineflux.html             SAÉ 1.01, requêtes SQL (outils/pages_star.py)
+│   ├── sae103-salaries-horaires.html SAÉ 1.03, statistique descriptive (outils/pages_star.py)
 │   ├── enquete-reseaux-sociaux.html  SAÉ 1.06, enquête (outils/pages_star.py)
 │   └── etude-prime-velo.html         TP 1 à 5 de stats, MobiLille et prime vélo (outils/pages_star.py)
 ├── centres-interet/                  une page par centre d'intérêt (JJB, voyages, …)
