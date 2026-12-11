@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAÉ 1.03 : 500 salariés, un projet d&#x27;horaires, que dit la statistique ? — Anis Nefikha</title>
+  <meta name="description" content="SAÉ de statistique descriptive sous Excel : analyse à une et deux dimensions de 500 salariés (âge, sexe, avis sur de nouveaux horaires), comparaison hommes et femmes et étude de l&#x27;indépendance des variables. Projet d&#x27;Anis Nefikha, BUT Science des Données.">
+  <meta name="theme-color" content="#0A0F18">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SAÉ 1.03 : 500 salariés, un projet d&#x27;horaires, que dit la statistique ? — Anis Nefikha">
+  <meta property="og:description" content="SAÉ de statistique descriptive sous Excel : analyse à une et deux dimensions de 500 salariés (âge, sexe, avis sur de nouveaux horaires), comparaison hommes et femmes et étude de l&#x27;indépendance des variables. Projet d&#x27;Anis Nefikha, BUT Science des Données.">
+  <meta property="og:type" content="article">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0F18'/%3E%3Ctext x='50%25' y='50%25' dy='.35em' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23FF5A36'%3EAN%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google : uniquement les graisses utilisées, font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600&display=swap">
+
+  <link rel="stylesheet" href="../css/01-tokens.css">
+  <link rel="stylesheet" href="../css/02-base.css">
+  <link rel="stylesheet" href="../css/03-layout.css">
+  <link rel="stylesheet" href="../css/04-components.css">
+
+  <!-- Apparitions au défilement : masque les blocs [data-reveal] avant le premier affichage.
+       Mouvement réduit demandé, ou main.js indisponible : rien n'est masqué. -->
+  <script>
+    (function (root) {
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+      root.classList.add('reveal-on');
+      setTimeout(function () {
+        if (!root.classList.contains('reveal-ready')) root.classList.remove('reveal-on');
+      }, 2500);
+    })(document.documentElement);
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Icônes (sprite SVG décoratif, réutilisé avec <use>) -->
+  <svg class="icon-sprite" aria-hidden="true" hidden>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3.5h4l2 4.5 2-4.5h4L15.5 10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 14.2c.6-.1 1.3-.2 2-.2 2.2 0 4 1.8 4 4.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2 1 2.2 2.5v3.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-4 4-9.3 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h6A1.5 1.5 0 0 1 13.5 5v15.5M3 20.5h12M7 7.5h4"/><path d="M13.5 10H15a1.5 1.5 0 0 1 1.5 1.5v4.25a1.25 1.25 0 0 0 2.5 0V8.5L16.5 6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M3.5 8.5h17M8.5 8.5v12"/><path d="M11.5 17v-2.5M14.5 17v-5M17.5 17v-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 4.5A1.5 1.5 0 0 1 6 3h12.5v15H6a1.5 1.5 0 0 0-1.5 1.5zM4.5 19.5A1.5 1.5 0 0 0 6 21h12.5v-3"/><path d="M8.5 7h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.75"/><path d="M20.5 16l-5-5-8 8.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.75v.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AN</span><span class="brand-name">Anis Nefikha</span></a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="site-nav__list">
+          <li><a href="../index.html#accueil">Accueil</a></li>
+          <li><a href="../index.html#projets" aria-current="true">Projets</a></li>
+          <li><a href="../index.html#competences">Compétences<span class="nav-extra">&nbsp;et parcours</span></a></li>
+          <li><a href="../index.html#a-propos"><span class="nav-extra">À propos et&nbsp;</span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane" data-reveal>
+          <ol>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#projets-stats">Statistique</a></li>
+            <li aria-current="page">SAÉ 1.03 · horaires</li>
+          </ol>
+        </nav>
+
+        <div class="page-head__title-row" data-reveal>
+          <span class="project-logo project-logo--lg" aria-hidden="true"><svg class="icon"><use href="#i-team"/></svg></span>
+          <div>
+            <p class="page-head__kicker"><strong>Statistique</strong> · SAÉ 1.03 · Statistique descriptive · Excel</p>
+            <h1 class="page-head__title">SAÉ 1.03 : 500 salariés, un projet d&#x27;horaires, que dit la statistique ?</h1>
+          </div>
+        </div>
+
+        <div class="button-group" data-reveal>
+          <a class="button button--secondary" href="../index.html#projets">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            Tous les projets
+          </a>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="container project-layout">
+      <aside class="project-aside" aria-label="Sommaire et fiche du projet" data-reveal>
+        <nav class="aside-box toc" aria-labelledby="sommaire-titre">
+          <h2 class="aside-box__title" id="sommaire-titre">Sommaire</h2>
+          <ol class="toc__list"><li><a href="#situation">Situation</a></li><li><a href="#tache">Tâche</a></li><li><a href="#action">Action</a><ol class="toc__sub"><li><a href="#etape-1">Décrire la population totale</a></li><li><a href="#etape-2">Regarder l'âge de plus près</a></li><li><a href="#etape-3">Décrire puis comparer hommes et femmes</a></li><li><a href="#etape-4">Tester l'indépendance des variables deux à deux</a></li><li><a href="#etape-5">Représenter et conclure</a></li></ol></li><li><a href="#resultat">Résultat</a></li><li><a href="#preuves">Compétences prouvées</a></li></ol>
+        </nav>
+        <div class="aside-box aside-box--source">
+          <h2 class="aside-box__title">Fiche du projet</h2>
+          <p><strong>Cadre</strong> : SAÉ 1.03, statistique descriptive, BUT Science des Données, 1re année</p><p><strong>Période</strong> : semestre 1, 2026-2027</p><p><strong>Données</strong> : enquête interne sur 500 salariés d'une entreprise fictive : âge, sexe, avis</p><p><strong>Outils</strong> : Excel : NB.SI.ENS, quartiles, écart-type, tableaux croisés, 11 graphiques</p><p><strong>Livrable</strong> : classeur en 5 parties, chaque chiffre calculé par formule</p>
+        </div>
+      </aside>
+
+      <article class="readme" aria-label="README du projet">
+        <header class="readme__bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="readme__file">README.md</span>
+          <span class="readme__repo">BUT SD · SAÉ 1.03</span>
+        </header>
+        <div class="readme__body md">
+
+          <ul data-reveal class="md-badges" aria-label="Outils et notions"><li class="md-badge"><span class="md-badge__k">outil</span><span class="md-badge__v">Excel</span></li><li class="md-badge"><span class="md-badge__k">méthode</span><span class="md-badge__v">Statistique à 1 et 2 dimensions</span></li><li class="md-badge"><span class="md-badge__k">analyse</span><span class="md-badge__v">Indépendance</span></li><li class="md-badge"><span class="md-badge__k">données</span><span class="md-badge__v">500 salariés</span></li></ul>
+          <p data-reveal>Une direction veut changer les horaires de travail et demande d'abord : <strong>qui sont nos salariés, et que pensent-ils du projet ?</strong> Trois variables seulement, mais toutes les questions d'une vraie étude : décrire, comparer deux groupes, puis chercher si les variables sont liées, sans confondre liaison et cause.</p>
+          <dl data-reveal class="md-stats"><div class="md-stats__item"><dt>salariés analysés</dt><dd>500</dd></div><div class="md-stats__item"><dt>de favorables : pas de majorité</dt><dd>34&nbsp;%</dd></div><div class="md-stats__item"><dt>couples de variables testés</dt><dd>3</dd></div></dl>
+          
+
+          <p data-reveal class="md-star-note">Ce projet est présenté en méthode <strong>STAR</strong> : la situation, la tâche qui m'était confiée, les actions que j'ai menées et le résultat obtenu.</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="situation"><span class="md-star__l" aria-hidden="true">S</span>Situation</h2>
+          <p data-reveal>L'entreprise TOTO envisage de réorganiser les horaires de travail. Avant de décider, son dirigeant fait interroger <strong>les 500 salariés</strong> : âge, sexe et avis sur le projet (favorable, défavorable, ne se prononce pas).</p>
+          <p data-reveal>Il ne veut pas un tableau de chiffres mais des conclusions claires : le personnel est-il pour ou contre, et l'avis dépend-il du profil des salariés ?</p>
+
+          <h2 data-reveal class="md-h2 md-star" id="tache"><span class="md-star__l" aria-hidden="true">T</span>Tâche</h2>
+          <p data-reveal>Réaliser l'étude statistique demandée par la direction :</p><ul><li>décrire la population totale, puis les hommes et les femmes séparément ;</li><li>comparer les deux sous-populations ;</li><li>étudier les variables deux à deux (sexe et âge, sexe et avis, âge et avis) et juger de leur <strong>indépendance</strong> ;</li><li>avec une contrainte : des calculs vérifiables, et des conclusions qui distinguent le constat de l'interprétation.</li></ul>
+
+          <h2 data-reveal class="md-h2 md-star" id="action"><span class="md-star__l" aria-hidden="true">A</span>Action</h2>
+          <ol class="md-steps">
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-1"><span class="md-step__n" aria-hidden="true">01</span>Décrire la population totale</h3>
+                <p>Pour chaque variable, l'outil adapté à son type : effectifs et fréquences pour le sexe et l'avis (qualitatives), classes d'âge et indicateurs de position et de dispersion pour l'âge (quantitative). L'écart-type est celui de la <strong>population</strong> (ECARTYPE.P), puisque les 500 salariés sont tous interrogés : ce n'est pas un échantillon.</p><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Indicateur de l'âge</th><th scope="col">Valeur</th></tr></thead>
+              <tbody><tr><td>Minimum et maximum</td><td>30 et 50 ans</td></tr><tr><td>Moyenne</td><td>39,5 ans</td></tr><tr><td>Médiane</td><td>39 ans</td></tr><tr><td>Q1 et Q3</td><td>34 et 44 ans</td></tr><tr><td>Écart-type</td><td>6,06 ans</td></tr><tr><td>Coefficient de variation</td><td>0,15 : âges peu dispersés</td></tr></tbody>
+            </table>
+          </div><p>Sur l'avis, <strong>aucun camp ne l'emporte</strong> : 34&nbsp;% de favorables, 33,4&nbsp;% de défavorables et 32,6&nbsp;% sans avis. Un salarié sur trois ne se prononce pas : c'est en soi une information pour la direction.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-2"><span class="md-step__n" aria-hidden="true">02</span>Regarder l'âge de plus près</h3>
+                <p>Par classes de 5 ans, chaque tranche regroupe environ un quart des salariés. Mais âge par âge, le tableau est moins lisse : un diagramme en bâtons fait apparaître des creux et un pic.</p><figure class="md-shot">
+                  <a class="md-shot__link" href="../assets/images/projets/sae103-ages.png">
+                    <img src="../assets/images/projets/sae103-ages.png" alt="Diagramme en bâtons de l&#x27;âge des 500 salariés, de 30 à 50 ans : effectifs entre 11 et 36, avec un pic de 36 salariés à 50 ans et des creux à 44 et 46 ans." width="1500" height="645" loading="lazy" decoding="async">
+                    <span class="visually-hidden">(ouvrir en taille réelle)</span>
+                  </a>
+                  <figcaption>36 salariés ont 50 ans, contre 11 à 46 ans. Et la dernière classe [45 ; 50] couvre 6 âges au lieu de 5 : son effectif est mécaniquement gonflé.</figcaption>
+                </figure>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-3"><span class="md-step__n" aria-hidden="true">03</span>Décrire puis comparer hommes et femmes</h3>
+                <p>Même démarche sur chaque sous-population (255 hommes, 245 femmes), puis un tableau de comparaison relié aux deux feuilles par formules, pour qu'aucun chiffre ne soit retapé.</p><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Indicateur</th><th scope="col">Hommes</th><th scope="col">Femmes</th><th scope="col">Écart</th></tr></thead>
+              <tbody><tr><td>Âge moyen</td><td>39,3 ans</td><td>39,7 ans</td><td>0,4 an</td></tr><tr><td>Âge médian</td><td>39 ans</td><td>39 ans</td><td>0</td></tr><tr><td>Favorables</td><td>33,7&nbsp;%</td><td>34,3&nbsp;%</td><td>+0,6 point</td></tr><tr><td>Défavorables</td><td>30,6&nbsp;%</td><td>36,3&nbsp;%</td><td><strong>+5,7 points</strong></td></tr><tr><td>Ne se prononcent pas</td><td>35,7&nbsp;%</td><td>29,4&nbsp;%</td><td><strong>−6,3 points</strong></td></tr></tbody>
+            </table>
+          </div><p>Même profil d'âge, même part de favorables. La différence est ailleurs : les femmes qui n'adhèrent pas le disent plus souvent, les hommes restent plus souvent sans avis. L'écart porte sur une quinzaine de personnes : une tendance, pas une opposition.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-4"><span class="md-step__n" aria-hidden="true">04</span>Tester l'indépendance des variables deux à deux</h3>
+                <p>Pour chaque couple, la méthode du cours : effectifs observés, effectifs théoriques <em>si les variables étaient indépendantes</em>, écarts entre les deux, puis profils en ligne.</p><figure class="md-code">
+                  <figcaption class="md-code__bar">
+                    <span class="md-code__file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Feuille Q5 · effectifs théoriques</span>
+                    <span class="md-code__lines">si indépendance</span>
+                  </figcaption>
+                  <pre class="md-code__pre"><code><span class="code__line"><span class="code__ln" aria-hidden="true">1</span>Effectif théorique = total de la ligne × total de la colonne / 500</span><span class="code__line"><span class="code__ln" aria-hidden="true">2</span>Ex. hommes favorables : 255 × 170 / 500 = 86,7   (observé : 86)</span><span class="code__line"><span class="code__ln" aria-hidden="true">3</span>Ex. femmes défavorables : 245 × 167 / 500 = 81,8   (observé : 89, soit +7,2)</span></code></pre>
+                </figure><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Couple</th><th scope="col">Plus grand écart</th><th scope="col">Écart rapporté au théorique</th><th scope="col">Lecture</th></tr></thead>
+              <tbody><tr><td>Sexe et âge</td><td>2,2 personnes</td><td>4&nbsp;%</td><td>indépendance</td></tr><tr><td>Sexe et avis</td><td>7,9 personnes</td><td>10&nbsp;%</td><td>liaison faible</td></tr><tr><td>Âge et avis</td><td>8,2 personnes</td><td>19&nbsp;%</td><td>liaison faible</td></tr></tbody>
+            </table>
+          </div><p>Comparer des écarts bruts entre tableaux de tailles différentes peut tromper : 8 personnes sur 43 attendues pèsent plus que 8 sur 83. Rapportés aux effectifs théoriques, les deux couples liés à l'avis montrent une <strong>liaison faible et du même ordre</strong>.</p>
+              </li>
+            <li class="md-step" data-reveal>
+                <h3 class="md-h3" id="etape-5"><span class="md-step__n" aria-hidden="true">05</span>Représenter et conclure</h3>
+                <figure class="md-shot">
+                  <a class="md-shot__link" href="../assets/images/projets/sae103-profils-avis.png">
+                    <img src="../assets/images/projets/sae103-profils-avis.png" alt="Barres empilées à 100 % de l&#x27;avis selon le sexe et selon la classe d&#x27;âge : la part de favorables va de 27,6 % chez les 30-34 ans à 39,8 % chez les 35-39 ans, et reste à 34 % chez les hommes comme chez les femmes." width="1500" height="780" loading="lazy" decoding="async">
+                    <span class="visually-hidden">(ouvrir en taille réelle)</span>
+                  </a>
+                  <figcaption>Selon le sexe, seule la répartition entre refus et indécision change. Selon l'âge, c'est l'adhésion elle-même qui varie, de 27,6 % à 39,8 %, sans tendance régulière.</figcaption>
+                </figure><p>Pour chaque conclusion, la même règle : un constat chiffré d'abord, l'interprétation ensuite, et jamais de causalité tirée d'une liaison statistique.</p>
+              </li>
+          </ol>
+
+          <h2 data-reveal class="md-h2 md-star" id="resultat"><span class="md-star__l" aria-hidden="true">R</span>Résultat</h2>
+          <p data-reveal>Un message simple pour la direction : <strong>le personnel est partagé en trois tiers presque égaux</strong>, et le projet n'a pas de majorité. Le profil d'âge est le même chez les hommes et les femmes (indépendance), et l'avis ne dépend que faiblement du sexe ou de l'âge.</p>
+          <p data-reveal>Deux pistes utiles malgré tout : les 30-34 ans sont les moins convaincus (27,6&nbsp;% de favorables), et un tiers des salariés n'a pas d'avis. Avant de décider, mieux vaut expliquer le projet que l'imposer.</p><div class="md-alert md-alert--important">
+                  <p class="md-alert__title"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Ce que ce projet a de « data »</p>
+                  <p><p>Choisir l'indicateur selon le type de variable, rendre chaque calcul vérifiable par formule, comparer des groupes sur une base commune, et mesurer la force d'une liaison sans en faire une cause : c'est la base de toute analyse exploratoire, avant le moindre modèle.</p></p>
+                </div>
+
+          <h2 data-reveal class="md-h2" id="preuves">Compétences prouvées</h2>
+          <p data-reveal>Pas une liste de compétences déclarées : pour chacune, l'endroit précis du projet qui la démontre.</p>
+          <div data-reveal><div class="md-table-wrap">
+            <table class="md-table">
+              <thead><tr><th scope="col">Compétence</th><th scope="col">La preuve dans ce projet</th></tr></thead>
+              <tbody><tr><td><strong>Statistique descriptive</strong></td><td>Effectifs, fréquences, quartiles, écart-type de population et coefficient de variation pour 3 variables et 3 populations.</td></tr><tr><td><strong>Liaison entre variables</strong></td><td>Effectifs théoriques, écarts et profils en ligne pour les 3 couples de variables.</td></tr><tr><td><strong>Esprit critique</strong></td><td>Écarts rapportés aux effectifs attendus avant de comparer deux tableaux ; pic à 50 ans et classe de 6 âges repérés.</td></tr><tr><td><strong>Excel rigoureux</strong></td><td>Aucun chiffre tapé à la main : NB.SI.ENS, QUARTILE.INCLURE, ECARTYPE.P, et une feuille de comparaison reliée par formules.</td></tr><tr><td><strong>Communication</strong></td><td>11 graphiques titrés et des conclusions nuancées pour un dirigeant non statisticien.</td></tr></tbody>
+            </table>
+          </div></div>
+
+        </div>
+        <footer class="readme__foot">
+          <a class="button button--secondary" href="enquete-reseaux-sociaux.html">
+            Projet suivant : SAÉ Enquête
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </footer>
+      </article>
+    </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Anis Nefikha</div>
+  </footer>
+
+</body>
+</html>
